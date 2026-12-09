@@ -180,7 +180,7 @@ ul.tight li{margin:4px 0}
   <p>练腰腹、手臂、臀部，不练腿。隔天练，中间 2 天轻松活动、2 天休息。工作日 4:45 到 5:25 练，周末放上午。</p>
   <ol class="steps">
     <li><b>热身 5 分钟</b><br><span class="small">踏步、画圈、猫牛式、臀桥、尺蠖爬</span></li>
-    <li><b>体态练习 10 分钟</b><br><span class="small">练肋骨和圆肩，看医生之前也能做，哪里疼就停</span></li>
+    <li><b>体态练习 10 分钟</b><br><span class="small">练肋骨、圆肩和骨盆前倾，看医生之前也能做，哪里疼就停</span></li>
     <li><b>力量 A 或 B，20 分钟</b><br><span class="small">一个动作做一组，歇 45 到 60 秒做下一个，全做完算一轮；每组停在还能再做 2 个</span></li>
     <li><b>拉伸 5 分钟</b><br><span class="small">大腿前后、臀、胸口、肩膀各 20 到 30 秒</span></li>
   </ol>
@@ -205,6 +205,7 @@ ul.tight li{margin:4px 0}
     <li><b>腰：</b>腰上的肉没法专门练细，宽度也跟骨架有关。练深层核心加上体态变好，腰看起来会更收。不要拿哑铃做大重量侧弯，那样可能让腰显得更宽。</li>
     <li><b>手臂：</b>放心练粗。一个月主要是变结实，看得出变粗一般要几个月。</li>
     <li><b>臀：</b>臀桥、臀推、驴踢、侧卧抬腿都靠髋发力，不算练腿。</li>
+    <li><b>耻骨往前凸：</b>骨头本身的形状练不掉。如果是骨盆前倾（站着腰往前弓、屁股往后翘），体态练习里的骨盆后倾和髋屈肌拉伸，加上臀桥、死虫练臀和核心，站姿摆正后小腹看起来会平一些。</li>
     <li><b>腿：</b>不练也没问题，以后想练随时加。</li>
   </ul>
   <div class="note w"><b>先去看一下医生。</b> 一边腰线更平、一侧肋骨更突出，可能是脊柱侧弯的信号（<a href="https://www.srs.org/Patients/Diagnosis-And-Treatment/Diagnosing-Scoliosis">SRS</a>）。在家先让爸妈看：双脚并拢慢慢向前弯腰，手自然垂下，爸妈从背后看两边背是不是一样高。一边明显鼓起来就去看医生。</div>
@@ -262,13 +263,15 @@ const M={
  catcow:{n:'猫牛式',r:'10 次',c:'四点跪姿，吸气塌背抬头，呼气拱背低头，慢慢做。',v:'1Y0YjXS9sKI',vt:'How to Do a Cat Cow Stretch: A Guide from Physical Therapists',ch:'Hinge Health'},
  inch:{n:'尺蠖爬',r:'5 次',c:'弯腰手撑地，手往前爬成平板，再走回来站起。',v:'9UPNa7mbhqA',vt:'Inchworms (Exercise Library)',ch:'Horton Barbell'},
  breath:{n:'90/90 呼吸',r:'5 次呼吸',c:'躺下脚踩墙，髋膝都弯 90 度。鼻吸 3 秒让肋骨两侧和后背鼓起来，慢呼 4 到 6 秒，感觉肋骨往下往里收。',v:'sJ4zHfxT7vA',vt:'90-90 Breathing on Wall',ch:'Restore Physical Therapy'},
+ ptilt:{n:'躺着骨盆后倾',r:'10 次，每次停 3 到 5 秒',c:'躺下屈膝，呼气时肚子收紧，把下背压平贴地，骨盆往肚脐方向微微卷，屁股不抬起来；停住，吸气放松。',v:'zHfuVboAWVM',vt:'Posterior Pelvic Tilt',ch:'Hope Physical Therapy and Aquatics'},
+ hipflex:{n:'跪姿髋屈肌拉伸',r:'每边 30 秒',c:'单膝跪地（膝盖下垫软垫），先夹紧后腿那边的臀、尾骨往下卷，再把身体稍微往前送，大腿前侧上面有拉伸感就停，腰不往前拱。',v:'vIDzsqJiAIo',vt:'Half Kneeling Hip Flexor Stretch',ch:'E3 Rehab Exercise Library'},
  deadbug:{n:'死虫',r:'每边 6 次',c:'下背一直贴地，呼气时伸出对侧手脚。',v:'bxn9FBrt4-A',vt:'How to do a Dead Bug | Proper Form & Technique | NASM',ch:'NASM'},
  side:{n:'侧平板（跪姿）',r:'每边 15 到 30 秒',c:'手肘在肩膀正下方，头、髋、膝一条线，两边做一样长。',up:'从跪姿改成腿伸直，时间加到 30 到 45 秒。',hv:'每边 20 到 30 秒，做 3 组，两边一样长。',hl:'换难的版本后',v:'s8Hh8UI0l_Q',vt:'Exercise Tutorial: Side Plank Knees Bent',ch:'Travis Tarrant'},
  prow:{n:'哑铃俯身划船',r:'每边 10 次',c:'手肘往后拉，肩胛骨往后往下夹。',v:'S_kOe9mOLlg',vt:'How to Do a Single Arm Dumbbell Row | Proper Bench Row Form',ch:'Epseia Plaza'},
  carry:{n:'单手拎哑铃走路',r:'左右各约 20 步，吃力那边多走一趟',c:'身体站直不往拎的那边歪，两肩一样高，肚子收紧。',v:'7jfXW_R4mPY',vt:'The Suitcase Carry - Exercise Technique',ch:'Virtual Team Fitness'},
  angel:{n:'靠墙天使',r:'8 到 10 次',c:'后脑、后背、屁股贴墙，手臂贴墙慢慢上下滑，能贴多高到多高。',v:'1UU4VvklQ44',vt:'How to Perform Wall Angel for Tight Upper Back',ch:'Vive Health'},
- chin:{n:'收下巴',r:'10 次，每次停 5 秒',c:'背靠墙站，下巴水平往后推，不是低头，后脑轻碰墙。',v:'TWzly9Xswt8',vt:'Chin Tucks Against Wall - Deep Neck Flexors',ch:'TELON Physiotherapy'},
- door:{n:'门框拉伸胸口',r:'每边 30 秒',c:'前臂靠门框，身体往前迈一步，感觉胸前拉开。',v:'Yh5HQiz8Bkw',vt:'Guided Motion: Doorway Pec Stretch',ch:'Remedial Motion'},
+ chin:{n:'收下巴',r:'8 次，每次停 5 秒',c:'背靠墙站，下巴水平往后推，不是低头，后脑轻碰墙。',v:'TWzly9Xswt8',vt:'Chin Tucks Against Wall - Deep Neck Flexors',ch:'TELON Physiotherapy'},
+ door:{n:'门框拉伸胸口',r:'每边 20 秒',c:'前臂靠门框，身体往前迈一步，感觉胸前拉开。',v:'Yh5HQiz8Bkw',vt:'Guided Motion: Doorway Pec Stretch',ch:'Remedial Motion'},
  bridge:{n:'臀桥',r:'12 到 15 次',c:'脚跟发力，顶上去夹紧臀，肋骨往下收，腰不拱。',e:'徒手',h:'单腿，或哑铃压在胯上',w:'臀',up:'顶上停 2 秒、放下数 3 秒，次数加到 20；还轻就改单腿，或把哑铃压在胯上。',hv:'15 磅压在胯上，每组 10 到 15 次，做 3 组；3 组都做满 15 次再加重或改单腿。',hl:'加重以后',v:'OUgsJ8-Vi0E',vt:'How to Perform the Perfect Glute Bridge',ch:'Airrosti Rehab Centers'},
  push:{n:'俯卧撑',r:'6 到 12 次',c:'头到脚一条线，腰不塌；手肘往斜后方收，不张成 T 字。',e:'手撑厨房台面',h:'手撑沙发，再到跪姿、地面',w:'手臂、胸',up:'放下数 3 秒；能做满 12 次就把手放低一级：台面、沙发、跪姿、地面。',hv:'每组 6 到 10 次，做 3 组；3 组都做满 12 次再往下换一级。',hl:'换难的版本后',v:'y8I66lWtNB8',vt:'Incline Push Up: How To (3 steps to proper form)',ch:'Born Fitness'},
  row:{n:'单臂哑铃划船',r:'每边 10 到 15 次',c:'一手扶椅子，用后背把手肘往后拉，肩膀不耸。',e:'1 个哑铃',h:'顶端停 2 秒',w:'背、手臂',up:'顶上停 2 秒、放下数 3 秒，次数加到 15 到 20。',hv:'15 磅，每边 8 到 12 次，做 3 组；3 组都做满 12 次再加重。',hl:'换重哑铃后',v:'S_kOe9mOLlg',vt:'How to Do a Single Arm Dumbbell Row | Proper Bench Row Form',ch:'Epseia Plaza'},
@@ -285,7 +288,7 @@ const M={
 };
 const GROUPS=[
  {t:'热身 5 分钟',ids:['march','circle','catcow','bridge','inch'],warm:true},
- {t:'体态练习 10 分钟',ids:['breath','deadbug','side','prow','carry','angel','chin','door']},
+ {t:'体态练习 10 分钟',ids:['breath','ptilt','deadbug','side','prow','carry','angel','chin','hipflex','door']},
  {t:'力量 A',ids:['bridge','push','row','curl','donkey','rev']},
  {t:'力量 B',ids:['thrust','press','dip','ohx','lift','plank','side']},
  {t:'收尾拉伸',ids:['cool']}
@@ -470,11 +473,11 @@ function renderDay(){
   const ids=p.type==='A'?['bridge','push','row','curl','donkey','rev']:['thrust','press','dip','ohx','lift','plank','side'];
   h+=`<ol class="steps">
    <li><b>热身 5 分钟</b>${['march','circle','catcow','bridge','inch'].map(id=>mvRow(id,id==='bridge'?'10 次':'')).join('')}</li>
-   <li><b>体态练习 10 分钟</b>${['breath','deadbug','side','prow','carry','angel','chin','door'].map(id=>mvRow(id)).join('')}</li>
+   <li><b>体态练习 10 分钟</b>${['breath','ptilt','deadbug','side','prow','carry','angel','chin','hipflex','door'].map(id=>mvRow(id)).join('')}</li>
    <li><b>力量 ${p.type} × ${p.rounds} 轮</b><div class="small">每个动作一组，歇 45 到 60 秒</div>${ids.map(id=>mvRow(id)).join('')}</li>
    <li><b>拉伸 5 分钟</b>${mvRow('cool')}</li></ol><p><a class="big" style="display:inline-block;text-decoration:none" href="#go">开始跟练</a></p>`;
  }else if(p.type==='light'){
-  h+=`<p class="small">想多练一点，可以只做 10 分钟体态练习（<a href="#go">跟练</a>）：</p>${['breath','deadbug','side','prow','carry','angel','chin','door'].map(id=>mvRow(id)).join('')}`;
+  h+=`<p class="small">想多练一点，可以只做 10 分钟体态练习（<a href="#go">跟练</a>）：</p>${['breath','ptilt','deadbug','side','prow','carry','angel','chin','hipflex','door'].map(id=>mvRow(id)).join('')}`;
  }else if(p.type==='stretch'){
   h+=mvRow('cool','睡前 10 分钟');
  }else if(p.type==='test'){
@@ -507,7 +510,7 @@ function buildSeq(k,rounds){
   add('热身',W('bridge',{reps:'10 次'}),8);
   add('热身',W('inch',{reps:'5 次'}),10);
  }
- [W('breath',{reps:'5 次呼吸'}),W('deadbug',{reps:'每边 6 次'}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20}),W('prow',{reps:'每边 10 次'}),W('carry',{reps:'左右各约 20 步'}),W('angel',{reps:'8 到 10 次'}),W('chin',{reps:'10 次，每次停 5 秒'}),W('door',{n:'门框拉伸 左边',sec:30}),W('door',{n:'门框拉伸 右边',sec:30})].forEach(o=>add('体态',o,10));
+ [W('breath',{reps:'5 次呼吸'}),W('ptilt',{reps:'10 次，每次停 3 到 5 秒'}),W('deadbug',{reps:'每边 6 次'}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20}),W('prow',{reps:'每边 10 次'}),W('carry',{reps:'左右各约 20 步'}),W('angel',{reps:'8 到 10 次'}),W('chin',{reps:'8 次，每次停 5 秒'}),W('hipflex',{n:'髋屈肌拉伸 左腿在后',sec:30}),W('hipflex',{n:'髋屈肌拉伸 右腿在后',sec:30}),W('door',{n:'门框拉伸 左边',sec:20}),W('door',{n:'门框拉伸 右边',sec:20})].forEach(o=>add('体态',o,10));
  if(k!=='P'){
   const L=k==='A'?[W('bridge',{reps:'12 到 15 次'}),W('push',{reps:'6 到 12 次'}),W('row',{reps:'每边 10 到 15 次'}),W('curl',{reps:'12 到 15 次'}),W('donkey',{reps:'每边 12 到 15 次'}),W('rev',{reps:'10 到 12 次'})]
    :[W('thrust',{reps:'每边 10 到 12 次'}),W('press',{reps:'10 到 15 次'}),W('dip',{reps:'8 到 12 次'}),W('ohx',{reps:'12 到 15 次'}),W('lift',{reps:'每边 15 次'}),W('plank',{sec:30}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20})];
