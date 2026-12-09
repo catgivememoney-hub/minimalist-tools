@@ -61,9 +61,11 @@ h3{font-weight:800;font-size:18px;margin:26px 0 10px;color:var(--ink)}
 .vbox{margin-top:10px}
 .vframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#1c1c1e}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.vbar .vid{min-height:36px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
-.clip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:13px;color:var(--soft)}
+.clip{margin-top:8px;font-size:13px;color:var(--soft)}
+.clip summary{cursor:pointer;list-style:none}
+.clip summary::-webkit-details-marker{display:none}
+.clip summary::after{content:' · 改';color:var(--ink);font-weight:700}
+.cliprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .clip input{width:72px;font:inherit;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
 .clip .ok{color:var(--green);font-weight:700}
 .player .vbox{max-width:560px;margin:8px auto 0;text-align:left}
@@ -114,12 +116,6 @@ ul.tight li{margin:4px 0}
 .ctl button{font:inherit;font-weight:700;min-height:48px;border:1px solid #e4e5e8;background:var(--field);color:var(--ink);border-radius:999px;cursor:pointer}
 .ctl .main{grid-column:1/-1;background:var(--ink);color:#fff;border:0;font-size:18px;min-height:56px}
 .player .vid{margin-top:6px}
-.pics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:10px 0 6px}
-.pics figure{margin:0}
-.pics img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;background:var(--field)}
-.pics figcaption{font-size:13px;color:var(--soft);text-align:center;margin-top:2px}
-.plpics{max-width:560px;margin:6px auto 0}
-.plpics+.cue{margin-top:4px}
 </style>
 </head>
 <body>
@@ -151,7 +147,7 @@ ul.tight li{margin:4px 0}
     <div class="row" id="roundRow"><span>力量做几轮</span><span class="seg" id="goRounds"><button type="button" data-r="1">1</button> <button type="button" data-r="2">2</button> <button type="button" data-r="3">3</button></span></div>
     <label class="check" style="border:0"><input type="checkbox" id="goVoice" checked><span>叮声提示（倒数 3 秒和换动作时）</span></label>
     <p><button class="big" id="goStart" type="button">开始</button></p>
-    <p class="small">跟练时每个动作下面有“播放示范”，视频就在这页里播，计时照常走。每个动作只播哪几秒，可以在“动作”页里设，设一次以后都按这个播。练之前最好先把每个动作的视频看一遍。</p>
+    <p class="small">跟练时屏幕上直接放当前动作的视频（静音播放，点视频可以开声音），只播示范动作的那一段，计时照常走。</p>
   </div>
   <div id="goPlayer" hidden>
     <div class="player" id="pl">
@@ -213,7 +209,7 @@ ul.tight li{margin:4px 0}
 
 <section id="v-moves" hidden>
   <h2>动作和视频</h2>
-  <p class="small">每个动作有示范图和视频。照片来自 Free Exercise DB（公开的免费动作图库），标“示意图”的是我画的简图，用来看姿势。视频就在卡片里播。每个视频下面可以填“从第几秒到第几秒”，按保存后，这个动作以后都只播这一段（存在这台设备的浏览器里）。可以写秒数，也可以写 1:05 这种。视频是我按标题、频道和简介挑的，第一次看时留意一下是不是这个动作。</p>
+  <p class="small">每个视频只播示范动作的那一段，秒数是我按画面挑好的。想改的话点视频下面的“现在播…到…”，填新的秒数保存（只存在这台设备的浏览器里），“恢复默认”就回到我挑的那段。</p>
   <div id="moveGroups"></div>
 </section>
 
@@ -311,20 +307,6 @@ const M={
  plank:{n:'平板支撑',r:'20 到 40 秒',c:'肚子收紧，腰不塌，一直正常呼吸。做完接侧平板。',e:'跪姿',h:'延长时间',w:'腹、腰',v:'ASdvN_XEl_c',vt:'Planks for Beginners | Bowflex',ch:'BowFlex'},
  cool:{n:'收尾拉伸',r:'5 分钟',c:'大腿前侧、后侧、臀、胸口、肩膀各拉 20 到 30 秒。',v:'gReyjvj6izA',vt:'5-Minute Total Body Cool Down Stretch (Post-Workout)',ch:'Le Sweat'}
 };
-const PIC={
- march:[['march.svg']],circle:[['Arm_Circles-0.jpg']],catcow:[['Cat_Stretch-0.jpg'],['Cat_Stretch-1.jpg']],inch:[['Inchworm-0.jpg'],['Inchworm-1.jpg']],
- breath:[['breath.svg']],deadbug:[['Dead_Bug-0.jpg'],['Dead_Bug-1.jpg']],side:[['Side_Bridge-0.jpg'],['Side_Bridge-1.jpg']],
- prow:[['One-Arm_Dumbbell_Row-0.jpg'],['One-Arm_Dumbbell_Row-1.jpg']],row:[['One-Arm_Dumbbell_Row-0.jpg'],['One-Arm_Dumbbell_Row-1.jpg']],
- carry:[['Farmers_Walk-1.jpg']],angel:[['angel.svg']],chin:[['chin.svg']],door:[['door.svg']],
- bridge:[['Butt_Lift_Bridge-0.jpg'],['Butt_Lift_Bridge-1.jpg']],push:[['Incline_Push-Up-0.jpg'],['Incline_Push-Up-1.jpg']],
- curl:[['Dumbbell_Alternate_Bicep_Curl-0.jpg'],['Dumbbell_Alternate_Bicep_Curl-1.jpg']],donkey:[['Glute_Kickback-0.jpg'],['Glute_Kickback-1.jpg']],
- rev:[['Reverse_Crunch-0.jpg'],['Reverse_Crunch-1.jpg']],thrust:[['Barbell_Hip_Thrust-0.jpg'],['Barbell_Hip_Thrust-1.jpg']],
- press:[['Seated_Dumbbell_Press-1.jpg'],['Seated_Dumbbell_Press-0.jpg']],dip:[['Bench_Dips-0.jpg'],['Bench_Dips-1.jpg']],
- ohx:[['Seated_Triceps_Press-0.jpg'],['Seated_Triceps_Press-1.jpg']],lift:[['lift.svg']],plank:[['Plank-1.jpg']],
- cool:[['Hamstring_Stretch-1.jpg','大腿后侧'],['Shoulder_Stretch-1.jpg','肩膀']]
-};
-const PNOTE={catcow:'左图四点跪姿，右图拱背低头；塌背抬头就是反过来往下塌。',side:'图里腿伸直，是变难的版本；你先跪姿做。',prow:'图里扶长凳，你一手扶椅子就行。',row:'图里扶长凳，你一手扶椅子就行。',carry:'图里两手都拎重物；你只用一只手拎 1 个哑铃。',push:'图里撑箱子，你撑厨房台面或沙发。',thrust:'图里用杠铃、双脚；你肩膀靠沙发，单腿做，可以把哑铃压在胯上。',dip:'图里脚搭在箱子上，是变难的版本；你先膝盖弯着、脚踩地。',cool:'图里用带子拉；没有带子用毛巾或直接用手。'};
-const pics=id=>{const L=PIC[id]||[];const two=L.length>1;return `<div class="pics">${L.map((x,i)=>`<figure><img src="img/${x[0]}" alt="${esc(M[id].n)}${x[1]?' '+esc(x[1]):two?(i?' 结束':' 开始'):''}" loading="lazy">${x[1]||two?`<figcaption>${esc(x[1]||(i?'结束':'开始'))}</figcaption>`:''}</figure>`).join('')}</div>${L.some(x=>x[0].endsWith('.svg'))?'<p class="small">示意图</p>':''}${PNOTE[id]?`<p class="small">${PNOTE[id]}</p>`:''}`};
 const GROUPS=[
  {t:'热身 5 分钟',ids:['march','circle','catcow','bridge','inch'],warm:true},
  {t:'体态练习 10 分钟',ids:['breath','deadbug','side','prow','carry','angel','chin','door']},
@@ -334,30 +316,30 @@ const GROUPS=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const vbtn=id=>`<a class="vid" href="#m-${id}">${PLAY}视频</a>`;
+const DEF={oyEFuCjlVng:{s:0},P3dzI9opLGE:{s:7,e:40},'1Y0YjXS9sKI':{s:10,e:50},'9UPNa7mbhqA':{s:0,e:55},sJ4zHfxT7vA:{s:24,e:90},'bxn9FBrt4-A':{s:0},s8Hh8UI0l_Q:{s:34,e:110},S_kOe9mOLlg:{s:0},'7jfXW_R4mPY':{s:0,e:14},'1UU4VvklQ44':{s:10,e:58},TWzly9Xswt8:{s:63},Yh5HQiz8Bkw:{s:0,e:22},'OUgsJ8-Vi0E':{s:10,e:80},y8I66lWtNB8:{s:0},'nBzLCE-dcRQ':{s:0,e:45},H4pN32BNeHk:{s:13,e:75},XY8KzdDcMFg:{s:0},GoqoWSAiOsA:{s:0},'4ERVblKZzHc':{s:55,e:95},'0326dy_-CzM':{s:20,e:65},bVfZIlxBMqU:{s:15,e:38},'6kGfIGy2YGg':{s:0},ASdvN_XEl_c:{s:19,e:100},gReyjvj6izA:{s:0}};
 let clips={};try{clips=JSON.parse(localStorage.getItem('meowClip')||'{}')}catch(e){}
 const saveClips=()=>{try{localStorage.setItem('meowClip',JSON.stringify(clips))}catch(e){}};
+const clipOf=id=>clips[M[id].v]||DEF[M[id].v]||{};
 const toSec=t=>{t=String(t||'').trim().replace('：',':');if(!t)return null;const p=t.split(':').map(Number);if(p.some(x=>isNaN(x)||x<0))return NaN;return Math.round(p.reduce((a,x)=>a*60+x,0))};
 const clipFmt=n=>n==null?'':(n>=60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):String(n));
-const clipTxt=id=>{const c=clips[M[id].v]||{};return c.s==null&&c.e==null?'现在播整个视频':`现在播 ${clipFmt(c.s||0)} 到 ${c.e==null?'结尾':clipFmt(c.e)}`};
-const embed=id=>{const c=clips[M[id].v]||{};let q='autoplay=1&rel=0&playsinline=1&modestbranding=1';if(c.s)q+='&start='+c.s;if(c.e)q+='&end='+c.e;return `https://www.youtube-nocookie.com/embed/${M[id].v}?${q}`};
-const vbox=(id,edit)=>{const c=clips[M[id].v]||{};return `<div class="vbox" data-id="${id}"><div class="vbar"><button type="button" class="vid" data-act="play">${PLAY}播放示范</button><a class="vid" href="${YT}${M[id].v}${c.s?'&t='+c.s+'s':''}" target="_blank" rel="noopener">在 YouTube 打开</a></div>${edit?`<div class="clip"><span>只播</span><input inputmode="numeric" data-f="s" placeholder="开始" value="${clipFmt(c.s)}" aria-label="开始秒数"><span>到</span><input inputmode="numeric" data-f="e" placeholder="结束" value="${clipFmt(c.e)}" aria-label="结束秒数"><button type="button" class="vid" data-act="save">保存</button><span class="ct">${clipTxt(id)}</span></div>`:''}</div>`};
-function stopVids(){document.querySelectorAll('.vframe,.vbox [data-again]').forEach(f=>f.remove());document.querySelectorAll('.vbox [data-act=play]').forEach(b=>b.innerHTML=PLAY+'播放示范')}
-document.addEventListener('click',ev=>{const b=ev.target.closest('.vbox [data-act]');if(!b)return;const box=b.closest('.vbox'),id=box.dataset.id;
- if(b.dataset.act==='play'){const had=box.querySelector('.vframe');stopVids();if(had&&b.dataset.again!=='1'){return}
-  const f=document.createElement('div');f.className='vframe';f.innerHTML=`<iframe src="${embed(id)}" title="${esc(M[id].n)} 示范视频" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;box.prepend(f);box.querySelector('.vbar [data-act=play]').innerHTML=PLAY+'收起视频';
-  const r=document.createElement('button');r.type='button';r.className='vid';r.dataset.act='play';r.dataset.again='1';r.textContent='重播这一段';box.querySelector('.vbar').append(r)}
- if(b.dataset.act==='save'){const s=toSec(box.querySelector('[data-f=s]').value),e=toSec(box.querySelector('[data-f=e]').value),ct=box.querySelector('.ct');
+const clipTxt=id=>{const c=clipOf(id);return `现在播 ${clipFmt(c.s||0)} 到 ${c.e==null?'结尾':clipFmt(c.e)}`};
+const embed=(id,auto)=>{const c=clipOf(id);let q='rel=0&playsinline=1&modestbranding=1&enablejsapi=1';if(auto)q+='&autoplay=1&mute=1';if(c.s)q+='&start='+c.s;if(c.e)q+='&end='+c.e;return `https://www.youtube-nocookie.com/embed/${M[id].v}?${q}`};
+const vbox=(id,edit,auto)=>`<div class="vbox" data-id="${id}"><div class="vframe"><iframe src="${embed(id,auto)}" ${auto?'':'loading="lazy" '}title="${esc(M[id].n)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${edit?`<details class="clip"><summary>${clipTxt(id)}</summary><div class="cliprow"><span>改成</span><input inputmode="numeric" data-f="s" placeholder="开始" value="${clipFmt(clipOf(id).s)}" aria-label="开始秒数"><span>到</span><input inputmode="numeric" data-f="e" placeholder="结尾" value="${clipFmt(clipOf(id).e)}" aria-label="结束秒数"><button type="button" class="vid" data-act="save">保存</button><button type="button" class="vid" data-act="reset">恢复默认</button><span class="ct"></span></div></details>`:''}</div>`;
+function stopVids(){document.querySelectorAll('.vframe iframe').forEach(f=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*')}catch(e){}})}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.vbox [data-act]');if(!b)return;const box=b.closest('.vbox'),id=box.dataset.id,v=M[id].v,ct=box.querySelector('.ct');
+ if(b.dataset.act==='save'){const s=toSec(box.querySelector('[data-f=s]').value),e=toSec(box.querySelector('[data-f=e]').value);
   if(Number.isNaN(s)||Number.isNaN(e)){ct.textContent='格式不对，写秒数或 1:05';ct.className='ct';return}
-  if(s!=null&&e!=null&&e<=s){ct.textContent='结束要比开始晚';ct.className='ct';return}
-  const v=M[id].v;if(s==null&&e==null)delete clips[v];else clips[v]={s:s||0,e:e};saveClips();
-  document.querySelectorAll('.vbox').forEach(x=>{if(M[x.dataset.id].v===v){const t=x.querySelector('.ct');if(t){t.textContent='已保存 · '+clipTxt(x.dataset.id);t.className='ct ok'}x.querySelectorAll('[data-f=s]').forEach(i=>i.value=clipFmt(clips[v]?.s));x.querySelectorAll('[data-f=e]').forEach(i=>i.value=clipFmt(clips[v]?.e))}});
-  const fr=box.querySelector('.vframe iframe');if(fr)fr.src=embed(id)}
+  if(s!=null&&e!=null&&e<=s){ct.textContent='结尾要比开始晚';ct.className='ct';return}
+  clips[v]={s:s||0,e:e};}
+ if(b.dataset.act==='reset')delete clips[v];
+ saveClips();
+ document.querySelectorAll('.vbox').forEach(x=>{if(M[x.dataset.id].v!==v)return;const sm=x.querySelector('summary');if(sm)sm.textContent=clipTxt(x.dataset.id);x.querySelectorAll('[data-f=s]').forEach(i=>i.value=clipFmt(clipOf(x.dataset.id).s));x.querySelectorAll('[data-f=e]').forEach(i=>i.value=clipFmt(clipOf(x.dataset.id).e));const t=x.querySelector('.ct');if(t){t.textContent='已保存';t.className='ct ok'}const f=x.querySelector('iframe');if(f)f.src=embed(x.dataset.id,/autoplay=1/.test(f.src))});
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('.clip input')){ev.preventDefault();ev.target.closest('.vbox').querySelector('[data-act=save]').click()}});
 const mvRow=(id,reps)=>`<div class="mv"><div><div class="n"><a href="#m-${id}" style="text-decoration:none">${esc(M[id].n)}</a></div><div class="r">${esc(reps||M[id].r)}</div></div>${vbtn(id)}</div>`;
 
 /* move library */
-document.getElementById('moveGroups').innerHTML=GROUPS.map(g=>`<h3>${g.t}</h3><div class="cards">${g.ids.filter((id,i)=>!(g.warm&&id==='bridge')).map(id=>{const m=M[id];return `<div class="card" id="m-${g.t==='体态练习 10 分钟'&&id==='side'?'side':id}${g.t==='力量 B'&&id==='side'?'-b':''}"><h4>${esc(m.n)}</h4><div class="meta">${esc(m.r)}${m.w?' · 练'+esc(m.w):''}</div>${pics(id)}<p>${esc(m.c)}</p>${m.e?`<p class="small">简单版：${esc(m.e)}　变难：${esc(m.h)}</p>`:''}${vbox(id,true)}<div class="vt">${esc(m.vt)} · ${esc(m.ch)}</div></div>`}).join('')}</div>${g.warm?'<p class="small">热身里的臀桥做 10 次，视频在力量 A 里。</p>':''}`).join('');
+document.getElementById('moveGroups').innerHTML=GROUPS.map(g=>`<h3>${g.t}</h3><div class="cards">${g.ids.filter((id,i)=>!(g.warm&&id==='bridge')).map(id=>{const m=M[id];return `<div class="card" id="m-${g.t==='体态练习 10 分钟'&&id==='side'?'side':id}${g.t==='力量 B'&&id==='side'?'-b':''}"><h4>${esc(m.n)}</h4><div class="meta">${esc(m.r)}${m.w?' · 练'+esc(m.w):''}</div>${vbox(id,true)}<p>${esc(m.c)}</p>${m.e?`<p class="small">简单版：${esc(m.e)}　变难：${esc(m.h)}</p>`:''}<div class="vt">${esc(m.vt)} · ${esc(m.ch)}</div></div>`}).join('')}</div>${g.warm?'<p class="small">热身里的臀桥做 10 次，视频在力量 A 里。</p>':''}`).join('');
 
 /* schedule */
 const pad=n=>String(n).padStart(2,'0');
@@ -572,11 +554,11 @@ function show(){
  if(phase==='rest'){
   $('plLabel').textContent='下一个';
   $('plName').textContent=nx.n;$('plReps').textContent=nx.sec?nx.sec+' 秒':nx.reps;$('plCue').textContent=M[nx.id].c;
-  stopVids();$('plVid').innerHTML=vbox(nx.id);$('plPics').innerHTML=pics(nx.id);$('plMain').textContent='跳过休息';
+  $('plVid').innerHTML=vbox(nx.id,false,true);$('plPics').innerHTML='';$('plMain').textContent='跳过休息';
  }else{
   $('plLabel').textContent=`第 ${qi+1} / ${Q.length} 个`;
   $('plName').textContent=s.n;$('plReps').textContent=s.sec?(s.reps||''):s.reps;$('plCue').textContent=m.c;
-  stopVids();$('plVid').innerHTML=vbox(s.id);$('plPics').innerHTML=pics(s.id);$('plMain').textContent=s.sec?'提前完成':'做完了';
+  $('plVid').innerHTML=vbox(s.id,false,true);$('plPics').innerHTML='';$('plMain').textContent=s.sec?'提前完成':'做完了';
  }
  $('plClock').hidden=!(phase==='rest'||s.sec);
  $('plClock').textContent=fmt(Math.max(0,Math.ceil(left)));
