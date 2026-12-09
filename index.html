@@ -140,16 +140,16 @@ ul.tight li{margin:4px 0}
 <section id="v-go" hidden>
   <div id="goSetup">
     <h2>跟练</h2>
-    <p>点开始后一个动作接一个动作带你练：定时的动作自动倒计时，数次数的动作做完点“做完了”，然后自动休息，屏幕上显示下一个动作。</p>
+    <p>点一次开始就不用再碰手机：每个动作都有倒计时，视频静音循环放示范那一段，时间到自动休息，再自动进下一个，一直到练完。</p>
     <div class="go-pick" id="goPick">
-      <button class="pick" type="button" data-k="A"><b>体态 + 力量 A</b><span>热身、体态、俯卧撑划船弯举臂屈伸臀桥驴踢卷腹、拉伸，约 40 分钟</span></button>
-      <button class="pick" type="button" data-k="B"><b>体态 + 力量 B</b><span>热身、体态、推举颈后臂屈伸弯举臀推抬腿平板、拉伸，约 40 分钟</span></button>
+      <button class="pick" type="button" data-k="A"><b>体态 + 力量 A</b><span>热身、体态、俯卧撑划船弯举臂屈伸臀桥驴踢卷腹、拉伸</span></button>
+      <button class="pick" type="button" data-k="B"><b>体态 + 力量 B</b><span>热身、体态、推举颈后臂屈伸弯举臀推抬腿平板、拉伸</span></button>
       <button class="pick" type="button" data-k="P"><b>只做体态</b><span>轻松日或想多练一点时，约 10 分钟</span></button>
     </div>
-    <div class="row" id="roundRow"><span>力量做几轮</span><span class="seg" id="goRounds"><button type="button" data-r="1">1</button> <button type="button" data-r="2">2</button> <button type="button" data-r="3">3</button></span></div>
-    <label class="check" style="border:0"><input type="checkbox" id="goVoice" checked><span>叮声提示（倒数 3 秒和换动作时）</span></label>
+    <div class="row" id="roundRow"><span>力量做几轮（2 轮约 37 分钟，3 轮约 43 分钟）</span><span class="seg" id="goRounds"><button type="button" data-r="1">1</button> <button type="button" data-r="2">2</button> <button type="button" data-r="3">3</button></span></div>
+    <label class="check" style="border:0"><input type="checkbox" id="goVoice" checked><span>叮声提示（换动作前叮 3 下，开始休息低叮一声，开始下个动作高叮两声）</span></label>
     <p><button class="big" id="goStart" type="button">开始</button></p>
-    <p class="small">跟练时屏幕上直接放当前动作的视频（静音播放，点视频可以开声音），只播示范动作的那一段，计时照常走。</p>
+    <p class="small">次数按正常速度估好了时间；做得快可以点“提前完成”，跟不上就做到哪算哪。手机放稳，屏幕会保持亮着。</p>
   </div>
   <div id="goPlayer" hidden>
     <div class="player" id="pl">
@@ -181,7 +181,7 @@ ul.tight li{margin:4px 0}
   <ol class="steps">
     <li><b>热身 5 分钟</b><br><span class="small">踏步、画圈、猫牛式、臀桥、尺蠖爬</span></li>
     <li><b>体态练习 10 分钟</b><br><span class="small">练肋骨、圆肩和骨盆前倾，看医生之前也能做，哪里疼就停</span></li>
-    <li><b>力量 A 或 B，20 分钟</b><br><span class="small">一个动作做一组，歇 45 到 60 秒做下一个，全做完算一轮；每组停在还能再做 2 个</span></li>
+    <li><b>力量 A 或 B，2 到 3 轮</b><br><span class="small">一个动作做一组，歇 45 秒做下一个（3 轮时歇 30 秒），全做完算一轮；每组停在还能再做 2 个</span></li>
     <li><b>拉伸 5 分钟</b><br><span class="small">大腿前后、臀、胸口、肩膀各 20 到 30 秒</span></li>
   </ol>
   <h3>平常一周</h3>
@@ -199,15 +199,8 @@ ul.tight li{margin:4px 0}
   <h3>这个月怎么排（避开期末）</h3>
   <div class="tbl"><table class="stack"><thead><tr><th>哪周</th><th>安排</th></tr></thead><tbody id="monthRows"></tbody></table></div>
   <h3>变轻了怎么加难度</h3>
-  <p>一个动作连续两次都轻松做满最高次数，就往下加一级，一次只加一样：</p>
-  <ul class="tight">
-    <li><b>先加次数：</b>10 次加到 15 次</li>
-    <li><b>再放慢：</b>放下数 3 秒；弯举、臀桥在最高点停 2 秒</li>
-    <li><b>换难的版本：</b>臀桥变单腿，台面俯卧撑变地面，臂屈伸把腿伸直</li>
-    <li><b>加轮数：</b>1 轮到 2 轮、3 轮</li>
-    <li><b>缩短休息：</b>60 秒缩到 45 秒</li>
-  </ul>
-  <p><b>换了重哑铃以后：</b>每组 8 到 12 次，做 3 组（就是 3 轮），组间歇 60 到 90 秒，每组停在还能再做 2 个。3 组都能做满 12 次，下次再换更重的。每个动作具体怎么加，看“动作”页每个视频下面的提示。</p>
+  <p>连续两次都轻松做满，就加一样：先加次数，再放慢（放下数 3 秒），再换难的版本，最后加轮数。每个动作具体怎么加，看“动作”页视频下面的提示。</p>
+  <p><b>换了重哑铃以后：</b>每组 8 到 12 次，做 3 组（就是 3 轮，同一个动作隔一轮再做，中间就歇够了），每组停在还能再做 2 个。3 组都能做满 12 次，下次再换更重的。</p>
   <p>5 磅弯举可能第 2 周就嫌轻。想把手臂练粗，后面最好有一对 10 到 15 磅或可调节的哑铃，这个跟爸妈商量。</p>
   <h3>腰、手臂、臀、腿</h3>
   <ul class="tight">
@@ -320,8 +313,8 @@ const clipOf=id=>clips[M[id].v]||DEF[M[id].v]||{};
 const toSec=t=>{t=String(t||'').trim().replace('：',':');if(!t)return null;const p=t.split(':').map(Number);if(p.some(x=>isNaN(x)||x<0))return NaN;return Math.round(p.reduce((a,x)=>a*60+x,0))};
 const clipFmt=n=>n==null?'':(n>=60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):String(n));
 const clipTxt=id=>{const c=clipOf(id);return `现在播 ${clipFmt(c.s||0)} 到 ${c.e==null?'结尾':clipFmt(c.e)}`};
-const embed=(id,auto,ov)=>{const c=ov||clipOf(id);let q='rel=0&playsinline=1&modestbranding=1&enablejsapi=1';if(auto)q+='&autoplay=1&mute=1';if(c.s)q+='&start='+c.s;if(c.e)q+='&end='+c.e;return `https://www.youtube-nocookie.com/embed/${M[id].v}?${q}`};
-const vbox=(id,edit,auto,ov)=>`<div class="vbox" data-id="${id}"><div class="vframe"><iframe src="${embed(id,auto,ov)}" ${auto?'':'loading="lazy" '}title="${esc(M[id].n)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${edit?`<details class="clip"><summary>${clipTxt(id)}</summary><div class="cliprow"><span>改成</span><input inputmode="numeric" data-f="s" placeholder="开始" value="${clipFmt(clipOf(id).s)}" aria-label="开始秒数"><span>到</span><input inputmode="numeric" data-f="e" placeholder="结尾" value="${clipFmt(clipOf(id).e)}" aria-label="结束秒数"><button type="button" class="vid" data-act="save">保存</button><button type="button" class="vid" data-act="reset">恢复默认</button><span class="ct"></span></div></details>`:''}</div>`;
+const embed=(id,auto,ov)=>{const c=ov||clipOf(id);let q='rel=0&playsinline=1&modestbranding=1&enablejsapi=1';if(auto){q+='&autoplay=1&mute=1';if(/^https?:/.test(location.origin))q+='&origin='+encodeURIComponent(location.origin)}if(c.s)q+='&start='+c.s;if(c.e)q+='&end='+c.e;return `https://www.youtube-nocookie.com/embed/${M[id].v}?${q}`};
+const vbox=(id,edit,auto,ov)=>`<div class="vbox" data-id="${id}"><div class="vframe"><iframe src="${embed(id,auto,ov)}" data-s="${(ov||clipOf(id)).s||0}" data-e="${(ov||clipOf(id)).e??''}" ${auto?'':'loading="lazy" '}title="${esc(M[id].n)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${edit?`<details class="clip"><summary>${clipTxt(id)}</summary><div class="cliprow"><span>改成</span><input inputmode="numeric" data-f="s" placeholder="开始" value="${clipFmt(clipOf(id).s)}" aria-label="开始秒数"><span>到</span><input inputmode="numeric" data-f="e" placeholder="结尾" value="${clipFmt(clipOf(id).e)}" aria-label="结束秒数"><button type="button" class="vid" data-act="save">保存</button><button type="button" class="vid" data-act="reset">恢复默认</button><span class="ct"></span></div></details>`:''}</div>`;
 function stopVids(){document.querySelectorAll('.vframe iframe').forEach(f=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*')}catch(e){}})}
 document.addEventListener('click',ev=>{const b=ev.target.closest('.vbox [data-act]');if(!b)return;const box=b.closest('.vbox'),id=box.dataset.id,v=M[id].v,ct=box.querySelector('.ct');
  if(b.dataset.act==='save'){const s=toSec(box.querySelector('[data-f=s]').value),e=toSec(box.querySelector('[data-f=e]').value);
@@ -492,7 +485,7 @@ function renderDay(){
   h+=`<ol class="steps">
    <li><b>热身 5 分钟</b>${['march','circle','catcow','bridge','inch'].map(id=>mvRow(id,id==='bridge'?'10 次':'')).join('')}</li>
    <li><b>体态练习 10 分钟</b>${['breath','ptilt','deadbug','side','prow','carry','angel','chin','hipflex','door'].map(id=>mvRow(id)).join('')}</li>
-   <li><b>力量 ${p.type} × ${p.rounds} 轮</b><div class="small">每个动作一组，歇 45 到 60 秒</div>${ids.map(id=>mvRow(id)).join('')}</li>
+   <li><b>力量 ${p.type} × ${p.rounds} 轮</b><div class="small">每个动作一组，中间歇 30 到 45 秒</div>${ids.map(id=>mvRow(id)).join('')}</li>
    <li><b>拉伸 5 分钟</b>${mvRow('cool')}</li></ol><p><a class="big" style="display:inline-block;text-decoration:none" href="#go">开始跟练</a></p><p class="small">今天太忙：只做 10 分钟体态（跟练里选“只做体态”）。</p>`;
  }else if(p.type==='cardio'){
   h+=`<ul class="tight"><li><b>投篮：</b>去球场投篮、运球</li><li><b>快走：</b>放学走回家或去公园</li><li><b>跳绳：</b>跳 1 分钟歇 1 分钟，10 到 15 组</li></ul><p class="small">今天太忙：换成 10 分钟体态（<a href="#go">跟练</a>里选“只做体态”）。</p>`;
@@ -520,21 +513,22 @@ document.getElementById('next').addEventListener('click',()=>shift(1));
 document.getElementById('home').addEventListener('click',()=>{cur=new Date(today);renderDay()});
 
 /* follow-along */
-const W=(id,o)=>Object.assign({id,n:M[id].n,reps:'',sec:0},o);
+const AUTO={circle:30,catcow:40,bridge:40,inch:45,breath:50,ptilt:60,deadbug:45,prow:50,carry:45,angel:40,chin:50,push:40,row:55,curl:45,dip:40,donkey:55,rev:40,press:45,ohx:45,thrust:55,lift:55};
+const W=(id,o)=>{const w=Object.assign({id,n:M[id].n,reps:'',sec:0},o);if(!w.sec)w.sec=AUTO[id]||40;return w};
 function buildSeq(k,rounds){
  const q=[];const add=(part,o,rest)=>q.push(Object.assign({part,rest},o));
  if(k!=='P'){
   add('热身',W('march',{sec:60}),8);
   add('热身',W('circle',{reps:'前后各 10 次'}),8);
   add('热身',W('catcow',{reps:'10 次'}),8);
-  add('热身',W('bridge',{reps:'10 次'}),8);
+  add('热身',W('bridge',{reps:'10 次',sec:35}),8);
   add('热身',W('inch',{reps:'5 次'}),10);
  }
  [W('breath',{reps:'5 次呼吸'}),W('ptilt',{reps:'10 次，每次停 3 到 5 秒'}),W('deadbug',{reps:'每边 6 次'}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20}),W('prow',{reps:'每边 10 次'}),W('carry',{reps:'左右各约 20 步'}),W('angel',{reps:'8 到 10 次'}),W('chin',{reps:'8 次，每次停 5 秒'}),W('hipflex',{n:'髋屈肌拉伸 左腿在后',sec:30}),W('hipflex',{n:'髋屈肌拉伸 右腿在后',sec:30}),W('door',{n:'门框拉伸 左边',sec:20}),W('door',{n:'门框拉伸 右边',sec:20})].forEach(o=>add('体态',o,10));
  if(k!=='P'){
   const L=k==='A'?[W('push',{reps:'6 到 12 次'}),W('row',{reps:'每边 10 到 15 次'}),W('curl',{reps:'12 到 15 次'}),W('dip',{reps:'8 到 12 次'}),W('bridge',{reps:'12 到 15 次'}),W('donkey',{reps:'每边 12 到 15 次'}),W('rev',{reps:'10 到 12 次'})]
    :[W('press',{reps:'10 到 15 次'}),W('ohx',{reps:'12 到 15 次'}),W('curl',{reps:'12 到 15 次'}),W('thrust',{reps:'每边 10 到 12 次'}),W('lift',{reps:'每边 15 次'}),W('plank',{sec:30}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20})];
-  for(let r=1;r<=rounds;r++)L.forEach((o,j)=>add(`力量 ${k} 第 ${r}/${rounds} 轮`,Object.assign({},o),k==='B'&&(o.id==='plank'||(o.id==='side'&&o.n.includes('左')))?10:(j===L.length-1&&r===rounds?10:50)));
+  for(let r=1;r<=rounds;r++)L.forEach((o,j)=>add(`力量 ${k} 第 ${r}/${rounds} 轮`,Object.assign({},o),k==='B'&&(o.id==='plank'||(o.id==='side'&&o.n.includes('左')))?10:(j===L.length-1&&r===rounds?10:(rounds>=3?30:45))));
   [['大腿前侧',118,150],['大腿后侧',240,280],['臀部',280,300],['胸口',75,115],['肩膀',22,62]].forEach(([x,a,b])=>add('拉伸',W('cool',{n:'拉伸'+x,sec:30,reps:'左右各 15 秒',clip:{s:a,e:b}}),5));
  }
  q[q.length-1].rest=0;return q;
@@ -549,6 +543,17 @@ function say(){}
 function ding(f,at){try{if(!actx||!goVoice)return;const t=actx.currentTime+(at||0),o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+1)}catch(e){}}
 const dings=n=>{for(let k=0;k<n;k++)ding(587,k*.22)};
 const fmt=s=>s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:String(s);
+function ytCmd(f,func,args){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:args||[]}),'*')}catch(e){}}
+function hookPlayer(){const f=document.querySelector('#plVid iframe');if(!f)return;f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'pl',channel:'widget'}),'*')}catch(e){}ytCmd(f,'mute');ytCmd(f,'addEventListener',['onStateChange'])})}
+function loopBack(f){ytCmd(f,'seekTo',[+f.dataset.s||0,true]);ytCmd(f,'mute');ytCmd(f,'playVideo')}
+window.addEventListener('message',e=>{
+ if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)||!tick)return;
+ let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}
+ const f=[...document.querySelectorAll('#plVid iframe')].find(x=>x.contentWindow===e.source);if(!f||!d)return;
+ const st=d.event==='onStateChange'?d.info:(d.info&&d.info.playerState);
+ const t=d.info&&d.info.currentTime,end=f.dataset.e===''?NaN:+f.dataset.e;
+ if(st===0||(typeof t==='number'&&end>0&&t>=end-.25))loopBack(f);
+});
 function startTimer(sec){left=sec;endAt=Date.now()+sec*1000;paused=false;$('plPause').textContent='暂停'}
 function show(){
  const s=Q[qi],nx=Q[qi+1],m=M[s.id];
@@ -558,11 +563,11 @@ function show(){
  if(phase==='rest'){
   $('plLabel').textContent='下一个';
   $('plName').textContent=nx.n;$('plReps').textContent=nx.sec?nx.sec+' 秒':nx.reps;$('plCue').textContent=M[nx.id].c;$('plTip').innerHTML='';
-  $('plVid').innerHTML=vbox(nx.id,false,true,nx.clip);$('plPics').innerHTML='';$('plMain').textContent='跳过休息';
+  $('plVid').innerHTML=vbox(nx.id,false,true,nx.clip);hookPlayer();$('plPics').innerHTML='';$('plMain').textContent='跳过休息';
  }else{
   $('plLabel').textContent=`第 ${qi+1} / ${Q.length} 个`;
   $('plName').textContent=s.n;$('plReps').textContent=s.sec?(s.reps||''):s.reps;$('plCue').textContent=m.c;$('plTip').innerHTML=String(s.part).startsWith('力量')?tipBox(m):'';
-  $('plVid').innerHTML=vbox(s.id,false,true,s.clip);$('plPics').innerHTML='';$('plMain').textContent=s.sec?'提前完成':'做完了';
+  $('plVid').innerHTML=vbox(s.id,false,true,s.clip);hookPlayer();$('plPics').innerHTML='';$('plMain').textContent='提前完成';
  }
  $('plClock').hidden=!(phase==='rest'||s.sec);
  $('plClock').textContent=fmt(Math.max(0,Math.ceil(left)));
@@ -570,17 +575,17 @@ function show(){
 }
 function enter(i,ph){
  qi=i;phase=ph;const s=Q[qi];
- if(ph==='work'){if(s.sec)startTimer(s.sec);else{left=0;endAt=0};say(s.n+'，'+(s.sec?s.sec+'秒':s.reps.replace(/到/g,'到')))}
- else{const nx=Q[qi+1];startTimer(s.rest);say('休息'+s.rest+'秒，下一个，'+nx.n)}
- show();if(ph==='work')ding(587);
+ if(ph==='work'){if(s.sec)startTimer(s.sec);else{left=0;endAt=0}}
+ else{startTimer(s.rest)}
+ show();if(ph==='work'){ding(659);ding(880,.18)}else ding(440);
 }
 function finishWork(){const s=Q[qi];if(qi>=Q.length-1){done();return}if(s.rest)enter(qi,'rest');else enter(qi+1,'work')}
-function done(){clearInterval(tick);tick=null;$('plPart').textContent='全部完成';$('plBar').style.width='100%';$('plLabel').textContent='';$('plName').textContent='今天练完了';$('plClock').hidden=true;$('plReps').textContent='喝点水，记得吃晚饭';$('plCue').textContent='';$('plTip').innerHTML='';stopVids();$('plVid').innerHTML='';$('plPics').innerHTML='';$('plNext').textContent='';$('plMain').textContent='回到开始';$('plMain').onclick=stopGo;dings(3)}
+function done(){clearInterval(tick);tick=null;if(Q.length)dings(3);$('plPart').textContent='全部完成';$('plBar').style.width='100%';$('plLabel').textContent='';$('plName').textContent='今天练完了';$('plClock').hidden=true;$('plReps').textContent='喝点水，记得吃晚饭';$('plCue').textContent='';$('plTip').innerHTML='';stopVids();$('plVid').innerHTML='';$('plPics').innerHTML='';$('plNext').textContent='';$('plMain').textContent='回到开始';$('plMain').onclick=stopGo;dings(3)}
 function onTick(){
  if(paused||!endAt)return;
  const l=(endAt-Date.now())/1000;const before=Math.ceil(left);left=l;const now=Math.ceil(l);
  if(now!==before&&now<=3&&now>0)ding(523);
- if(l<=0){dings(3);if(phase==='rest')enter(qi+1,'work');else finishWork();return}
+ if(l<=0){if(phase==='rest')enter(qi+1,'work');else finishWork();return}
  $('plClock').textContent=fmt(Math.max(0,now));
 }
 function stopGo(){clearInterval(tick);tick=null;try{lock&&lock.release()}catch(e){}lock=null;$('goPlayer').hidden=true;$('goSetup').hidden=false;$('plMain').onclick=null}
