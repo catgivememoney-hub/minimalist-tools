@@ -42,6 +42,7 @@ h3{font-weight:800;font-size:18px;margin:26px 0 10px;color:var(--ink)}
 .steps>li{position:relative;padding:0 0 14px 44px;counter-increment:s}
 .steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center}
 .steps b{font-size:17px;color:var(--ink)}
+.tip{background:var(--field);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}.tip p{margin:2px 0}.player .tip{max-width:34em;margin:8px auto;text-align:left}
 .mv{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ececef}
 .mv:last-child{border-bottom:0}
 .mv .r{font-size:14px;color:var(--soft)}
@@ -160,6 +161,7 @@ ul.tight li{margin:4px 0}
       <div class="reps" id="plReps"></div>
       <div id="plPics" class="plpics"></div>
       <p class="cue small" id="plCue"></p>
+      <div id="plTip"></div>
       <div id="plVid"></div>
       <div class="ctl">
         <button class="main" id="plMain" type="button">做完了</button>
@@ -196,6 +198,7 @@ ul.tight li{margin:4px 0}
     <li><b>加轮数：</b>1 轮到 2 轮、3 轮</li>
     <li><b>缩短休息：</b>60 秒缩到 45 秒</li>
   </ul>
+  <p><b>换了重哑铃以后：</b>每组 8 到 12 次，做 3 组（就是 3 轮），组间歇 60 到 90 秒，每组停在还能再做 2 个。3 组都能做满 12 次，下次再换更重的。每个动作具体怎么加，看“动作”页每个视频下面的提示。</p>
   <p>5 磅弯举可能第 2 周就嫌轻。想把手臂练粗，后面最好有一对 10 到 15 磅或可调节的哑铃，这个跟爸妈商量。</p>
   <h3>腰、手臂、臀、腿</h3>
   <ul class="tight">
@@ -260,24 +263,24 @@ const M={
  inch:{n:'尺蠖爬',r:'5 次',c:'弯腰手撑地，手往前爬成平板，再走回来站起。',v:'9UPNa7mbhqA',vt:'Inchworms (Exercise Library)',ch:'Horton Barbell'},
  breath:{n:'90/90 呼吸',r:'5 次呼吸',c:'躺下脚踩墙，髋膝都弯 90 度。鼻吸 3 秒让肋骨两侧和后背鼓起来，慢呼 4 到 6 秒，感觉肋骨往下往里收。',v:'sJ4zHfxT7vA',vt:'90-90 Breathing on Wall',ch:'Restore Physical Therapy'},
  deadbug:{n:'死虫',r:'每边 6 次',c:'下背一直贴地，呼气时伸出对侧手脚。',v:'bxn9FBrt4-A',vt:'How to do a Dead Bug | Proper Form & Technique | NASM',ch:'NASM'},
- side:{n:'侧平板（跪姿）',r:'每边 15 到 30 秒',c:'手肘在肩膀正下方，头、髋、膝一条线，两边做一样长。',v:'s8Hh8UI0l_Q',vt:'Exercise Tutorial: Side Plank Knees Bent',ch:'Travis Tarrant'},
+ side:{n:'侧平板（跪姿）',r:'每边 15 到 30 秒',c:'手肘在肩膀正下方，头、髋、膝一条线，两边做一样长。',up:'从跪姿改成腿伸直，时间加到 30 到 45 秒。',hv:'每边 20 到 30 秒，做 3 组，两边一样长。',hl:'换难的版本后',v:'s8Hh8UI0l_Q',vt:'Exercise Tutorial: Side Plank Knees Bent',ch:'Travis Tarrant'},
  prow:{n:'哑铃俯身划船',r:'每边 10 次',c:'手肘往后拉，肩胛骨往后往下夹。',v:'S_kOe9mOLlg',vt:'How to Do a Single Arm Dumbbell Row | Proper Bench Row Form',ch:'Epseia Plaza'},
  carry:{n:'单手拎哑铃走路',r:'左右各约 20 步，吃力那边多走一趟',c:'身体站直不往拎的那边歪，两肩一样高，肚子收紧。',v:'7jfXW_R4mPY',vt:'The Suitcase Carry - Exercise Technique',ch:'Virtual Team Fitness'},
  angel:{n:'靠墙天使',r:'8 到 10 次',c:'后脑、后背、屁股贴墙，手臂贴墙慢慢上下滑，能贴多高到多高。',v:'1UU4VvklQ44',vt:'How to Perform Wall Angel for Tight Upper Back',ch:'Vive Health'},
  chin:{n:'收下巴',r:'10 次，每次停 5 秒',c:'背靠墙站，下巴水平往后推，不是低头，后脑轻碰墙。',v:'TWzly9Xswt8',vt:'Chin Tucks Against Wall - Deep Neck Flexors',ch:'TELON Physiotherapy'},
  door:{n:'门框拉伸胸口',r:'每边 30 秒',c:'前臂靠门框，身体往前迈一步，感觉胸前拉开。',v:'Yh5HQiz8Bkw',vt:'Guided Motion: Doorway Pec Stretch',ch:'Remedial Motion'},
- bridge:{n:'臀桥',r:'12 到 15 次',c:'脚跟发力，顶上去夹紧臀，肋骨往下收，腰不拱。',e:'徒手',h:'单腿，或哑铃压在胯上',w:'臀',v:'OUgsJ8-Vi0E',vt:'How to Perform the Perfect Glute Bridge',ch:'Airrosti Rehab Centers'},
- push:{n:'俯卧撑',r:'6 到 12 次',c:'头到脚一条线，腰不塌；手肘往斜后方收，不张成 T 字。',e:'手撑厨房台面',h:'手撑沙发，再到跪姿、地面',w:'手臂、胸',v:'y8I66lWtNB8',vt:'Incline Push Up: How To (3 steps to proper form)',ch:'Born Fitness'},
- row:{n:'单臂哑铃划船',r:'每边 10 到 15 次',c:'一手扶椅子，用后背把手肘往后拉，肩膀不耸。',e:'1 个哑铃',h:'顶端停 2 秒',w:'背、手臂',v:'S_kOe9mOLlg',vt:'How to Do a Single Arm Dumbbell Row | Proper Bench Row Form',ch:'Epseia Plaza'},
- curl:{n:'哑铃弯举',r:'12 到 15 次',c:'手肘贴身体不动，身体不甩。',e:'两手轮流',h:'放下数 3 秒',w:'手臂前侧',v:'nBzLCE-dcRQ',vt:'Dumbbell Biceps Curl (Both Arms & Alternate)',ch:'Lean Physique Lab'},
- donkey:{n:'驴踢',r:'每边 12 到 15 次',c:'四点跪姿往后上方踢，放慢，腰不晃，感觉臀在用力。',e:'徒手',h:'膝窝夹 1 个哑铃',w:'臀',v:'H4pN32BNeHk',vt:'How to Do Donkey Kicks',ch:'Blind Athletes Exercise'},
- rev:{n:'反向卷腹',r:'10 到 12 次',c:'躺着把膝盖往胸口卷，肚子收紧，不用脖子使劲。',e:'脚不离地太远',h:'放下数 3 秒',w:'腹',v:'XY8KzdDcMFg',vt:'How To Do A Reverse Crunch',ch:'PureGym'},
- thrust:{n:'单腿臀推',r:'每边 10 到 12 次',c:'肩膀靠沙发，一只脚踩地往上顶，夹紧臀，肋骨往下收。',e:'双脚',h:'哑铃压在胯上',w:'臀',v:'GoqoWSAiOsA',vt:'Single leg hip thrust: shoulders on bench',ch:'ashleybordenfitness'},
- press:{n:'哑铃推举',r:'10 到 15 次',c:'坐或站，收紧肚子，腰不往后弓；肩膀前面疼就停。',e:'1 个哑铃轮流',h:'放下数 3 秒',w:'肩、手臂',v:'4ERVblKZzHc',vt:'How To: Seated Dumbbell Shoulder Press (at home)',ch:'Veronika Quintana'},
- dip:{n:'椅子臂屈伸',r:'8 到 12 次',c:'手撑椅子边，身体贴近椅子往下，手肘朝后不往外张。',e:'膝盖弯着',h:'腿伸直',w:'手臂后侧',v:'0326dy_-CzM',vt:'How to Do Triceps Bench Dips',ch:'LIVESTRONG'},
- ohx:{n:'哑铃颈后臂屈伸',r:'12 到 15 次',c:'双手握 1 个哑铃举过头，只动小臂，手肘朝前。',e:'坐着做',h:'放下数 3 秒',w:'手臂后侧',v:'bVfZIlxBMqU',vt:'How to Do Overhead Tricep Extensions with Dumbbells Correctly',ch:'Chris McCarthy'},
- lift:{n:'侧卧抬腿',r:'每边 15 次',c:'侧躺，上面那条腿往上抬，放慢，身体不往后倒。',e:'徒手',h:'膝盖上方压 1 个哑铃',w:'臀侧面',v:'6kGfIGy2YGg',vt:'Side Lying Leg Lifts Movement Demo (Side Leg Raise)',ch:'Your House Fitness'},
- plank:{n:'平板支撑',r:'20 到 40 秒',c:'肚子收紧，腰不塌，一直正常呼吸。做完接侧平板。',e:'跪姿',h:'延长时间',w:'腹、腰',v:'ASdvN_XEl_c',vt:'Planks for Beginners | Bowflex',ch:'BowFlex'},
+ bridge:{n:'臀桥',r:'12 到 15 次',c:'脚跟发力，顶上去夹紧臀，肋骨往下收，腰不拱。',e:'徒手',h:'单腿，或哑铃压在胯上',w:'臀',up:'顶上停 2 秒、放下数 3 秒，次数加到 20；还轻就改单腿，或把哑铃压在胯上。',hv:'15 磅压在胯上，每组 10 到 15 次，做 3 组；3 组都做满 15 次再加重或改单腿。',hl:'加重以后',v:'OUgsJ8-Vi0E',vt:'How to Perform the Perfect Glute Bridge',ch:'Airrosti Rehab Centers'},
+ push:{n:'俯卧撑',r:'6 到 12 次',c:'头到脚一条线，腰不塌；手肘往斜后方收，不张成 T 字。',e:'手撑厨房台面',h:'手撑沙发，再到跪姿、地面',w:'手臂、胸',up:'放下数 3 秒；能做满 12 次就把手放低一级：台面、沙发、跪姿、地面。',hv:'每组 6 到 10 次，做 3 组；3 组都做满 12 次再往下换一级。',hl:'换难的版本后',v:'y8I66lWtNB8',vt:'Incline Push Up: How To (3 steps to proper form)',ch:'Born Fitness'},
+ row:{n:'单臂哑铃划船',r:'每边 10 到 15 次',c:'一手扶椅子，用后背把手肘往后拉，肩膀不耸。',e:'1 个哑铃',h:'顶端停 2 秒',w:'背、手臂',up:'顶上停 2 秒、放下数 3 秒，次数加到 15 到 20。',hv:'15 磅，每边 8 到 12 次，做 3 组；3 组都做满 12 次再加重。',hl:'换重哑铃后',v:'S_kOe9mOLlg',vt:'How to Do a Single Arm Dumbbell Row | Proper Bench Row Form',ch:'Epseia Plaza'},
+ curl:{n:'哑铃弯举',r:'12 到 15 次',c:'手肘贴身体不动，身体不甩。',e:'两手轮流',h:'放下数 3 秒',w:'手臂前侧',up:'放下数 3 秒、顶上停 1 秒，次数加到 15 到 20。',hv:'10 磅，每组 8 到 12 次，做 3 组；3 组都做满 12 次再加重。',hl:'换重哑铃后',v:'nBzLCE-dcRQ',vt:'Dumbbell Biceps Curl (Both Arms & Alternate)',ch:'Lean Physique Lab'},
+ donkey:{n:'驴踢',r:'每边 12 到 15 次',c:'四点跪姿往后上方踢，放慢，腰不晃，感觉臀在用力。',e:'徒手',h:'膝窝夹 1 个哑铃',w:'臀',up:'顶上停 2 秒、放慢；还轻就在膝窝夹 1 个哑铃。',hv:'膝窝夹 5 到 10 磅，每边 10 到 15 次，做 3 组。',hl:'加重以后',v:'H4pN32BNeHk',vt:'How to Do Donkey Kicks',ch:'Blind Athletes Exercise'},
+ rev:{n:'反向卷腹',r:'10 到 12 次',c:'躺着把膝盖往胸口卷，肚子收紧，不用脖子使劲。',e:'脚不离地太远',h:'放下数 3 秒',w:'腹',up:'放下数 3 秒，腿伸得更直一点；还轻就卷到屁股离地。',hv:'每组 10 到 15 次，做 3 组；做满 15 次再换更难的做法。',hl:'换难的版本后',v:'XY8KzdDcMFg',vt:'How To Do A Reverse Crunch',ch:'PureGym'},
+ thrust:{n:'单腿臀推',r:'每边 10 到 12 次',c:'肩膀靠沙发，一只脚踩地往上顶，夹紧臀，肋骨往下收。',e:'双脚',h:'哑铃压在胯上',w:'臀',up:'顶上停 2 秒、放下数 3 秒；还轻就把哑铃压在胯上。',hv:'15 磅压在胯上，每边 8 到 12 次，做 3 组；3 组都做满 12 次再加重。',hl:'加重以后',v:'GoqoWSAiOsA',vt:'Single leg hip thrust: shoulders on bench',ch:'ashleybordenfitness'},
+ press:{n:'哑铃推举',r:'10 到 15 次',c:'坐或站，收紧肚子，腰不往后弓；肩膀前面疼就停。',e:'1 个哑铃轮流',h:'放下数 3 秒',w:'肩、手臂',up:'放下数 3 秒，次数加到 15 到 20；两手各拿 1 个一起推更难。',hv:'10 磅，每组 8 到 12 次，做 3 组；3 组都做满 12 次再加重。',hl:'换重哑铃后',v:'4ERVblKZzHc',vt:'How To: Seated Dumbbell Shoulder Press (at home)',ch:'Veronika Quintana'},
+ dip:{n:'椅子臂屈伸',r:'8 到 12 次',c:'手撑椅子边，身体贴近椅子往下，手肘朝后不往外张。',e:'膝盖弯着',h:'腿伸直',w:'手臂后侧',up:'放下数 3 秒；腿伸直，再难一点把脚垫在另一把椅子上。',hv:'每组 8 到 12 次，做 3 组；3 组都做满 12 次再换更难的。',hl:'换难的版本后',v:'0326dy_-CzM',vt:'How to Do Triceps Bench Dips',ch:'LIVESTRONG'},
+ ohx:{n:'哑铃颈后臂屈伸',r:'12 到 15 次',c:'双手握 1 个哑铃举过头，只动小臂，手肘朝前。',e:'坐着做',h:'放下数 3 秒',w:'手臂后侧',up:'放下数 3 秒，次数加到 15 到 20。',hv:'10 磅双手握 1 个，每组 8 到 12 次，做 3 组；3 组都做满 12 次再加重。',hl:'换重哑铃后',v:'bVfZIlxBMqU',vt:'How to Do Overhead Tricep Extensions with Dumbbells Correctly',ch:'Chris McCarthy'},
+ lift:{n:'侧卧抬腿',r:'每边 15 次',c:'侧躺，上面那条腿往上抬，放慢，身体不往后倒。',e:'徒手',h:'膝盖上方压 1 个哑铃',w:'臀侧面',up:'顶上停 2 秒、放慢；还轻就在膝盖上方压 1 个哑铃。',hv:'膝盖上方压 5 到 10 磅，每边 12 到 15 次，做 3 组。',hl:'加重以后',v:'6kGfIGy2YGg',vt:'Side Lying Leg Lifts Movement Demo (Side Leg Raise)',ch:'Your House Fitness'},
+ plank:{n:'平板支撑',r:'20 到 40 秒',c:'肚子收紧，腰不塌，一直正常呼吸。做完接侧平板。',e:'跪姿',h:'延长时间',w:'腹、腰',up:'时间加到 45 到 60 秒；还轻就轮流抬起一只脚。',hv:'每次 30 到 45 秒，做 3 组。',hl:'换难的版本后',v:'ASdvN_XEl_c',vt:'Planks for Beginners | Bowflex',ch:'BowFlex'},
  cool:{n:'收尾拉伸',r:'5 分钟',c:'大腿前侧、后侧、臀、胸口、肩膀各拉 20 到 30 秒。',v:'gReyjvj6izA',vt:'5-Minute Total Body Cool Down Stretch (Post-Workout)',ch:'Le Sweat'}
 };
 const GROUPS=[
@@ -309,10 +312,11 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('.vbox [data-ac
  document.querySelectorAll('.vbox').forEach(x=>{if(M[x.dataset.id].v!==v)return;const sm=x.querySelector('summary');if(sm)sm.textContent=clipTxt(x.dataset.id);x.querySelectorAll('[data-f=s]').forEach(i=>i.value=clipFmt(clipOf(x.dataset.id).s));x.querySelectorAll('[data-f=e]').forEach(i=>i.value=clipFmt(clipOf(x.dataset.id).e));const t=x.querySelector('.ct');if(t){t.textContent='已保存';t.className='ct ok'}const f=x.querySelector('iframe');if(f)f.src=embed(x.dataset.id,/autoplay=1/.test(f.src))});
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('.clip input')){ev.preventDefault();ev.target.closest('.vbox').querySelector('[data-act=save]').click()}});
+const tipBox=m=>m.up?`<div class="tip"><p><b>太轻了：</b>${esc(m.up)}</p><p><b>${esc(m.hl)}：</b>${esc(m.hv)}</p></div>`:'';
 const mvRow=(id,reps)=>`<div class="mv"><div><div class="n"><a href="#m-${id}" style="text-decoration:none">${esc(M[id].n)}</a></div><div class="r">${esc(reps||M[id].r)}</div></div>${vbtn(id)}</div>`;
 
 /* move library */
-document.getElementById('moveGroups').innerHTML=GROUPS.map(g=>`<h3>${g.t}</h3><div class="cards">${g.ids.filter((id,i)=>!(g.warm&&id==='bridge')).map(id=>{const m=M[id];return `<div class="card" id="m-${g.t==='体态练习 10 分钟'&&id==='side'?'side':id}${g.t==='力量 B'&&id==='side'?'-b':''}"><h4>${esc(m.n)}</h4><div class="meta">${esc(m.r)}${m.w?' · 练'+esc(m.w):''}</div>${vbox(id,true)}<p>${esc(m.c)}</p>${m.e?`<p class="small">简单版：${esc(m.e)}　变难：${esc(m.h)}</p>`:''}<div class="vt">${esc(m.vt)} · ${esc(m.ch)}</div></div>`}).join('')}</div>${g.warm?'<p class="small">热身里的臀桥做 10 次，视频在力量 A 里。</p>':''}`).join('');
+document.getElementById('moveGroups').innerHTML=GROUPS.map(g=>`<h3>${g.t}</h3><div class="cards">${g.ids.filter((id,i)=>!(g.warm&&id==='bridge')).map(id=>{const m=M[id];return `<div class="card" id="m-${g.t==='体态练习 10 分钟'&&id==='side'?'side':id}${g.t==='力量 B'&&id==='side'?'-b':''}"><h4>${esc(m.n)}</h4><div class="meta">${esc(m.r)}${m.w?' · 练'+esc(m.w):''}</div>${vbox(id,true)}<p>${esc(m.c)}</p>${m.e?`<p class="small">简单版：${esc(m.e)}</p>`:''}${tipBox(m)}<div class="vt">${esc(m.vt)} · ${esc(m.ch)}</div></div>`}).join('')}</div>${g.warm?'<p class="small">热身里的臀桥做 10 次，视频在力量 A 里。</p>':''}`).join('');
 
 /* schedule */
 const pad=n=>String(n).padStart(2,'0');
@@ -514,7 +518,7 @@ function buildSeq(k,rounds){
 }
 let goK='A',goR=2,goVoice=true,Q=[],qi=0,phase='work',endAt=0,left=0,paused=false,tick=null,actx=null,lock=null;
 const $=id=>document.getElementById(id);
-function goDefaults(){const p=plan(cur);goK=p.type==='A'||p.type==='B'?p.type:'P';goR=typeof p.rounds==='number'?p.rounds:p.rounds?2:2;paintPick()}
+function goDefaults(){const p=plan(cur);goK=p.type==='A'||p.type==='B'?p.type:'P';goR=typeof p.rounds==='number'&&p.rounds>0?p.rounds:2;paintPick()}
 function paintPick(){document.querySelectorAll('#goPick .pick').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===goK));document.querySelectorAll('#goRounds button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===goR));$('roundRow').hidden=goK==='P'}
 $('goPick').addEventListener('click',e=>{const b=e.target.closest('.pick');if(b){goK=b.dataset.k;paintPick()}});
 $('goRounds').addEventListener('click',e=>{const b=e.target.closest('button');if(b){goR=+b.dataset.r;paintPick()}});
@@ -530,11 +534,11 @@ function show(){
  $('pl').classList.toggle('resting',phase==='rest');
  if(phase==='rest'){
   $('plLabel').textContent='下一个';
-  $('plName').textContent=nx.n;$('plReps').textContent=nx.sec?nx.sec+' 秒':nx.reps;$('plCue').textContent=M[nx.id].c;
+  $('plName').textContent=nx.n;$('plReps').textContent=nx.sec?nx.sec+' 秒':nx.reps;$('plCue').textContent=M[nx.id].c;$('plTip').innerHTML='';
   $('plVid').innerHTML=vbox(nx.id,false,true,nx.clip);$('plPics').innerHTML='';$('plMain').textContent='跳过休息';
  }else{
   $('plLabel').textContent=`第 ${qi+1} / ${Q.length} 个`;
-  $('plName').textContent=s.n;$('plReps').textContent=s.sec?(s.reps||''):s.reps;$('plCue').textContent=m.c;
+  $('plName').textContent=s.n;$('plReps').textContent=s.sec?(s.reps||''):s.reps;$('plCue').textContent=m.c;$('plTip').innerHTML=String(s.part).startsWith('力量')?tipBox(m):'';
   $('plVid').innerHTML=vbox(s.id,false,true,s.clip);$('plPics').innerHTML='';$('plMain').textContent=s.sec?'提前完成':'做完了';
  }
  $('plClock').hidden=!(phase==='rest'||s.sec);
@@ -548,7 +552,7 @@ function enter(i,ph){
  show();if(ph==='work')ding(587);
 }
 function finishWork(){const s=Q[qi];if(qi>=Q.length-1){done();return}if(s.rest)enter(qi,'rest');else enter(qi+1,'work')}
-function done(){clearInterval(tick);tick=null;$('plPart').textContent='全部完成';$('plBar').style.width='100%';$('plLabel').textContent='';$('plName').textContent='今天练完了';$('plClock').hidden=true;$('plReps').textContent='喝点水，记得吃晚饭';$('plCue').textContent='';stopVids();$('plVid').innerHTML='';$('plPics').innerHTML='';$('plNext').textContent='';$('plMain').textContent='回到开始';$('plMain').onclick=stopGo;dings(3)}
+function done(){clearInterval(tick);tick=null;$('plPart').textContent='全部完成';$('plBar').style.width='100%';$('plLabel').textContent='';$('plName').textContent='今天练完了';$('plClock').hidden=true;$('plReps').textContent='喝点水，记得吃晚饭';$('plCue').textContent='';$('plTip').innerHTML='';stopVids();$('plVid').innerHTML='';$('plPics').innerHTML='';$('plNext').textContent='';$('plMain').textContent='回到开始';$('plMain').onclick=stopGo;dings(3)}
 function onTick(){
  if(paused||!endAt)return;
  const l=(endAt-Date.now())/1000;const before=Math.ceil(left);left=l;const now=Math.ceil(l);
