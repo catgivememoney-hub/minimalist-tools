@@ -323,8 +323,8 @@ const clipOf=id=>clips[M[id].v]||DEF[M[id].v]||{};
 const toSec=t=>{t=String(t||'').trim().replace('：',':');if(!t)return null;const p=t.split(':').map(Number);if(p.some(x=>isNaN(x)||x<0))return NaN;return Math.round(p.reduce((a,x)=>a*60+x,0))};
 const clipFmt=n=>n==null?'':(n>=60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):String(n));
 const clipTxt=id=>{const c=clipOf(id);return `现在播 ${clipFmt(c.s||0)} 到 ${c.e==null?'结尾':clipFmt(c.e)}`};
-const embed=(id,auto)=>{const c=clipOf(id);let q='rel=0&playsinline=1&modestbranding=1&enablejsapi=1';if(auto)q+='&autoplay=1&mute=1';if(c.s)q+='&start='+c.s;if(c.e)q+='&end='+c.e;return `https://www.youtube-nocookie.com/embed/${M[id].v}?${q}`};
-const vbox=(id,edit,auto)=>`<div class="vbox" data-id="${id}"><div class="vframe"><iframe src="${embed(id,auto)}" ${auto?'':'loading="lazy" '}title="${esc(M[id].n)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${edit?`<details class="clip"><summary>${clipTxt(id)}</summary><div class="cliprow"><span>改成</span><input inputmode="numeric" data-f="s" placeholder="开始" value="${clipFmt(clipOf(id).s)}" aria-label="开始秒数"><span>到</span><input inputmode="numeric" data-f="e" placeholder="结尾" value="${clipFmt(clipOf(id).e)}" aria-label="结束秒数"><button type="button" class="vid" data-act="save">保存</button><button type="button" class="vid" data-act="reset">恢复默认</button><span class="ct"></span></div></details>`:''}</div>`;
+const embed=(id,auto,ov)=>{const c=ov||clipOf(id);let q='rel=0&playsinline=1&modestbranding=1&enablejsapi=1';if(auto)q+='&autoplay=1&mute=1';if(c.s)q+='&start='+c.s;if(c.e)q+='&end='+c.e;return `https://www.youtube-nocookie.com/embed/${M[id].v}?${q}`};
+const vbox=(id,edit,auto,ov)=>`<div class="vbox" data-id="${id}"><div class="vframe"><iframe src="${embed(id,auto,ov)}" ${auto?'':'loading="lazy" '}title="${esc(M[id].n)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${edit?`<details class="clip"><summary>${clipTxt(id)}</summary><div class="cliprow"><span>改成</span><input inputmode="numeric" data-f="s" placeholder="开始" value="${clipFmt(clipOf(id).s)}" aria-label="开始秒数"><span>到</span><input inputmode="numeric" data-f="e" placeholder="结尾" value="${clipFmt(clipOf(id).e)}" aria-label="结束秒数"><button type="button" class="vid" data-act="save">保存</button><button type="button" class="vid" data-act="reset">恢复默认</button><span class="ct"></span></div></details>`:''}</div>`;
 function stopVids(){document.querySelectorAll('.vframe iframe').forEach(f=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*')}catch(e){}})}
 document.addEventListener('click',ev=>{const b=ev.target.closest('.vbox [data-act]');if(!b)return;const box=b.closest('.vbox'),id=box.dataset.id,v=M[id].v,ct=box.querySelector('.ct');
  if(b.dataset.act==='save'){const s=toSec(box.querySelector('[data-f=s]').value),e=toSec(box.querySelector('[data-f=e]').value);
@@ -531,7 +531,7 @@ function buildSeq(k,rounds){
   const L=k==='A'?[W('bridge',{reps:'12 到 15 次'}),W('push',{reps:'6 到 12 次'}),W('row',{reps:'每边 10 到 15 次'}),W('curl',{reps:'12 到 15 次'}),W('donkey',{reps:'每边 12 到 15 次'}),W('rev',{reps:'10 到 12 次'})]
    :[W('thrust',{reps:'每边 10 到 12 次'}),W('press',{reps:'10 到 15 次'}),W('dip',{reps:'8 到 12 次'}),W('ohx',{reps:'12 到 15 次'}),W('lift',{reps:'每边 15 次'}),W('plank',{sec:30}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20})];
   for(let r=1;r<=rounds;r++)L.forEach((o,j)=>add(`力量 ${k} 第 ${r}/${rounds} 轮`,Object.assign({},o),k==='B'&&(o.id==='plank'||(o.id==='side'&&o.n.includes('左')))?10:(j===L.length-1&&r===rounds?10:50)));
-  ['大腿前侧','大腿后侧','臀部','胸口','肩膀'].forEach(x=>add('拉伸',W('cool',{n:'拉伸'+x,sec:30,reps:'左右各 15 秒'}),5));
+  [['大腿前侧',118,150],['大腿后侧',240,280],['臀部',280,300],['胸口',75,115],['肩膀',22,62]].forEach(([x,a,b])=>add('拉伸',W('cool',{n:'拉伸'+x,sec:30,reps:'左右各 15 秒',clip:{s:a,e:b}}),5));
  }
  q[q.length-1].rest=0;return q;
 }
@@ -554,11 +554,11 @@ function show(){
  if(phase==='rest'){
   $('plLabel').textContent='下一个';
   $('plName').textContent=nx.n;$('plReps').textContent=nx.sec?nx.sec+' 秒':nx.reps;$('plCue').textContent=M[nx.id].c;
-  $('plVid').innerHTML=vbox(nx.id,false,true);$('plPics').innerHTML='';$('plMain').textContent='跳过休息';
+  $('plVid').innerHTML=vbox(nx.id,false,true,nx.clip);$('plPics').innerHTML='';$('plMain').textContent='跳过休息';
  }else{
   $('plLabel').textContent=`第 ${qi+1} / ${Q.length} 个`;
   $('plName').textContent=s.n;$('plReps').textContent=s.sec?(s.reps||''):s.reps;$('plCue').textContent=m.c;
-  $('plVid').innerHTML=vbox(s.id,false,true);$('plPics').innerHTML='';$('plMain').textContent=s.sec?'提前完成':'做完了';
+  $('plVid').innerHTML=vbox(s.id,false,true,s.clip);$('plPics').innerHTML='';$('plMain').textContent=s.sec?'提前完成':'做完了';
  }
  $('plClock').hidden=!(phase==='rest'||s.sec);
  $('plClock').textContent=fmt(Math.max(0,Math.ceil(left)));
