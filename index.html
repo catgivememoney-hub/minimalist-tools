@@ -59,6 +59,7 @@ h3{font-weight:800;font-size:18px;margin:26px 0 10px;color:var(--ink)}
 .card p{margin:4px 0}
 .card .vt{font-size:13px;color:var(--soft);margin-top:8px}
 .vbox{margin-top:10px}
+.rvid{margin:4px 0 12px}.rvt{font-size:13px;color:var(--soft);margin:6px 2px 0}
 .vframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#1c1c1e}
 .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .clip{margin-top:8px;font-size:13px;color:var(--soft)}
@@ -123,7 +124,7 @@ ul.tight li{margin:4px 0}
   <h1>一个月训练和饮食</h1>
   <p>12/7 到 1/3 · 每周 3 次练腰腹、手臂和臀部 · 每顿有蛋白质</p>
   <nav class="tabs" id="tabs">
-    <a href="#today">今天</a><a href="#go">跟练</a><a href="#train">训练</a><a href="#moves">动作</a><a href="#meals">餐单</a><a href="#recipes">菜谱</a><a href="#shop">买菜</a><a href="#notes">须知</a>
+    <a href="#today">今天</a><a href="#go">跟练</a><a href="#train">训练</a><a href="#moves">动作</a><a href="#meals">餐单</a><a href="#recipes">菜谱</a><a href="#shop">买菜</a>
   </nav>
 </header>
 <main>
@@ -245,35 +246,7 @@ ul.tight li{margin:4px 0}
   <div class="panel" id="prepList"></div>
 </section>
 
-<section id="v-notes" hidden>
-  <h2>先看这里</h2>
-  <p>一个月后最能看到的是力气变大、动作更稳、精神更好；清楚的肌肉线条一般要坚持 2 到 3 个月。</p>
-  <ul class="tight">
-    <li><b>脸上的肉没法专门练掉。</b>“局部减脂”不成立，脸部操也没有证据（<a href="https://sydney.edu.au/news-opinion/news/2023/11/07/spot-reduction--why-targeting-weight-loss-to-a-specific-area-is-.html">悉尼大学</a>）。</li>
-    <li><b>最近脸变圆，常见原因很普通：</b>还在长身体，睡得少、压力大、吃得咸都会显得肿。变化很快或别的不舒服，去看医生。</li>
-    <li><b>不节食、不算卡路里、不吃补剂。</b>每餐有蛋白质就行，青少年靠食物就够（<a href="https://www.eatright.org/health/essential-nutrients/protein/how-teen-athletes-can-build-muscles-with-protein">营养与饮食学会</a>）。</li>
-    <li><b>睡 8 到 10 小时</b>（<a href="https://aasm.org/advocacy/position-statements/teen-sleep-duration-health-advisory/">AASM</a>）。最好 10:30 前睡、6:45 左右起，期末也别熬夜。</li>
-    <li><b>屏幕抬到眼睛高度。</b>低头看屏幕时，下巴下面的肉会被挤出来，看起来更明显。</li>
-  </ul>
-  <h3>用力气量效果，不用体重</h3>
-  <p>今天测一次，1/3 再测一次：</p>
-  <div class="panel">
-    <label class="check"><span>俯卧撑能做几个（哪种版本都行）</span></label>
-    <label class="check"><span>臀桥顶在最高点能撑多少秒</span></label>
-    <label class="check"><span>平板支撑能撑多少秒</span></label>
-  </div>
-  <h3>专业资料</h3>
-  <ul class="tight">
-    <li><a href="https://dxpprod.nsca.com/globalassets/about/position-statements/position_stand_youth_resistance_training---2009.pdf">NSCA 青少年力量训练立场声明</a>：每周 2 到 3 次、每组 10 到 15 次、组间约 1 分钟</li>
-    <li><a href="https://www.healthychildren.org/English/news/Pages/Guidance-on-Resistance-Training-for-Children.aspx">美国儿科学会</a>：动作姿势、热身拉伸</li>
-    <li><a href="https://www.eatright.org/health/essential-nutrients/protein/how-teen-athletes-can-build-muscles-with-protein">营养与饮食学会</a>：青少年靠食物蛋白质长肌肉</li>
-    <li><a href="https://aasm.org/advocacy/position-statements/teen-sleep-duration-health-advisory/">美国睡眠医学会</a>：13 到 18 岁睡 8 到 10 小时</li>
-    <li><a href="https://www.srs.org/Patients/Diagnosis-And-Treatment/Diagnosing-Scoliosis">脊柱侧弯研究学会</a>：常见表现和弯腰测试</li>
-    <li><a href="https://www.functionalmovement.com/Exercises/802/90_90_breathing_position">Functional Movement</a>：90/90 呼吸</li>
-    <li><a href="https://www.hingehealth.com/resources/articles/rounded-shoulders">Hinge Health</a>：圆肩练习</li>
-    <li><a href="https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling">FDA</a>、<a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety">USDA</a>：熟度温度、冷藏和剩菜</li>
-  </ul>
-</section>
+
 </main>
 
 <script>
@@ -443,8 +416,12 @@ const REC=[
   {id:'d7',n:'清蒸虾 + 炒西兰花',d:'周日',t:'20 分钟',i:'剩下的虾半磅（前一晚冷藏室解冻）、姜丝、低钠酱油 1 小勺、香油几滴、西兰花',s:['虾摆盘，上面放姜丝。','蒸锅水开后蒸 4 到 5 分钟，虾全红、肉不透明就好。','淋酱油和香油。','西兰花大火炒 3 分钟，加一点水盖盖闷 1 分钟。','吃完顺便做下周的周日备菜。']}
  ]}
 ];
+const RV={"egg": {"v": "zgpK5eeZ4Jg", "s": 0, "e": 0, "vt": "Sunny Side Up Eggs 2 Ways", "ch": "Dished"}, "oat": {"v": "EkWYjNsEN-Y", "s": 0, "e": 0, "vt": "How to make Oatmeal in the Microwave", "ch": "Mr.Wrath"}, "boil": {"v": "FTha4zARGN4", "s": 0, "e": 62, "vt": "How To Cook Perfect Hard-Boiled Eggs", "ch": "Tasty"}, "bun": {"v": "wAt72ScvzoY", "s": 0, "e": 0, "vt": "How to Cook Frozen Chinese BBQ Pork Bao", "ch": "United Dumplings"}, "sand": {"v": "JahzcbpofCA", "s": 16, "e": 125, "vt": "Fried Egg and Cheese Sandwich", "ch": "Simply Mamá Cooks"}, "yog": {"v": "7rxV4zxCvL8", "s": 0, "e": 0, "vt": "How to Make Overnight Oatmeal in a Snap!", "ch": "CafeMom Studios"}, "omel": {"v": "T2R9aGza8Fc", "s": 0, "e": 0, "vt": "Omelette Spinach Rolls", "ch": "Forid Channel"}, "edamame": {"v": "4GpMF0OBwJk", "s": 0, "e": 0, "vt": "How to cook frozen Edamame", "ch": "Hitomi's Kitchen"}, "onigiri": {"v": "q52aUFjFqbI", "s": 20, "e": 215, "vt": "How to make Tuna Mayo Onigiri rice ball", "ch": "TOKYO KITCHEN"}, "yam": {"v": "GYbvOz29VdM", "s": 0, "e": 50, "vt": "Microwave Baked Sweet Potato", "ch": "Casual Cooking"}, "teri": {"v": "Cvcasdl36V0", "s": 20, "e": 160, "vt": "Quick & Easy Teriyaki Chicken", "ch": "Cooking Con Claudia"}, "kimbap": {"v": "XMEuSVa1ZJ4", "s": 0, "e": 0, "vt": "How to roll your own kimbap", "ch": "Amy Lim"}, "salrice": {"v": "a7NtNxzROpI", "s": 25, "e": 280, "vt": "Easy Egg Fried Rice", "ch": "Nick's Kitchen"}, "bbqrice": {"v": "Gd46oK8GOlY", "s": 0, "e": 0, "vt": "Easy Korean Bulgogi Beef Bowls", "ch": "RecipeTin Eats"}, "dump": {"v": "YQkXA1xglU8", "s": 0, "e": 0, "vt": "How to Cook Frozen Dumplings (Boil)", "ch": "Yongle Kitchen"}, "noodle": {"v": "8DjS65u_unY", "s": 145, "e": 490, "vt": "Tomato Egg Noodle Soup 番茄鸡蛋面", "ch": "Ahlee Cooking & Food"}, "bibim": {"v": "lqUtV6lT1n4", "s": 0, "e": 0, "vt": "Bibimbap!", "ch": "RecipeTin Eats"}, "d1": {"v": "QHeaCmfyRx8", "s": 0, "e": 0, "vt": "Tomato & Egg Stir-fry 番茄炒蛋", "ch": "Wei's Red House Kitchen"}, "d2": {"v": "0Pfadx3gWlU", "s": 0, "e": 0, "vt": "Roasted Salmon with Broccoli and Tomatoes", "ch": "Better Homes and Gardens"}, "d3": {"v": "djM3z5VHSAY", "s": 0, "e": 50, "vt": "Korean BBQ-Style Beef (Bulgogi)", "ch": "Tasty"}, "d4": {"v": "jCyzcDODL0I", "s": 100, "e": 370, "vt": "How To Make Mapo Tofu", "ch": "Marion Grasby"}, "d5": {"v": "N3-7X1iP-WE", "s": 0, "e": 0, "vt": "Homemade Hot Pot (Shabu Shabu)", "ch": "Hungry Mom Cooking"}, "d6": {"v": "K9mDjmimAZA", "s": 0, "e": 0, "vt": "Braised Chicken and Shiitake Mushrooms", "ch": "Make Food. Eat Food."}, "d7": {"v": "A41huYOtUCI", "s": 10, "e": 148, "vt": "Steamed prawn with ginger", "ch": "JENNPEIRCE IN TEXAS"}};
+const rvid=x=>{const r=RV[x.id];if(!r)return '';let q='rel=0&playsinline=1&modestbranding=1&enablejsapi=1';if(r.s)q+='&start='+r.s;if(r.e)q+='&end='+r.e;return `<div class="rvid"><div class="vframe"><iframe data-src="https://www.youtube-nocookie.com/embed/${r.v}?${q}" title="${esc(x.n)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="rvt">现在播 ${clipFmt(r.s)||0} 到 ${r.e?clipFmt(r.e):'结尾'} · ${esc(r.vt)} · ${esc(r.ch)}</p></div>`};
 const RI={};REC.forEach(g=>g.items.forEach(x=>RI[x.id]=x));
-document.getElementById('recipeGroups').innerHTML=REC.map(g=>`<h3>${g.g}</h3>${g.items.map(x=>`<details id="r-${x.id}"><summary>${esc(x.n)}<span>${esc(x.d)} · ${esc(x.t)}</span></summary><div class="in"><p class="ing">${esc(x.i)}</p><ol>${x.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></details>`).join('')}`).join('');
+document.getElementById('recipeGroups').innerHTML=REC.map(g=>`<h3>${g.g}</h3>${g.items.map(x=>`<details id="r-${x.id}"><summary>${esc(x.n)}<span>${esc(x.d)} · ${esc(x.t)}</span></summary><div class="in">${rvid(x)}<p class="ing">${esc(x.i)}</p><ol>${x.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></details>`).join('')}`).join('');
+
+document.getElementById('recipeGroups').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details'))return;const f=d.querySelector('.rvid iframe');if(!f)return;if(d.open){if(!f.src)f.src=f.dataset.src}else{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*')}catch(x){}}},true);
 
 /* shopping */
 const SHOP=[
@@ -595,7 +572,7 @@ $('plStop').addEventListener('click',stopGo);
 goDefaults();
 
 /* routing */
-const VIEWS=['today','go','train','moves','meals','recipes','shop','notes'];
+const VIEWS=['today','go','train','moves','meals','recipes','shop'];
 function route(){
  const h=(location.hash||'#today').slice(1);
  let v=VIEWS.includes(h)?h:'today',target=null;
