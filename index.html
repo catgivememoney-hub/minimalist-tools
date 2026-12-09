@@ -142,8 +142,8 @@ ul.tight li{margin:4px 0}
     <h2>跟练</h2>
     <p>点开始后一个动作接一个动作带你练：定时的动作自动倒计时，数次数的动作做完点“做完了”，然后自动休息，屏幕上显示下一个动作。</p>
     <div class="go-pick" id="goPick">
-      <button class="pick" type="button" data-k="A"><b>体态 + 力量 A</b><span>热身、体态、臀桥俯卧撑划船弯举驴踢卷腹、拉伸，约 40 分钟</span></button>
-      <button class="pick" type="button" data-k="B"><b>体态 + 力量 B</b><span>热身、体态、臀推推举臂屈伸抬腿平板、拉伸，约 40 分钟</span></button>
+      <button class="pick" type="button" data-k="A"><b>体态 + 力量 A</b><span>热身、体态、俯卧撑划船弯举臂屈伸臀桥卷腹、拉伸，约 40 分钟</span></button>
+      <button class="pick" type="button" data-k="B"><b>体态 + 力量 B</b><span>热身、体态、推举颈后臂屈伸划船弯举平板侧平板、拉伸，约 40 分钟</span></button>
       <button class="pick" type="button" data-k="P"><b>只做体态</b><span>轻松日或想多练一点时，约 10 分钟</span></button>
     </div>
     <div class="row" id="roundRow"><span>力量做几轮</span><span class="seg" id="goRounds"><button type="button" data-r="1">1</button> <button type="button" data-r="2">2</button> <button type="button" data-r="3">3</button></span></div>
@@ -177,7 +177,7 @@ ul.tight li{margin:4px 0}
 
 <section id="v-train" hidden>
   <h2>每周 3 次力量，2 次有氧，每天最多 40 分钟</h2>
-  <p>练腰腹、手臂、臀部，不练腿，每次都先做体态练习。周二、周六做 30 分钟有氧，周四只拉伸，周日休息。工作日 4:45 开始，周末放上午。</p>
+  <p>目标：上半身手臂肩膀练出来，有腹肌线条，腿保持细。所以主练手臂、肩、背和腹，每次都有二头和三头；不练腿，臀只留臀桥（帮骨盆摆正）。每次都先做体态练习。周二、周六做 30 分钟有氧，周四只拉伸，周日休息。工作日 4:45 开始，周末放上午。</p>
   <ol class="steps">
     <li><b>热身 5 分钟</b><br><span class="small">踏步、画圈、猫牛式、臀桥、尺蠖爬</span></li>
     <li><b>体态练习 10 分钟</b><br><span class="small">练肋骨、圆肩和骨盆前倾，看医生之前也能做，哪里疼就停</span></li>
@@ -213,9 +213,10 @@ ul.tight li{margin:4px 0}
   <ul class="tight">
     <li><b>腰：</b>腰上的肉没法专门练细，宽度也跟骨架有关。练深层核心加上体态变好，腰看起来会更收。不要拿哑铃做大重量侧弯，那样可能让腰显得更宽。</li>
     <li><b>手臂：</b>放心练粗。一个月主要是变结实，看得出变粗一般要几个月。</li>
-    <li><b>臀：</b>臀桥、臀推、驴踢、侧卧抬腿都靠髋发力，不算练腿。</li>
+    <li><b>腹肌：</b>每次练都有卷腹或平板。腹肌本来就在，看不看得出主要看肚子上的脂肪，靠有氧、睡够和正常吃慢慢来，不靠饿肚子，也不用每天狂做卷腹。</li>
+    <li><b>臀：</b>只留臀桥，靠髋发力，不会让腿变粗，还能帮骨盆摆正。</li>
     <li><b>耻骨往前凸：</b>骨头本身的形状练不掉。如果是骨盆前倾（站着腰往前弓、屁股往后翘），体态练习里的骨盆后倾和髋屈肌拉伸，加上臀桥、死虫练臀和核心，站姿摆正后小腹看起来会平一些。</li>
-    <li><b>腿：</b>不练也没问题，以后想练随时加。</li>
+    <li><b>腿：</b>想要腿细，就不专门练腿；有氧里的走路、投篮、跳绳不会把腿练粗。</li>
   </ul>
   <div class="note w"><b>先去看一下医生。</b> 一边腰线更平、一侧肋骨更突出，可能是脊柱侧弯的信号（<a href="https://www.srs.org/Patients/Diagnosis-And-Treatment/Diagnosing-Scoliosis">SRS</a>）。在家先让爸妈看：双脚并拢慢慢向前弯腰，手自然垂下，爸妈从背后看两边背是不是一样高。一边明显鼓起来就去看医生。</div>
   <div class="note">关节痛、刺痛就停，换简单版或跳过。肌肉酸是正常的，一两天就好。前几次对着镜子或让家人帮忙看动作（<a href="https://www.healthychildren.org/English/news/Pages/Guidance-on-Resistance-Training-for-Children.aspx">AAP</a>）。</div>
@@ -306,8 +307,8 @@ const M={
 const GROUPS=[
  {t:'热身 5 分钟',ids:['march','circle','catcow','bridge','inch'],warm:true},
  {t:'体态练习 10 分钟',ids:['breath','ptilt','deadbug','side','prow','carry','angel','chin','hipflex','door']},
- {t:'力量 A',ids:['bridge','push','row','curl','donkey','rev']},
- {t:'力量 B',ids:['thrust','press','dip','ohx','lift','plank','side']},
+ {t:'力量 A',ids:['push','row','curl','dip','bridge','rev']},
+ {t:'力量 B',ids:['press','ohx','row','curl','plank','side']},
  {t:'收尾拉伸',ids:['cool']}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -336,7 +337,7 @@ const tipBox=m=>m.up?`<div class="tip"><p><b>太轻了：</b>${esc(m.up)}</p><p>
 const mvRow=(id,reps)=>`<div class="mv"><div><div class="n"><a href="#m-${id}" style="text-decoration:none">${esc(M[id].n)}</a></div><div class="r">${esc(reps||M[id].r)}</div></div>${vbtn(id)}</div>`;
 
 /* move library */
-document.getElementById('moveGroups').innerHTML=GROUPS.map(g=>`<h3>${g.t}</h3><div class="cards">${g.ids.filter((id,i)=>!(g.warm&&id==='bridge')).map(id=>{const m=M[id];return `<div class="card" id="m-${g.t==='体态练习 10 分钟'&&id==='side'?'side':id}${g.t==='力量 B'&&id==='side'?'-b':''}"><h4>${esc(m.n)}</h4><div class="meta">${esc(m.r)}${m.w?' · 练'+esc(m.w):''}</div>${vbox(id,true)}<p>${esc(m.c)}</p>${m.e?`<p class="small">简单版：${esc(m.e)}</p>`:''}${tipBox(m)}<div class="vt">${esc(m.vt)} · ${esc(m.ch)}</div></div>`}).join('')}</div>${g.warm?'<p class="small">热身里的臀桥做 10 次，视频在力量 A 里。</p>':''}`).join('');
+document.getElementById('moveGroups').innerHTML=GROUPS.map(g=>`<h3>${g.t}</h3><div class="cards">${g.ids.filter((id,i)=>!(g.warm&&id==='bridge')&&!(g.t==='力量 B'&&(id==='row'||id==='curl'))).map(id=>{const m=M[id];return `<div class="card" id="m-${g.t==='体态练习 10 分钟'&&id==='side'?'side':id}${g.t==='力量 B'&&id==='side'?'-b':''}"><h4>${esc(m.n)}</h4><div class="meta">${esc(m.r)}${m.w?' · 练'+esc(m.w):''}</div>${vbox(id,true)}<p>${esc(m.c)}</p>${m.e?`<p class="small">简单版：${esc(m.e)}</p>`:''}${tipBox(m)}<div class="vt">${esc(m.vt)} · ${esc(m.ch)}</div></div>`}).join('')}</div>${g.warm?'<p class="small">热身里的臀桥做 10 次，视频在力量 A 里。</p>':''}${g.t==='力量 B'?'<p class="small">力量 B 里的划船和弯举，视频在力量 A 里。</p>':''}`).join('');
 
 /* schedule */
 const pad=n=>String(n).padStart(2,'0');
@@ -487,7 +488,7 @@ function renderDay(){
  let h=`<p class="small">${isToday?'今天':esc(WD[wd])}${p.tag?' · '+esc(p.tag):''}</p><p class="date">${cur.getMonth()+1}月${cur.getDate()}日 ${WD[wd]}</p>`;
  h+=`<span class="kind${isStr?'':' rest'}">${isStr?'力量 '+p.type:{walk:'散步',rest:'休息',light:'轻松活动',cardio:'有氧',stretch:'拉伸',test:'测力气'}[p.type]}</span><p>${esc(p.text)}${isStr?`，${weekend?'上午练':'4:45 开始'}`:''}</p>`;
  if(isStr){
-  const ids=p.type==='A'?['bridge','push','row','curl','donkey','rev']:['thrust','press','dip','ohx','lift','plank','side'];
+  const ids=p.type==='A'?['push','row','curl','dip','bridge','rev']:['press','ohx','row','curl','plank','side'];
   h+=`<ol class="steps">
    <li><b>热身 5 分钟</b>${['march','circle','catcow','bridge','inch'].map(id=>mvRow(id,id==='bridge'?'10 次':'')).join('')}</li>
    <li><b>体态练习 10 分钟</b>${['breath','ptilt','deadbug','side','prow','carry','angel','chin','hipflex','door'].map(id=>mvRow(id)).join('')}</li>
@@ -531,8 +532,8 @@ function buildSeq(k,rounds){
  }
  [W('breath',{reps:'5 次呼吸'}),W('ptilt',{reps:'10 次，每次停 3 到 5 秒'}),W('deadbug',{reps:'每边 6 次'}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20}),W('prow',{reps:'每边 10 次'}),W('carry',{reps:'左右各约 20 步'}),W('angel',{reps:'8 到 10 次'}),W('chin',{reps:'8 次，每次停 5 秒'}),W('hipflex',{n:'髋屈肌拉伸 左腿在后',sec:30}),W('hipflex',{n:'髋屈肌拉伸 右腿在后',sec:30}),W('door',{n:'门框拉伸 左边',sec:20}),W('door',{n:'门框拉伸 右边',sec:20})].forEach(o=>add('体态',o,10));
  if(k!=='P'){
-  const L=k==='A'?[W('bridge',{reps:'12 到 15 次'}),W('push',{reps:'6 到 12 次'}),W('row',{reps:'每边 10 到 15 次'}),W('curl',{reps:'12 到 15 次'}),W('donkey',{reps:'每边 12 到 15 次'}),W('rev',{reps:'10 到 12 次'})]
-   :[W('thrust',{reps:'每边 10 到 12 次'}),W('press',{reps:'10 到 15 次'}),W('dip',{reps:'8 到 12 次'}),W('ohx',{reps:'12 到 15 次'}),W('lift',{reps:'每边 15 次'}),W('plank',{sec:30}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20})];
+  const L=k==='A'?[W('push',{reps:'6 到 12 次'}),W('row',{reps:'每边 10 到 15 次'}),W('curl',{reps:'12 到 15 次'}),W('dip',{reps:'8 到 12 次'}),W('bridge',{reps:'12 到 15 次'}),W('rev',{reps:'10 到 12 次'})]
+   :[W('press',{reps:'10 到 15 次'}),W('ohx',{reps:'12 到 15 次'}),W('row',{reps:'每边 10 到 15 次'}),W('curl',{reps:'12 到 15 次'}),W('plank',{sec:30}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20})];
   for(let r=1;r<=rounds;r++)L.forEach((o,j)=>add(`力量 ${k} 第 ${r}/${rounds} 轮`,Object.assign({},o),k==='B'&&(o.id==='plank'||(o.id==='side'&&o.n.includes('左')))?10:(j===L.length-1&&r===rounds?10:50)));
   [['大腿前侧',118,150],['大腿后侧',240,280],['臀部',280,300],['胸口',75,115],['肩膀',22,62]].forEach(([x,a,b])=>add('拉伸',W('cool',{n:'拉伸'+x,sec:30,reps:'左右各 15 秒',clip:{s:a,e:b}}),5));
  }
