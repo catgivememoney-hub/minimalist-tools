@@ -89,7 +89,7 @@ details ol{margin:6px 0 0;padding-left:1.3em}
 .check:last-child{border-bottom:0}
 .check input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink);flex:none}
 .check .p{margin-left:auto;font-weight:700;white-space:nowrap}
-.check input:checked~span{text-decoration:line-through;color:var(--soft)}
+.check input:checked~span{text-decoration:line-through;color:var(--soft)}#goVoice:checked~span{text-decoration:none;color:inherit}
 .note{background:var(--card);border:1px solid #e4e5e8;border-radius:18px;padding:12px 14px;margin:10px 0}
 .note.w{background:#f7e9e7;border-color:#e6c4be}
 ul.tight{margin:6px 0;padding-left:1.2em}
@@ -147,7 +147,7 @@ ul.tight li{margin:4px 0}
       <button class="pick" type="button" data-k="P"><b>只做体态</b><span>轻松日或想多练一点时，约 10 分钟</span></button>
     </div>
     <div class="row" id="roundRow"><span>力量做几轮（2 轮约 37 分钟，3 轮约 43 分钟）</span><span class="seg" id="goRounds"><button type="button" data-r="1">1</button> <button type="button" data-r="2">2</button> <button type="button" data-r="3">3</button></span></div>
-    <label class="check" style="border:0"><input type="checkbox" id="goVoice" checked><span>叮声提示（换动作前叮 3 下，开始休息低叮一声，开始下个动作高叮两声）</span></label>
+    <label class="check" style="border:0"><input type="checkbox" id="goVoice" checked><span>叮声提示：换动作前叮 3 下，休息低叮一声，开始高叮两声</span></label>
     <p><button class="big" id="goStart" type="button">开始</button></p>
     <p class="small">次数按正常速度估好了时间；做得快可以点“提前完成”，跟不上就做到哪算哪。手机放稳，屏幕会保持亮着。</p>
   </div>
