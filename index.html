@@ -1,330 +1,634 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minimalist OS v11.3_Final_Fixed</title>
-    <style>
-        :root {
-            --bg: #0d0d0d;
-            --text: #a0a0a0;
-            --accent: #2c2c2c;
-            --border: #222;
-            --input-bg: #151515;
-            --glow: rgba(255, 255, 255, 0.05);
-            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        * { box-sizing: border-box; font-family: "Inter", "Helvetica Neue", sans-serif; }
-        body, html { margin: 0; padding: 0; height: 100%; background-color: var(--bg); color: var(--text); overflow: hidden; }
-        
-        @keyframes fadeInSlide {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        #back-btn { position: fixed; top: 30px; left: 30px; font-size: 18px; cursor: pointer; opacity: 0.3; transition: var(--transition); z-index: 1000; display: none; letter-spacing: 2px;}
-        #back-btn:hover { opacity: 1; transform: translateX(-5px); }
-        
-        #la-timer { position: fixed; bottom: 30px; left: 30px; font-size: 10px; letter-spacing: 3px; opacity: 0.4; }
-
-        .screen { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: var(--transition); }
-        .hidden { display: none !important; opacity: 0; }
-
-        input { 
-            background: var(--input-bg); border: 1px solid var(--border); color: #eee; padding: 12px 20px; outline: none; 
-            transition: var(--transition); border-radius: 4px;
-        }
-        input:focus { border-color: #555; box-shadow: 0 0 20px var(--glow); }
-
-        button { 
-            background: var(--accent); border: 1px solid var(--border); color: var(--text); cursor: pointer; 
-            padding: 10px 18px; transition: var(--transition); border-radius: 4px;
-        }
-        button:hover { background: #333; color: #fff; transform: translateY(-2px); }
-        button:active { transform: scale(0.95); }
-
-        .container { 
-            width: 95%; max-width: 1100px; height: 85vh; display: flex; flex-direction: column; 
-            animation: fadeInSlide 0.6s ease forwards; 
-        }
-
-        /* Hello Interface Styles */
-        .intro-text { text-align: center; max-width: 700px; line-height: 1.8; animation: fadeInSlide 0.8s ease; }
-        .intro-title { font-size: 4rem; font-weight: 100; color: #fff; margin-bottom: 20px; letter-spacing: -2px; }
-
-        .res-section, .msg { animation: fadeInSlide 0.5s ease both; margin-bottom: 10px; }
-        .zh-text { color: #666; font-size: 0.95rem; margin-top: 5px; border-left: 2px solid #333; padding-left: 10px; }
-
-        /* Calculator Layout */
-        .calc-wrapper { display: grid; grid-template-columns: 350px 1fr; gap: 40px; height: 100%; }
-        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-        .calc-display { width: 100%; height: 70px; background: var(--input-bg); border: 1px solid var(--border); color: #fff; text-align: right; font-size: 2rem; padding: 15px; margin-bottom: 15px; border-radius: 4px; transition: transform 0.1s; overflow: hidden;}
-
-        /* Drawing Layout */
-        .draw-bar { display: flex; gap: 15px; margin-bottom: 20px; align-items: center; background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px; }
-        canvas { background: #000; border: 1px solid var(--border); border-radius: 4px; cursor: crosshair; }
-
-        /* Timing Layout */
-        .time-box { border: 1px solid var(--border); padding: 40px; text-align: center; background: rgba(255,255,255,0.01); flex: 1; border-radius: 8px;}
-        .big-clock { font-size: 5rem; font-weight: 100; color: #fff; margin: 25px 0; font-variant-numeric: tabular-nums; }
-
-        /* Chat Layout */
-        #chat-log { flex: 1; overflow-y: auto; padding: 25px; border: 1px solid var(--border); background: var(--input-bg); margin-bottom: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 15px; }
-        .user-msg { align-self: flex-end; background: #222; color: #fff; padding: 10px 15px; border-radius: 12px 12px 0 12px; max-width: 70%; }
-        .ai-msg { align-self: flex-start; border-left: 3px solid #444; background: rgba(255,255,255,0.02); padding: 10px 15px; border-radius: 0 12px 12px 12px; max-width: 70%; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一个月训练和饮食</title>
+<style>
+/* VOICE quiet and simple, same as the finals study site
+   IDEA a soft grey workbook of panels, opened to today's page
+   PICTURE today's panel: big date, the session as a numbered run of moves with video pills, today's meals
+   COLOUR grey page, pale grey panels, white cards, black pill buttons, green for rest; light only
+   TYPE Urbanist-like system sans with PingFang, 800 titles, 500 text
+   LAYOUT phone: title, pill tabs that scroll, one column; laptop: today left, meals right */
+:root{color-scheme:light;--bg:#dcdde1;--ink:#1c1c1e;--text:#2a2a2e;--soft:#74757b;--band:#1c1c1e;--panel:#eeeff1;--card:#fff;--field:#f6f7f8;--line:#d6d7db;--teal:#1c1c1e;--tealbg:#fff;--green:#2f7a4b;--greenbg:#e6f1e9;--warn:#b0473c;--shadow:inset 0 1px 0 rgba(255,255,255,.9),0 24px 60px -28px rgba(28,28,40,.35),0 2px 8px rgba(28,28,40,.05);--soft-sh:0 1px 2px rgba(28,28,40,.06),0 6px 18px -8px rgba(28,28,40,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#e6e7ea 0%,#dcdde1 60%,#d3d4d8 100%) fixed;color:var(--text);font:500 16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.top{max-width:1100px;margin:0 auto;padding:18px 14px 0}
+.top h1{margin:0 4px;font-weight:800;font-size:clamp(26px,6vw,34px);line-height:1.15;color:var(--ink);letter-spacing:-.01em}
+.top p{margin:4px 4px 12px;color:var(--soft);font-size:15px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:5px;background:var(--field);border:1px solid #e4e5e8;border-radius:999px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:1 0 auto;text-align:center;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:700;font-size:15px;color:var(--soft);min-height:44px;-webkit-tap-highlight-color:transparent}
+.tabs a[aria-current=page]{background:var(--ink);color:#fff}
+main{padding:16px 14px 60px;max-width:1100px;margin:0 auto}
+section[hidden]{display:none}
+section{background:linear-gradient(180deg,#f2f3f5,#e8e9ec);border:1px solid rgba(255,255,255,.85);border-radius:32px;box-shadow:var(--shadow);padding:20px 16px 24px}
+h2{font-weight:800;font-size:clamp(23px,5vw,28px);line-height:1.15;margin:0 0 12px;color:var(--ink)}
+h3{font-weight:800;font-size:18px;margin:26px 0 10px;color:var(--ink)}
+.small{font-size:14px;color:var(--soft)}
+.panel{background:var(--card);border:1px solid #e4e5e8;border-radius:24px;padding:16px;box-shadow:var(--soft-sh)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.daynav{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.daynav button,.btn{font:inherit;font-size:15px;font-weight:700;border:1px solid #e4e5e8;background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.date{font-weight:800;font-size:clamp(32px,9vw,46px);line-height:1.05;margin:0;color:var(--ink)}
+.kind{display:inline-block;background:var(--ink);color:#fff;font-weight:700;border-radius:999px;padding:4px 14px;margin:10px 0 6px;font-size:16px}
+.kind.rest{background:var(--green)}
+.steps{list-style:none;margin:12px 0 0;padding:0;counter-reset:s}
+.steps>li{position:relative;padding:0 0 14px 44px;counter-increment:s}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{font-size:17px;color:var(--ink)}
+.mv{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ececef}
+.mv:last-child{border-bottom:0}
+.mv .r{font-size:14px;color:var(--soft)}
+.vid{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--field);border:1px solid #e4e5e8;color:var(--ink);font-weight:700;font-size:14px;border-radius:999px;padding:8px 14px;min-height:40px;white-space:nowrap}
+.vid svg{width:12px;height:12px;fill:currentColor}
+.meal{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid #ececef}
+.meal:last-child{border-bottom:0}
+.meal .t{font-weight:700;color:var(--soft)}
+.meal a,.tbl a[href^="#r-"]{color:var(--green);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.tonight{margin-top:12px;background:var(--greenbg);border-radius:16px;padding:10px 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid #e4e5e8;border-radius:24px;padding:14px 16px;scroll-margin-top:80px;box-shadow:var(--soft-sh)}
+.card h4{margin:0 0 2px;font-size:18px;color:var(--ink)}
+.card .meta{font-size:14px;color:var(--green);font-weight:700;margin-bottom:6px}
+.card p{margin:4px 0}
+.card .vt{font-size:13px;color:var(--soft);margin-top:8px}
+.vbox{margin-top:10px}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#1c1c1e}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.vbar .vid{min-height:36px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.clip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:13px;color:var(--soft)}
+.clip input{width:72px;font:inherit;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.clip .ok{color:var(--green);font-weight:700}
+.player .vbox{max-width:560px;margin:8px auto 0;text-align:left}
+.card.flash{outline:2px solid var(--ink)}
+.tbl{overflow-x:auto;background:var(--card);border-radius:20px;padding:4px 12px;border:1px solid #e4e5e8}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #ececef;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-weight:700;color:var(--soft);font-size:14px}
+tr.now td{background:var(--field)}
+details{background:var(--card);border:1px solid #e4e5e8;border-radius:20px;margin:0 0 10px;scroll-margin-top:80px}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary span{font-weight:500;font-size:14px;color:var(--soft);white-space:nowrap}
+details .in{padding:0 16px 14px}
+details ol{margin:6px 0 0;padding-left:1.3em}
+.ing{font-size:15px;color:var(--soft)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #ececef;cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink);flex:none}
+.check .p{margin-left:auto;font-weight:700;white-space:nowrap}
+.check input:checked~span{text-decoration:line-through;color:var(--soft)}
+.note{background:var(--card);border:1px solid #e4e5e8;border-radius:18px;padding:12px 14px;margin:10px 0}
+.note.w{background:#f7e9e7;border-color:#e6c4be}
+ul.tight{margin:6px 0;padding-left:1.2em}
+ul.tight li{margin:4px 0}
+@media(max-width:600px){section{padding:16px 12px 20px;border-radius:26px}table{font-size:14px}th,td{padding:7px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid #ececef}.stack td{border:0;padding:2px 0;display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);color:var(--soft);font-size:13px}}
+.go-pick{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.go-pick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pick{font:inherit;text-align:left;border:2px solid #e4e5e8;background:var(--card);color:var(--ink);border-radius:22px;padding:14px 16px;min-height:44px;cursor:pointer}
+.pick b{display:block;font-size:18px}.pick span{font-size:14px;color:var(--soft)}
+.pick[aria-pressed=true]{border-color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--field);border-radius:999px;border:1px solid #e4e5e8}
+.seg button{font:inherit;font-weight:700;min-width:52px;min-height:42px;border:0;background:transparent;color:var(--soft);border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.big{font:inherit;font-size:18px;font-weight:800;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 30px;min-height:52px;cursor:pointer}
+.player{background:var(--card);border:1px solid #e4e5e8;border-radius:28px;padding:18px;text-align:center;box-shadow:var(--soft-sh)}
+.player .part{font-size:14px;color:var(--soft);font-weight:700}
+.bar{height:8px;background:#ececef;border-radius:99px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--ink);width:0}
+.player .nm{font-weight:800;font-size:clamp(28px,8vw,40px);line-height:1.15;margin:6px 0;color:var(--ink)}
+.player .clock{font-weight:800;font-size:clamp(64px,22vw,112px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.player .reps{font-weight:800;font-size:clamp(24px,7vw,34px);color:var(--ink);margin:10px 0}
+.player.resting{background:var(--greenbg)}
+.player.resting .clock{color:var(--green)}
+.player .cue{max-width:34em;margin:8px auto}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.ctl button{font:inherit;font-weight:700;min-height:48px;border:1px solid #e4e5e8;background:var(--field);color:var(--ink);border-radius:999px;cursor:pointer}
+.ctl .main{grid-column:1/-1;background:var(--ink);color:#fff;border:0;font-size:18px;min-height:56px}
+.player .vid{margin-top:6px}
+.pics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:10px 0 6px}
+.pics figure{margin:0}
+.pics img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;background:var(--field)}
+.pics figcaption{font-size:13px;color:var(--soft);text-align:center;margin-top:2px}
+.plpics{max-width:560px;margin:6px auto 0}
+.plpics+.cue{margin-top:4px}
+</style>
 </head>
-<body onclick="enableAudio()">
+<body>
+<header class="top">
+  <h1>一个月训练和饮食</h1>
+  <p>12/7 到 1/3 · 每周 3 次练腰腹、手臂和臀部 · 每顿有蛋白质</p>
+  <nav class="tabs" id="tabs">
+    <a href="#today">今天</a><a href="#go">跟练</a><a href="#train">训练</a><a href="#moves">动作</a><a href="#meals">餐单</a><a href="#recipes">菜谱</a><a href="#shop">买菜</a><a href="#notes">须知</a>
+  </nav>
+</header>
+<main>
+<section id="v-today">
+  <div class="daynav"><button id="prev" type="button">‹ 前一天</button><button id="home" type="button">回到今天</button><button id="next" type="button">后一天 ›</button></div>
+  <div class="grid2">
+    <div class="panel" id="todayTrain"></div>
+    <div class="panel" id="todayFood"></div>
+  </div>
+</section>
 
-    <div id="back-btn" onclick="goHome()">BACK</div>
-    <div id="la-timer">LA TIME 00:00:00</div>
-
-    <div id="home-screen" class="screen">
-        <div style="margin-bottom: 30px; opacity: 0.4; letter-spacing: 4px; font-size: 11px;">SYSTEM SECURE</div>
-        <input type="text" id="main-cmd" placeholder="Enter Command..." autocomplete="off" style="width: 350px; text-align: center; font-size: 1.1rem; border-radius: 30px;">
+<section id="v-go" hidden>
+  <div id="goSetup">
+    <h2>跟练</h2>
+    <p>点开始后一个动作接一个动作带你练：定时的动作自动倒计时，数次数的动作做完点“做完了”，然后自动休息，屏幕上显示下一个动作。</p>
+    <div class="go-pick" id="goPick">
+      <button class="pick" type="button" data-k="A"><b>体态 + 力量 A</b><span>热身、体态、臀桥俯卧撑划船弯举驴踢卷腹、拉伸，约 40 分钟</span></button>
+      <button class="pick" type="button" data-k="B"><b>体态 + 力量 B</b><span>热身、体态、臀推推举臂屈伸抬腿平板、拉伸，约 40 分钟</span></button>
+      <button class="pick" type="button" data-k="P"><b>只做体态</b><span>轻松日或想多练一点时，约 10 分钟</span></button>
     </div>
-
-    <div id="app-screen" class="screen hidden">
-        <div id="app-content" class="container"></div>
+    <div class="row" id="roundRow"><span>力量做几轮</span><span class="seg" id="goRounds"><button type="button" data-r="1">1</button> <button type="button" data-r="2">2</button> <button type="button" data-r="3">3</button></span></div>
+    <label class="check" style="border:0"><input type="checkbox" id="goVoice" checked><span>叮声提示（倒数 3 秒和换动作时）</span></label>
+    <p><button class="big" id="goStart" type="button">开始</button></p>
+    <p class="small">跟练时每个动作下面有“播放示范”，视频就在这页里播，计时照常走。每个动作只播哪几秒，可以在“动作”页里设，设一次以后都按这个播。练之前最好先把每个动作的视频看一遍。</p>
+  </div>
+  <div id="goPlayer" hidden>
+    <div class="player" id="pl">
+      <div class="part" id="plPart"></div>
+      <div class="bar"><i id="plBar"></i></div>
+      <div class="part" id="plLabel"></div>
+      <div class="nm" id="plName"></div>
+      <div class="clock" id="plClock"></div>
+      <div class="reps" id="plReps"></div>
+      <div id="plPics" class="plpics"></div>
+      <p class="cue small" id="plCue"></p>
+      <div id="plVid"></div>
+      <div class="ctl">
+        <button class="main" id="plMain" type="button">做完了</button>
+        <button id="plPrev" type="button">‹ 上一个</button>
+        <button id="plPause" type="button">暂停</button>
+        <button id="plSkip" type="button">跳过 ›</button>
+      </div>
+      <p class="small" id="plNext" style="margin-top:12px"></p>
+      <p><button class="btn" id="plStop" type="button">结束跟练</button></p>
     </div>
+  </div>
+</section>
 
-    <script>
-        const mainCmd = document.getElementById('main-cmd');
-        const homeScreen = document.getElementById('home-screen');
-        const appScreen = document.getElementById('app-screen');
-        const appContent = document.getElementById('app-content');
-        const backBtn = document.getElementById('back-btn');
+<section id="v-train" hidden>
+  <h2>每周 3 次，每次 40 分钟</h2>
+  <p>练腰腹、手臂、臀部，不练腿。隔天练，中间 2 天轻松活动、2 天休息。工作日 4:45 到 5:25 练，周末放上午。</p>
+  <ol class="steps">
+    <li><b>热身 5 分钟</b><br><span class="small">踏步、画圈、猫牛式、臀桥、尺蠖爬</span></li>
+    <li><b>体态练习 10 分钟</b><br><span class="small">练肋骨和圆肩，看医生之前也能做，哪里疼就停</span></li>
+    <li><b>力量 A 或 B，20 分钟</b><br><span class="small">一个动作做一组，歇 45 到 60 秒做下一个，全做完算一轮；每组停在还能再做 2 个</span></li>
+    <li><b>拉伸 5 分钟</b><br><span class="small">大腿前后、臀、胸口、肩膀各 20 到 30 秒</span></li>
+  </ol>
+  <h3>平常一周</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>星期</th><th>内容</th><th>时长</th></tr></thead><tbody id="weekRows"></tbody></table></div>
+  <p class="small">下一周换成 B、A、B，两套轮着练。</p>
+  <h3>这个月怎么排（避开期末）</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>哪周</th><th>安排</th></tr></thead><tbody id="monthRows"></tbody></table></div>
+  <h3>变轻了怎么加难度</h3>
+  <p>一个动作连续两次都轻松做满最高次数，就往下加一级，一次只加一样：</p>
+  <ul class="tight">
+    <li><b>先加次数：</b>10 次加到 15 次</li>
+    <li><b>再放慢：</b>放下数 3 秒；弯举、臀桥在最高点停 2 秒</li>
+    <li><b>换难的版本：</b>臀桥变单腿，台面俯卧撑变地面，臂屈伸把腿伸直</li>
+    <li><b>加轮数：</b>1 轮到 2 轮、3 轮</li>
+    <li><b>缩短休息：</b>60 秒缩到 45 秒</li>
+  </ul>
+  <p>5 磅弯举可能第 2 周就嫌轻。想把手臂练粗，后面最好有一对 10 到 15 磅或可调节的哑铃，这个跟爸妈商量。</p>
+  <h3>腰、手臂、臀、腿</h3>
+  <ul class="tight">
+    <li><b>腰：</b>腰上的肉没法专门练细，宽度也跟骨架有关。练深层核心加上体态变好，腰看起来会更收。不要拿哑铃做大重量侧弯，那样可能让腰显得更宽。</li>
+    <li><b>手臂：</b>放心练粗。一个月主要是变结实，看得出变粗一般要几个月。</li>
+    <li><b>臀：</b>臀桥、臀推、驴踢、侧卧抬腿都靠髋发力，不算练腿。</li>
+    <li><b>腿：</b>不练也没问题，以后想练随时加。</li>
+  </ul>
+  <div class="note w"><b>先去看一下医生。</b> 一边腰线更平、一侧肋骨更突出，可能是脊柱侧弯的信号（<a href="https://www.srs.org/Patients/Diagnosis-And-Treatment/Diagnosing-Scoliosis">SRS</a>）。在家先让爸妈看：双脚并拢慢慢向前弯腰，手自然垂下，爸妈从背后看两边背是不是一样高。一边明显鼓起来就去看医生。</div>
+  <div class="note">关节痛、刺痛就停，换简单版或跳过。肌肉酸是正常的，一两天就好。前几次对着镜子或让家人帮忙看动作（<a href="https://www.healthychildren.org/English/news/Pages/Guidance-on-Resistance-Training-for-Children.aspx">AAP</a>）。</div>
+</section>
 
-        // 音效: 极简打字声
-        const clickSound = new Audio("data:audio/wav;base64,UklGRl9vT19XQVZFRm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTdvT19hc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rhc2Rh");
-        clickSound.volume = 0.1;
-        function playKey() { clickSound.currentTime = 0; clickSound.play().catch(()=>{}); }
-        function enableAudio() { document.body.onclick = null; }
-        function attachKeySound(el) { if(el) el.addEventListener('input', playKey); }
-        attachKeySound(mainCmd);
+<section id="v-moves" hidden>
+  <h2>动作和视频</h2>
+  <p class="small">每个动作有示范图和视频。照片来自 Free Exercise DB（公开的免费动作图库），标“示意图”的是我画的简图，用来看姿势。视频就在卡片里播。每个视频下面可以填“从第几秒到第几秒”，按保存后，这个动作以后都只播这一段（存在这台设备的浏览器里）。可以写秒数，也可以写 1:05 这种。视频是我按标题、频道和简介挑的，第一次看时留意一下是不是这个动作。</p>
+  <div id="moveGroups"></div>
+</section>
 
-        let swInt = null, trInt = null, swMs = 0, trSec = 0;
-        let drawHistory = [], drawStep = -1, currentMode = 'pen', calcExp = "";
+<section id="v-meals" hidden>
+  <h2>7 天餐单</h2>
+  <p>每顿一样蛋白质、一份主食、一份蔬菜或水果，吃饱就行，不用称、不用算。点菜名看做法。</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>星期</th><th>早餐</th><th>午餐（带饭）</th><th>加餐 4:00</th><th>晚餐 6:30</th></tr></thead><tbody id="mealRows"></tbody></table></div>
+  <h3>小办法</h3>
+  <ul class="tight">
+    <li><b>练完饿了：</b>晚饭前先喝杯牛奶或吃根香蕉；睡前饿也可以吃酸奶、牛奶、水果。</li>
+    <li><b>少一点咸：</b>泡面调料放一半，火锅烤肉蘸料少蘸，泡菜一小碟，带水瓶喝白水。</li>
+    <li><b>蛋白质大概多少：</b>3 盎司鸡肉约 24 克、三文鱼约 21 克、1 杯希腊酸奶 18 到 22 克、1 杯牛奶 8 克、1 个鸡蛋 6 克、半杯硬豆腐 8 到 11 克（<a href="https://www.eatright.org/health/essential-nutrients/protein/how-teen-athletes-can-build-muscles-with-protein">营养与饮食学会</a>）。每顿有两样就差不多。</li>
+  </ul>
+</section>
 
-        // 路由逻辑
-        mainCmd.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                const val = mainCmd.value.toLowerCase().trim();
-                const apps = ['vocabulary', 'calculator', 'drawing', 'timing', 'weather', 'chat', 'hello'];
-                if (apps.includes(val)) launchApp(val);
-            }
-        });
+<section id="v-recipes" hidden>
+  <h2>菜谱</h2>
+  <div class="note w"><b>熟没熟：</b>鸡肉切开中间没有粉色（165°F）；肉末完全没有粉色（160°F）；鱼一拨能分成片、中间不透明（145°F）；虾全红、肉不透明；鸡蛋蛋黄蛋白都凝固。剩菜 3 到 4 天内吃完，热到冒热气（165°F）再吃（<a href="https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling">FDA</a>、<a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety">USDA</a>）。带饭放冰袋，或用学校微波炉热到烫。</div>
+  <p class="small">都是一个人一份的量，酱油、油、盐、糖、蒜、姜、香油默认家里有，酱油尽量用低钠的。</p>
+  <div id="recipeGroups"></div>
+</section>
 
-        function launchApp(type) {
-            homeScreen.style.opacity = '0';
-            setTimeout(() => {
-                homeScreen.classList.add('hidden');
-                appScreen.classList.remove('hidden');
-                appScreen.style.opacity = '1';
-                backBtn.style.display = 'block';
-                renderApp(type);
-            }, 300);
-        }
+<section id="v-shop" hidden>
+  <h2>周末 H Mart 买菜</h2>
+  <p>第一周大约 <b>$170</b>，以后每周大约 $110 到 $140。价格是估的，没对过店里实时价；米、酱油、油、调料默认家里有。勾选会记在这台手机上。</p>
+  <div class="panel" id="shopList"></div>
+  <p><button class="btn" id="clearShop" type="button">清空勾选</button></p>
+  <h3>买回来 2 小时内放冰箱</h3>
+  <p>冷藏室 40°F 以下，冷冻室 0°F 以下（<a href="https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling">FDA</a>）。生鸡肉、肉末、鱼冷藏 1 到 2 天内要做，不然先冷冻。</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>东西</th><th>怎么放</th><th>什么时候拿</th></tr></thead><tbody id="storeRows"></tbody></table></div>
+  <div class="note w">解冻只用冷藏室、冷水或微波炉，不要放在台面上；冷水或微波解冻的要马上做。切生肉用一块专门的砧板，用完热肥皂水洗；摸完生肉洗手 20 秒。</div>
+  <h3>周日备菜（大约 40 分钟）</h3>
+  <div class="panel" id="prepList"></div>
+</section>
 
-        function goHome() {
-            appScreen.style.opacity = '0';
-            setTimeout(() => {
-                appScreen.classList.add('hidden');
-                homeScreen.classList.remove('hidden');
-                homeScreen.style.opacity = '1';
-                backBtn.style.display = 'none';
-                mainCmd.value = '';
-                clearInterval(swInt); clearInterval(trInt);
-            }, 300);
-        }
+<section id="v-notes" hidden>
+  <h2>先看这里</h2>
+  <p>一个月后最能看到的是力气变大、动作更稳、精神更好；清楚的肌肉线条一般要坚持 2 到 3 个月。</p>
+  <ul class="tight">
+    <li><b>脸上的肉没法专门练掉。</b>“局部减脂”不成立，脸部操也没有证据（<a href="https://sydney.edu.au/news-opinion/news/2023/11/07/spot-reduction--why-targeting-weight-loss-to-a-specific-area-is-.html">悉尼大学</a>）。</li>
+    <li><b>最近脸变圆，常见原因很普通：</b>还在长身体，睡得少、压力大、吃得咸都会显得肿。变化很快或别的不舒服，去看医生。</li>
+    <li><b>不节食、不算卡路里、不吃补剂。</b>每餐有蛋白质就行，青少年靠食物就够（<a href="https://www.eatright.org/health/essential-nutrients/protein/how-teen-athletes-can-build-muscles-with-protein">营养与饮食学会</a>）。</li>
+    <li><b>睡 8 到 10 小时</b>（<a href="https://aasm.org/advocacy/position-statements/teen-sleep-duration-health-advisory/">AASM</a>）。最好 10:30 前睡、6:45 左右起，期末也别熬夜。</li>
+    <li><b>屏幕抬到眼睛高度。</b>低头看屏幕时，下巴下面的肉会被挤出来，看起来更明显。</li>
+  </ul>
+  <h3>用力气量效果，不用体重</h3>
+  <p>今天测一次，1/3 再测一次：</p>
+  <div class="panel">
+    <label class="check"><span>俯卧撑能做几个（哪种版本都行）</span></label>
+    <label class="check"><span>臀桥顶在最高点能撑多少秒</span></label>
+    <label class="check"><span>平板支撑能撑多少秒</span></label>
+  </div>
+  <h3>专业资料</h3>
+  <ul class="tight">
+    <li><a href="https://dxpprod.nsca.com/globalassets/about/position-statements/position_stand_youth_resistance_training---2009.pdf">NSCA 青少年力量训练立场声明</a>：每周 2 到 3 次、每组 10 到 15 次、组间约 1 分钟</li>
+    <li><a href="https://www.healthychildren.org/English/news/Pages/Guidance-on-Resistance-Training-for-Children.aspx">美国儿科学会</a>：动作姿势、热身拉伸</li>
+    <li><a href="https://www.eatright.org/health/essential-nutrients/protein/how-teen-athletes-can-build-muscles-with-protein">营养与饮食学会</a>：青少年靠食物蛋白质长肌肉</li>
+    <li><a href="https://aasm.org/advocacy/position-statements/teen-sleep-duration-health-advisory/">美国睡眠医学会</a>：13 到 18 岁睡 8 到 10 小时</li>
+    <li><a href="https://www.srs.org/Patients/Diagnosis-And-Treatment/Diagnosing-Scoliosis">脊柱侧弯研究学会</a>：常见表现和弯腰测试</li>
+    <li><a href="https://www.functionalmovement.com/Exercises/802/90_90_breathing_position">Functional Movement</a>：90/90 呼吸</li>
+    <li><a href="https://www.hingehealth.com/resources/articles/rounded-shoulders">Hinge Health</a>：圆肩练习</li>
+    <li><a href="https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling">FDA</a>、<a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety">USDA</a>：熟度温度、冷藏和剩菜</li>
+  </ul>
+</section>
+</main>
 
-        function renderApp(type) {
-            appContent.innerHTML = '';
-            appContent.style.justifyContent = "flex-start";
-            appContent.style.alignItems = "stretch";
-            if(type === 'hello') initHello();
-            else if(type === 'vocabulary') initVocab();
-            else if(type === 'calculator') initCalc();
-            else if(type === 'drawing') initDrawing();
-            else if(type === 'timing') initTiming();
-            else if(type === 'weather') initWeather();
-            else if(type === 'chat') initChat();
-        }
+<script>
+{
+const YT='https://www.youtube.com/watch?v=';
+const PLAY='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>';
+const M={
+ march:{n:'原地踏步或踏步开合',r:'1 分钟',c:'不想跳就左右迈步，手臂同时上举。',v:'oyEFuCjlVng',vt:'Jumping Jacks (step jack modification)',ch:'Wellness by Workplace Options'},
+ circle:{n:'手臂画圈',r:'前后各 10 次',c:'手臂伸直，从小圈画到大圈，不疼为止。',v:'P3dzI9opLGE',vt:'Arm Circles Dynamic Warmup',ch:'Made Possible Personal Training'},
+ catcow:{n:'猫牛式',r:'10 次',c:'四点跪姿，吸气塌背抬头，呼气拱背低头，慢慢做。',v:'1Y0YjXS9sKI',vt:'How to Do a Cat Cow Stretch: A Guide from Physical Therapists',ch:'Hinge Health'},
+ inch:{n:'尺蠖爬',r:'5 次',c:'弯腰手撑地，手往前爬成平板，再走回来站起。',v:'9UPNa7mbhqA',vt:'Inchworms (Exercise Library)',ch:'Horton Barbell'},
+ breath:{n:'90/90 呼吸',r:'5 次呼吸',c:'躺下脚踩墙，髋膝都弯 90 度。鼻吸 3 秒让肋骨两侧和后背鼓起来，慢呼 4 到 6 秒，感觉肋骨往下往里收。',v:'sJ4zHfxT7vA',vt:'90-90 Breathing on Wall',ch:'Restore Physical Therapy'},
+ deadbug:{n:'死虫',r:'每边 6 次',c:'下背一直贴地，呼气时伸出对侧手脚。',v:'bxn9FBrt4-A',vt:'How to do a Dead Bug | Proper Form & Technique | NASM',ch:'NASM'},
+ side:{n:'侧平板（跪姿）',r:'每边 15 到 30 秒',c:'手肘在肩膀正下方，头、髋、膝一条线，两边做一样长。',v:'s8Hh8UI0l_Q',vt:'Exercise Tutorial: Side Plank Knees Bent',ch:'Travis Tarrant'},
+ prow:{n:'哑铃俯身划船',r:'每边 10 次',c:'手肘往后拉，肩胛骨往后往下夹。',v:'S_kOe9mOLlg',vt:'How to Do a Single Arm Dumbbell Row | Proper Bench Row Form',ch:'Epseia Plaza'},
+ carry:{n:'单手拎哑铃走路',r:'左右各约 20 步，吃力那边多走一趟',c:'身体站直不往拎的那边歪，两肩一样高，肚子收紧。',v:'7jfXW_R4mPY',vt:'The Suitcase Carry - Exercise Technique',ch:'Virtual Team Fitness'},
+ angel:{n:'靠墙天使',r:'8 到 10 次',c:'后脑、后背、屁股贴墙，手臂贴墙慢慢上下滑，能贴多高到多高。',v:'1UU4VvklQ44',vt:'How to Perform Wall Angel for Tight Upper Back',ch:'Vive Health'},
+ chin:{n:'收下巴',r:'10 次，每次停 5 秒',c:'背靠墙站，下巴水平往后推，不是低头，后脑轻碰墙。',v:'TWzly9Xswt8',vt:'Chin Tucks Against Wall - Deep Neck Flexors',ch:'TELON Physiotherapy'},
+ door:{n:'门框拉伸胸口',r:'每边 30 秒',c:'前臂靠门框，身体往前迈一步，感觉胸前拉开。',v:'Yh5HQiz8Bkw',vt:'Guided Motion: Doorway Pec Stretch',ch:'Remedial Motion'},
+ bridge:{n:'臀桥',r:'12 到 15 次',c:'脚跟发力，顶上去夹紧臀，肋骨往下收，腰不拱。',e:'徒手',h:'单腿，或哑铃压在胯上',w:'臀',v:'OUgsJ8-Vi0E',vt:'How to Perform the Perfect Glute Bridge',ch:'Airrosti Rehab Centers'},
+ push:{n:'俯卧撑',r:'6 到 12 次',c:'头到脚一条线，腰不塌；手肘往斜后方收，不张成 T 字。',e:'手撑厨房台面',h:'手撑沙发，再到跪姿、地面',w:'手臂、胸',v:'y8I66lWtNB8',vt:'Incline Push Up: How To (3 steps to proper form)',ch:'Born Fitness'},
+ row:{n:'单臂哑铃划船',r:'每边 10 到 15 次',c:'一手扶椅子，用后背把手肘往后拉，肩膀不耸。',e:'1 个哑铃',h:'顶端停 2 秒',w:'背、手臂',v:'S_kOe9mOLlg',vt:'How to Do a Single Arm Dumbbell Row | Proper Bench Row Form',ch:'Epseia Plaza'},
+ curl:{n:'哑铃弯举',r:'12 到 15 次',c:'手肘贴身体不动，身体不甩。',e:'两手轮流',h:'放下数 3 秒',w:'手臂前侧',v:'nBzLCE-dcRQ',vt:'Dumbbell Biceps Curl (Both Arms & Alternate)',ch:'Lean Physique Lab'},
+ donkey:{n:'驴踢',r:'每边 12 到 15 次',c:'四点跪姿往后上方踢，放慢，腰不晃，感觉臀在用力。',e:'徒手',h:'膝窝夹 1 个哑铃',w:'臀',v:'H4pN32BNeHk',vt:'How to Do Donkey Kicks',ch:'Blind Athletes Exercise'},
+ rev:{n:'反向卷腹',r:'10 到 12 次',c:'躺着把膝盖往胸口卷，肚子收紧，不用脖子使劲。',e:'脚不离地太远',h:'放下数 3 秒',w:'腹',v:'XY8KzdDcMFg',vt:'How To Do A Reverse Crunch',ch:'PureGym'},
+ thrust:{n:'单腿臀推',r:'每边 10 到 12 次',c:'肩膀靠沙发，一只脚踩地往上顶，夹紧臀，肋骨往下收。',e:'双脚',h:'哑铃压在胯上',w:'臀',v:'GoqoWSAiOsA',vt:'Single leg hip thrust: shoulders on bench',ch:'ashleybordenfitness'},
+ press:{n:'哑铃推举',r:'10 到 15 次',c:'坐或站，收紧肚子，腰不往后弓；肩膀前面疼就停。',e:'1 个哑铃轮流',h:'放下数 3 秒',w:'肩、手臂',v:'4ERVblKZzHc',vt:'How To: Seated Dumbbell Shoulder Press (at home)',ch:'Veronika Quintana'},
+ dip:{n:'椅子臂屈伸',r:'8 到 12 次',c:'手撑椅子边，身体贴近椅子往下，手肘朝后不往外张。',e:'膝盖弯着',h:'腿伸直',w:'手臂后侧',v:'0326dy_-CzM',vt:'How to Do Triceps Bench Dips',ch:'LIVESTRONG'},
+ ohx:{n:'哑铃颈后臂屈伸',r:'12 到 15 次',c:'双手握 1 个哑铃举过头，只动小臂，手肘朝前。',e:'坐着做',h:'放下数 3 秒',w:'手臂后侧',v:'bVfZIlxBMqU',vt:'How to Do Overhead Tricep Extensions with Dumbbells Correctly',ch:'Chris McCarthy'},
+ lift:{n:'侧卧抬腿',r:'每边 15 次',c:'侧躺，上面那条腿往上抬，放慢，身体不往后倒。',e:'徒手',h:'膝盖上方压 1 个哑铃',w:'臀侧面',v:'6kGfIGy2YGg',vt:'Side Lying Leg Lifts Movement Demo (Side Leg Raise)',ch:'Your House Fitness'},
+ plank:{n:'平板支撑',r:'20 到 40 秒',c:'肚子收紧，腰不塌，一直正常呼吸。做完接侧平板。',e:'跪姿',h:'延长时间',w:'腹、腰',v:'ASdvN_XEl_c',vt:'Planks for Beginners | Bowflex',ch:'BowFlex'},
+ cool:{n:'收尾拉伸',r:'5 分钟',c:'大腿前侧、后侧、臀、胸口、肩膀各拉 20 到 30 秒。',v:'gReyjvj6izA',vt:'5-Minute Total Body Cool Down Stretch (Post-Workout)',ch:'Le Sweat'}
+};
+const PIC={
+ march:[['march.svg']],circle:[['Arm_Circles-0.jpg']],catcow:[['Cat_Stretch-0.jpg'],['Cat_Stretch-1.jpg']],inch:[['Inchworm-0.jpg'],['Inchworm-1.jpg']],
+ breath:[['breath.svg']],deadbug:[['Dead_Bug-0.jpg'],['Dead_Bug-1.jpg']],side:[['Side_Bridge-0.jpg'],['Side_Bridge-1.jpg']],
+ prow:[['One-Arm_Dumbbell_Row-0.jpg'],['One-Arm_Dumbbell_Row-1.jpg']],row:[['One-Arm_Dumbbell_Row-0.jpg'],['One-Arm_Dumbbell_Row-1.jpg']],
+ carry:[['Farmers_Walk-1.jpg']],angel:[['angel.svg']],chin:[['chin.svg']],door:[['door.svg']],
+ bridge:[['Butt_Lift_Bridge-0.jpg'],['Butt_Lift_Bridge-1.jpg']],push:[['Incline_Push-Up-0.jpg'],['Incline_Push-Up-1.jpg']],
+ curl:[['Dumbbell_Alternate_Bicep_Curl-0.jpg'],['Dumbbell_Alternate_Bicep_Curl-1.jpg']],donkey:[['Glute_Kickback-0.jpg'],['Glute_Kickback-1.jpg']],
+ rev:[['Reverse_Crunch-0.jpg'],['Reverse_Crunch-1.jpg']],thrust:[['Barbell_Hip_Thrust-0.jpg'],['Barbell_Hip_Thrust-1.jpg']],
+ press:[['Seated_Dumbbell_Press-1.jpg'],['Seated_Dumbbell_Press-0.jpg']],dip:[['Bench_Dips-0.jpg'],['Bench_Dips-1.jpg']],
+ ohx:[['Seated_Triceps_Press-0.jpg'],['Seated_Triceps_Press-1.jpg']],lift:[['lift.svg']],plank:[['Plank-1.jpg']],
+ cool:[['Hamstring_Stretch-1.jpg','大腿后侧'],['Shoulder_Stretch-1.jpg','肩膀']]
+};
+const PNOTE={catcow:'左图四点跪姿，右图拱背低头；塌背抬头就是反过来往下塌。',side:'图里腿伸直，是变难的版本；你先跪姿做。',prow:'图里扶长凳，你一手扶椅子就行。',row:'图里扶长凳，你一手扶椅子就行。',carry:'图里两手都拎重物；你只用一只手拎 1 个哑铃。',push:'图里撑箱子，你撑厨房台面或沙发。',thrust:'图里用杠铃、双脚；你肩膀靠沙发，单腿做，可以把哑铃压在胯上。',dip:'图里脚搭在箱子上，是变难的版本；你先膝盖弯着、脚踩地。',cool:'图里用带子拉；没有带子用毛巾或直接用手。'};
+const pics=id=>{const L=PIC[id]||[];const two=L.length>1;return `<div class="pics">${L.map((x,i)=>`<figure><img src="img/${x[0]}" alt="${esc(M[id].n)}${x[1]?' '+esc(x[1]):two?(i?' 结束':' 开始'):''}" loading="lazy">${x[1]||two?`<figcaption>${esc(x[1]||(i?'结束':'开始'))}</figcaption>`:''}</figure>`).join('')}</div>${L.some(x=>x[0].endsWith('.svg'))?'<p class="small">示意图</p>':''}${PNOTE[id]?`<p class="small">${PNOTE[id]}</p>`:''}`};
+const GROUPS=[
+ {t:'热身 5 分钟',ids:['march','circle','catcow','bridge','inch'],warm:true},
+ {t:'体态练习 10 分钟',ids:['breath','deadbug','side','prow','carry','angel','chin','door']},
+ {t:'力量 A',ids:['bridge','push','row','curl','donkey','rev']},
+ {t:'力量 B',ids:['thrust','press','dip','ohx','lift','plank','side']},
+ {t:'收尾拉伸',ids:['cool']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vbtn=id=>`<a class="vid" href="#m-${id}">${PLAY}视频</a>`;
+let clips={};try{clips=JSON.parse(localStorage.getItem('meowClip')||'{}')}catch(e){}
+const saveClips=()=>{try{localStorage.setItem('meowClip',JSON.stringify(clips))}catch(e){}};
+const toSec=t=>{t=String(t||'').trim().replace('：',':');if(!t)return null;const p=t.split(':').map(Number);if(p.some(x=>isNaN(x)||x<0))return NaN;return Math.round(p.reduce((a,x)=>a*60+x,0))};
+const clipFmt=n=>n==null?'':(n>=60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):String(n));
+const clipTxt=id=>{const c=clips[M[id].v]||{};return c.s==null&&c.e==null?'现在播整个视频':`现在播 ${clipFmt(c.s||0)} 到 ${c.e==null?'结尾':clipFmt(c.e)}`};
+const embed=id=>{const c=clips[M[id].v]||{};let q='autoplay=1&rel=0&playsinline=1&modestbranding=1';if(c.s)q+='&start='+c.s;if(c.e)q+='&end='+c.e;return `https://www.youtube-nocookie.com/embed/${M[id].v}?${q}`};
+const vbox=(id,edit)=>{const c=clips[M[id].v]||{};return `<div class="vbox" data-id="${id}"><div class="vbar"><button type="button" class="vid" data-act="play">${PLAY}播放示范</button><a class="vid" href="${YT}${M[id].v}${c.s?'&t='+c.s+'s':''}" target="_blank" rel="noopener">在 YouTube 打开</a></div>${edit?`<div class="clip"><span>只播</span><input inputmode="numeric" data-f="s" placeholder="开始" value="${clipFmt(c.s)}" aria-label="开始秒数"><span>到</span><input inputmode="numeric" data-f="e" placeholder="结束" value="${clipFmt(c.e)}" aria-label="结束秒数"><button type="button" class="vid" data-act="save">保存</button><span class="ct">${clipTxt(id)}</span></div>`:''}</div>`};
+function stopVids(){document.querySelectorAll('.vframe,.vbox [data-again]').forEach(f=>f.remove());document.querySelectorAll('.vbox [data-act=play]').forEach(b=>b.innerHTML=PLAY+'播放示范')}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.vbox [data-act]');if(!b)return;const box=b.closest('.vbox'),id=box.dataset.id;
+ if(b.dataset.act==='play'){const had=box.querySelector('.vframe');stopVids();if(had&&b.dataset.again!=='1'){return}
+  const f=document.createElement('div');f.className='vframe';f.innerHTML=`<iframe src="${embed(id)}" title="${esc(M[id].n)} 示范视频" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;box.prepend(f);box.querySelector('.vbar [data-act=play]').innerHTML=PLAY+'收起视频';
+  const r=document.createElement('button');r.type='button';r.className='vid';r.dataset.act='play';r.dataset.again='1';r.textContent='重播这一段';box.querySelector('.vbar').append(r)}
+ if(b.dataset.act==='save'){const s=toSec(box.querySelector('[data-f=s]').value),e=toSec(box.querySelector('[data-f=e]').value),ct=box.querySelector('.ct');
+  if(Number.isNaN(s)||Number.isNaN(e)){ct.textContent='格式不对，写秒数或 1:05';ct.className='ct';return}
+  if(s!=null&&e!=null&&e<=s){ct.textContent='结束要比开始晚';ct.className='ct';return}
+  const v=M[id].v;if(s==null&&e==null)delete clips[v];else clips[v]={s:s||0,e:e};saveClips();
+  document.querySelectorAll('.vbox').forEach(x=>{if(M[x.dataset.id].v===v){const t=x.querySelector('.ct');if(t){t.textContent='已保存 · '+clipTxt(x.dataset.id);t.className='ct ok'}x.querySelectorAll('[data-f=s]').forEach(i=>i.value=clipFmt(clips[v]?.s));x.querySelectorAll('[data-f=e]').forEach(i=>i.value=clipFmt(clips[v]?.e))}});
+  const fr=box.querySelector('.vframe iframe');if(fr)fr.src=embed(id)}
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('.clip input')){ev.preventDefault();ev.target.closest('.vbox').querySelector('[data-act=save]').click()}});
+const mvRow=(id,reps)=>`<div class="mv"><div><div class="n"><a href="#m-${id}" style="text-decoration:none">${esc(M[id].n)}</a></div><div class="r">${esc(reps||M[id].r)}</div></div>${vbtn(id)}</div>`;
 
-        // --- 0. HELLO 界面 ---
-        function initHello() {
-            appContent.style.justifyContent = "center";
-            appContent.style.alignItems = "center";
-            appContent.innerHTML = `
-                <div class="intro-text">
-                    <div class="intro-title">Minimalist Tools</div>
-                    <p style="opacity:0.4; letter-spacing:3px; margin-bottom:50px;">V11.3 // PRIVATE SYSTEM</p>
-                    <div class="res-section" style="animation-delay:0.2s">
-                        Welcome to a focused digital environment. 
-                        Every tool here is built to serve, not to distract.
-                    </div>
-                    <div class="res-section" style="animation-delay:0.4s; font-size:0.9rem; opacity:0.6; margin-top:30px;">
-                        AVAILABLE COMMANDS:<br>vocabulary, calculator, drawing, timing, weather, chat.
-                    </div>
-                </div>`;
-        }
+/* move library */
+document.getElementById('moveGroups').innerHTML=GROUPS.map(g=>`<h3>${g.t}</h3><div class="cards">${g.ids.filter((id,i)=>!(g.warm&&id==='bridge')).map(id=>{const m=M[id];return `<div class="card" id="m-${g.t==='体态练习 10 分钟'&&id==='side'?'side':id}${g.t==='力量 B'&&id==='side'?'-b':''}"><h4>${esc(m.n)}</h4><div class="meta">${esc(m.r)}${m.w?' · 练'+esc(m.w):''}</div>${pics(id)}<p>${esc(m.c)}</p>${m.e?`<p class="small">简单版：${esc(m.e)}　变难：${esc(m.h)}</p>`:''}${vbox(id,true)}<div class="vt">${esc(m.vt)} · ${esc(m.ch)}</div></div>`}).join('')}</div>${g.warm?'<p class="small">热身里的臀桥做 10 次，视频在力量 A 里。</p>':''}`).join('');
 
-        // --- 1. VOCABULARY (带自动翻译) ---
-        async function getZH(text) {
-            try {
-                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|zh-CN`);
-                const data = await res.json(); return data.responseData.translatedText;
-            } catch { return "Translation failed."; }
-        }
-        function initVocab() {
-            appContent.innerHTML = `<input type="text" id="v-in" placeholder="Search word..." style="width:100%; font-size:1.4rem; border-radius:8px;"><div id="v-res"></div>`;
-            const vin = document.getElementById('v-in'); vin.focus(); attachKeySound(vin);
-            vin.onkeypress = async (e) => {
-                if(e.key !== 'Enter') return;
-                const word = vin.value.trim();
-                const res = document.getElementById('v-res'); res.innerHTML = "Searching...";
-                try {
-                    const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
-                    const data = await r.json();
-                    const m = data[0].meanings[0];
-                    const def = m.definitions[0].definition;
-                    const ex = m.definitions[0].example || "No example available.";
-                    const zhDef = await getZH(def);
-                    const zhEx = ex !== "No example available." ? await getZH(ex) : "";
-                    res.innerHTML = `
-                        <h2 style="font-size:3.5rem; margin:25px 0; color:#fff;">${word}</h2>
-                        <div class="res-section" style="animation-delay:0.1s"><strong>[${m.partOfSpeech.toUpperCase()}]</strong></div>
-                        <div class="res-section" style="animation-delay:0.2s"><small>DEFINITION</small><br>${def}<div class="zh-text">${zhDef}</div></div>
-                        <div class="res-section" style="animation-delay:0.3s"><small>EXAMPLE</small><br><i style="opacity:0.8;">${ex}</i>${zhEx?`<div class="zh-text">${zhEx}</div>`:''}</div>`;
-                } catch { res.innerHTML = "Word not found."; }
-            };
-        }
+/* schedule */
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const SPECIAL={
+ '2026-12-07':['rest','期末周','只学动作，今天休息'],
+ '2026-12-08':['rest','期末周','只学动作，今天休息'],
+ '2026-12-09':['walk','考前夜','明天考数学和西语，只散步，早点睡'],
+ '2026-12-10':['rest','考试日','休息，早点睡'],
+ '2026-12-11':['A','期末周学动作','力量 A，做 1 轮，慢慢学动作',1],
+ '2026-12-12':['B','期末周学动作','力量 B，做 1 轮，上午练',1],
+ '2026-12-13':['walk','考前夜','明天 TMP，只散步，早点睡'],
+ '2026-12-14':['walk','TMP 当天','只散步'],
+ '2026-12-15':['stretch','第 2 周','拉伸 10 分钟'],
+ '2026-12-16':['rest','心理学截止','交完心理学，今天休息'],
+ '2026-12-17':['A','正式开始','力量 A，做 2 轮',2],
+ '2026-12-18':['light','第 2 周','轻松活动'],
+ '2026-12-19':['B','第 2 周','力量 B，做 2 轮，上午练',2],
+ '2026-12-20':['rest','第 2 周','休息']
+};
+const START=new Date(2026,11,21);
+function plan(d){
+ const k=key(d);
+ if(SPECIAL[k]){const s=SPECIAL[k];return{type:s[0],tag:s[1],text:s[2],rounds:s[3]||0}}
+ const dow=d.getDay();
+ const wk=Math.floor((d-START)/864e5/7);
+ if(wk<0)return{type:'rest',tag:'',text:'计划还没开始'};
+ const rounds=wk===0?'2 到 3':3;
+ const tag=wk===0?'第 3 周':wk===1?'第 4 周':'计划之后，照平常一周继续';
+ const ab=wk%2===0?['A','B','A']:['B','A','B'];
+ if(k==='2027-01-03')return{type:'test',tag:'第 4 周',text:'今天重新测一次力气，和开始比一比'};
+ if(dow===1)return{type:ab[0],tag,text:`力量 ${ab[0]}，做 ${rounds} 轮`,rounds};
+ if(dow===3)return{type:ab[1],tag,text:`力量 ${ab[1]}，做 ${rounds} 轮`,rounds};
+ if(dow===5)return{type:ab[2],tag,text:`力量 ${ab[2]}，做 ${rounds} 轮`,rounds};
+ if(dow===2)return{type:'light',tag,text:'轻松：快走 20 到 30 分钟，或跟一个短视频'};
+ if(dow===4)return{type:'stretch',tag,text:'休息，睡前拉伸 10 分钟'};
+ if(dow===6)return{type:'light',tag,text:'轻松活动，逛 H Mart 买菜也算走路'};
+ return{type:'rest',tag,text:'休息'};
+}
+const WEEK=[['周一','力量 A','40 分钟'],['周二','轻松：快走或跟短视频','20 到 30 分钟'],['周三','力量 B','40 分钟'],['周四','休息，睡前拉伸','10 分钟'],['周五','力量 A','40 分钟'],['周六','轻松活动（买菜也算走路）','随意'],['周日','休息','0']];
+document.getElementById('weekRows').innerHTML=WEEK.map(r=>`<tr><td data-l="星期">${r[0]}</td><td data-l="内容">${r[1]}</td><td data-l="时长">${r[2]}</td></tr>`).join('');
+const MONTH=[['第 1 周 12/7–12/13','期末周只学动作。12/9 和 12/13 晚只散步；12/11 周五练 A、12/12 周六练 B，各 1 轮'],['第 2 周 12/14–12/20','12/14 散步，12/15 拉伸，12/16 交完心理学。12/17 周四练 A、12/19 周六练 B，各 2 轮'],['第 3 周 12/21–12/27','按平常一周，每次 2 到 3 轮'],['第 4 周 12/28–1/3','按平常一周，每次 3 轮，1/3 重新测力气']];
+document.getElementById('monthRows').innerHTML=MONTH.map(r=>`<tr><td data-l="哪周" style="white-space:nowrap">${r[0]}</td><td data-l="安排">${r[1]}</td></tr>`).join('');
 
-        // --- 2. CALCULATOR (完整双面板布局) ---
-        function initCalc() {
-            appContent.innerHTML = `
-                <div class="calc-wrapper">
-                    <div>
-                        <div id="c-out" class="calc-display">0</div>
-                        <div class="calc-grid">
-                            ${['C','/','*','-','7','8','9','+','4','5','6','Math.sqrt','1','2','3','=','0','.','Math.sin','Math.cos'].map(k => `<button onclick="doCalc('${k}')">${k.replace('Math.','')}</button>`).join('')}
-                        </div>
-                    </div>
-                    <div style="display:flex; flex-direction:column;">
-                        <canvas id="c-pad" width="650" height="480"></canvas>
-                        <button onclick="clearCanvas('c-pad')" style="margin-top:15px;">CLEAR SCRATCHPAD</button>
-                    </div>
-                </div>`;
-            initSketch('c-pad');
-        }
-        window.doCalc = (k) => {
-            const out = document.getElementById('c-out'); playKey();
-            if(k === 'C') calcExp = ""; 
-            else if(k === '=') { try{calcExp = eval(calcExp).toString()}catch{calcExp = "Error"} }
-            else calcExp += k;
-            out.innerText = calcExp || "0";
-        };
+/* meals */
+const R=id=>`<a href="#r-${id}">做法</a>`;
+const MEALS=[
+ ['周一',['2 个煎蛋 + 全麦吐司 + 牛奶 + 香蕉','egg'],['照烧鸡腿饭 + 西兰花','teri'],['希腊酸奶 + 一把蓝莓',''],['番茄炒蛋 + 清炒小白菜 + 豆腐汤 + 米饭','d1']],
+ ['周二',['燕麦泡牛奶 + 2 个水煮蛋 + 苹果','oat'],['紫菜包饭（鸡蛋 + 周一剩的鸡腿肉）','kimbap'],['香蕉 + 1 勺花生酱',''],['烤三文鱼 + 西兰花 + 米饭','d2']],
+ ['周三',['2 个肉包 + 无糖豆浆','bun'],['周二剩的三文鱼拌饭，或鸡蛋炒饭','salrice'],['毛豆一碗 + 橘子','edamame'],['韩式烤肉（肥牛片）+ 生菜 + 米饭 + 蘑菇','d3']],
+ ['周四',['鸡蛋芝士三明治 + 牛奶','sand'],['周三剩的烤肉饭','bbqrice'],['奶酪棒 + 全麦饼干',''],['麻婆豆腐（少放豆瓣酱）+ 炒菠菜 + 米饭','d4']],
+ ['周五',['希腊酸奶 + 燕麦 + 冷冻莓果 + 坚果','yog'],['饺子 8 到 10 个（保温饭盒）+ 小番茄','dump'],['牛奶 + 香蕉',''],['家里火锅：肥牛、虾、豆腐、白菜、菌菇','d5']],
+ ['周六',['鸡蛋饼 + 豆浆 + 橙子','omel'],['番茄鸡蛋豆腐面','noodle'],['饭团或红薯 + 1 个鸡蛋','onigiri'],['香菇炖鸡 + 红薯 + 青菜','d6']],
+ ['周日',['燕麦牛奶 + 2 个水煮蛋 + 香蕉','oat'],['韩式拌饭（鸡蛋 + 肉末 + 各种菜）','bibim'],['希腊酸奶 + 坚果',''],['清蒸虾 + 炒西兰花 + 米饭','d7']]
+];
+const cell=(x)=>`${esc(x[0])}${x[1]?' '+R(x[1]):''}`;
+const dowIdx=d=>(d.getDay()+6)%7;
+function mealTable(){const t=dowIdx(cur);document.getElementById('mealRows').innerHTML=MEALS.map((r,i)=>`<tr class="${i===t?'now':''}"><td data-l="星期"><b>${r[0]}</b></td><td data-l="早餐">${cell(r[1])}</td><td data-l="午餐">${cell(r[2])}</td><td data-l="加餐">${cell(r[3])}</td><td data-l="晚餐">${cell(r[4])}</td></tr>`).join('')}
+const TONIGHT=[
+ '三文鱼放冷藏室解冻（周二烤）；做明天的紫菜包饭',
+ '肥牛片放冷藏室解冻（周三烤肉）；三文鱼多烤一块留给明天午餐',
+ '一份猪肉末放冷藏室解冻（周四麻婆豆腐）；烤肉多留一份当明天午餐',
+ '剩下的肥牛和一半虾放冷藏室解冻（周五火锅）；做明早的酸奶燕麦杯',
+ '冷冻的那袋鸡腿肉放冷藏室解冻（周六炖鸡）',
+ '另一份猪肉末和剩下的虾放冷藏室解冻（周日拌饭和蒸虾）',
+ '周日备菜 40 分钟：水煮蛋、米饭、照烧鸡腿、西兰花、酸奶燕麦杯'
+];
 
-        // --- 3. CHAT (严格逻辑版) ---
-        function initChat() {
-            appContent.innerHTML = `
-                <div id="chat-log"><div class="msg ai-msg">Waiting for user input...</div></div>
-                <div style="display:flex; gap:12px;">
-                    <input type="text" id="chat-in" placeholder="Message..." style="flex:1;">
-                    <button id="chat-send">SEND</button>
-                </div>`;
-            const cin = document.getElementById('chat-in'); cin.focus(); attachKeySound(cin);
-            const send = () => {
-                const m = cin.value.trim(); if(!m) return;
-                const log = document.getElementById('chat-log');
-                const uMsg = document.createElement('div'); uMsg.className='msg user-msg'; uMsg.innerText=m;
-                log.appendChild(uMsg); cin.value='';
-                setTimeout(() => {
-                    const aMsg = document.createElement('div'); aMsg.className='msg ai-msg';
-                    if (m === 'Jefferson') aMsg.innerText = "I love you Presley";
-                    else if (m === 'Presley') aMsg.innerText = "She‘s not here";
-                    else if (m === '15') aMsg.innerText = "basketball will be better after 18";
-                    else if (m === '16') aMsg.innerText = "sure I do like this one";
-                    else aMsg.innerText = "guess who am I";
-                    log.appendChild(aMsg); log.scrollTop = log.scrollHeight;
-                }, 400);
-            };
-            document.getElementById('chat-send').onclick = send;
-            cin.onkeypress = (e) => { if(e.key==='Enter') send(); };
-        }
+/* recipes */
+const REC=[
+ {g:'早餐',items:[
+  {id:'egg',n:'煎蛋吐司',d:'周一',t:'10 分钟',i:'鸡蛋 2 个、全麦吐司 2 片、油 1 小勺',s:['平底锅中火，倒油，热了打进鸡蛋。','煎 2 到 3 分钟，翻面再煎 1 分钟，蛋黄也要凝固。','吐司烤好夹蛋吃，配一杯牛奶、一根香蕉。']},
+  {id:'oat',n:'燕麦泡牛奶 + 水煮蛋',d:'周二、周日',t:'5 分钟',i:'燕麦半杯、牛奶 1 杯、周日煮好的水煮蛋 2 个',s:['燕麦和牛奶倒进大碗，微波高火 2 分钟，搅一下。','不想早上做：前一晚放进带盖杯子冷藏，早上直接吃。']},
+  {id:'boil',n:'水煮蛋（周日一次 6 到 8 个）',d:'周日备菜',t:'15 分钟',i:'鸡蛋 6 到 8 个',s:['鸡蛋放锅里，加冷水没过。','大火烧开后转小火煮 10 分钟。','捞出泡冷水 5 分钟，带壳冷藏，一周内吃完。']},
+  {id:'bun',n:'肉包 + 豆浆',d:'周三',t:'15 分钟',i:'冷冻肉包 2 个、无糖豆浆 1 杯',s:['蒸锅水烧开，冷冻肉包直接蒸 12 到 15 分钟。','赶时间：包一张湿厨房纸，微波高火 1.5 到 2 分钟，掰开中间烫手才算好。','豆浆微波 1 分钟或直接喝。']},
+  {id:'sand',n:'鸡蛋芝士三明治',d:'周四',t:'10 分钟',i:'鸡蛋 1 到 2 个、全麦吐司 2 片、奶酪棒 1 根（撕开）、生菜 1 片',s:['鸡蛋照周一的方法煎熟。','吐司夹鸡蛋、奶酪和生菜，配一杯牛奶。']},
+  {id:'yog',n:'希腊酸奶燕麦杯',d:'周五',t:'前一晚 3 分钟',i:'希腊酸奶 3/4 杯、燕麦 1/4 杯、冷冻莓果一把、坚果一小把',s:['前一晚按顺序放进带盖杯子，冷藏。','早上莓果化了，直接吃。']},
+  {id:'omel',n:'蛋饼',d:'周六',t:'10 分钟',i:'鸡蛋 2 个、一小把菠菜切碎、油 1 小勺',s:['鸡蛋打散，加菠菜碎和一小撮盐。','平底锅小火刷油，倒蛋液摊平，盖锅盖 2 到 3 分钟。','表面全凝固后卷起来，配豆浆和橙子。']}
+ ]},
+ {g:'放学加餐',items:[
+  {id:'edamame',n:'毛豆',d:'周三',t:'5 分钟',i:'冷冻毛豆一碗',s:['加 2 大勺水，盖上微波 3 到 4 分钟；或开水煮 4 到 5 分钟。','撒一点点盐。']},
+  {id:'onigiri',n:'饭团',d:'周六',t:'5 分钟',i:'热米饭一碗、盐、芝麻、紫菜、剩的鸡肉或碎鸡蛋',s:['米饭拌一点盐和芝麻。','中间包鸡肉或碎鸡蛋，用保鲜膜捏成三角形。','外面包一片紫菜。']},
+  {id:'yam',n:'微波红薯',d:'周六',t:'8 分钟',i:'红薯 1 个',s:['洗干净，用叉子扎几个洞。','包一张湿厨房纸，微波高火 5 到 8 分钟，筷子能插透就好。']}
+ ]},
+ {g:'午餐（带饭）',items:[
+  {id:'teri',n:'照烧鸡腿饭',d:'周一（周日晚做）',t:'35 分钟',i:'去骨鸡腿肉 1 磅、低钠酱油 1 大勺、糖 1 小勺、姜末 1 小勺、西兰花一把、米饭 1 碗',s:['鸡腿肉切大块，加酱油、糖、姜末拌匀，腌 15 分钟。','平底锅中火加一点油，鸡皮朝下煎 5 到 6 分钟，翻面再煎 5 分钟。','倒进剩下的腌汁和 2 大勺水，小火煮到汁变稠。切开最大一块，中间没有粉色才熟。','西兰花开水煮 2 分钟捞出。','一半当周日晚饭，一半装饭盒冷藏；留几条给周二紫菜包饭。']},
+  {id:'kimbap',n:'紫菜包饭',d:'周二（前一晚做）',t:'20 分钟',i:'米饭 1 碗、紫菜 1 到 2 张、鸡蛋 2 个、剩的照烧鸡肉几条、菠菜一小把、香油和芝麻少许',s:['米饭拌一点香油、芝麻和一小撮盐。','鸡蛋打散，小火摊成薄蛋皮，熟透切长条。','菠菜开水烫 30 秒，捞出挤干。','紫菜粗糙面朝上，米饭铺满下面三分之二。','横着摆蛋条、鸡肉、菠菜，从靠自己这边卷紧。','刀上抹一点油再切，装盒冷藏，带冰袋。']},
+  {id:'salrice',n:'三文鱼拌饭 / 鸡蛋炒饭',d:'周三',t:'10 分钟',i:'三文鱼拌饭：周二多烤的一块鱼、西兰花、米饭。鸡蛋炒饭：隔夜饭 1 碗、鸡蛋 2 个、一把青菜、酱油 1 小勺',s:['三文鱼拌饭：鱼和西兰花铺在米饭上，带冰袋，吃前微波热透。','鸡蛋炒饭：锅里加油，鸡蛋炒熟盛出。','再炒米饭和切碎的青菜，倒回鸡蛋，加酱油翻匀。']},
+  {id:'bbqrice',n:'烤肉饭',d:'周四',t:'0 分钟',i:'周三晚多做的一份韩式烤肉和米饭',s:['周三晚连饭装盒冷藏。','吃前用微波热到冒热气。']},
+  {id:'dump',n:'饺子（保温饭盒）',d:'周五早上',t:'15 分钟',i:'冷冻饺子 8 到 10 个、小番茄一把',s:['保温饭盒先倒开水烫一下。','水烧开下冷冻饺子，轻轻推一下防粘。','水再开时加半碗冷水，重复 2 次，共煮 8 到 10 分钟，浮起鼓起就熟了。','倒掉饭盒里的水，装饺子盖紧，小番茄另装。']},
+  {id:'noodle',n:'番茄鸡蛋豆腐面',d:'周六在家',t:'20 分钟',i:'番茄 2 个、鸡蛋 2 个、豆腐半盒、面条 1 把',s:['番茄切块，豆腐切小块，鸡蛋打散。','锅里加油，鸡蛋炒熟盛出。','番茄炒 3 分钟出汁，加 2 碗水烧开。','下面条按包装时间煮，快好时加豆腐和鸡蛋，少放盐。']},
+  {id:'bibim',n:'韩式拌饭',d:'周日在家',t:'25 分钟',i:'猪肉末半磅、菠菜一把、蘑菇几朵、生菜几片、鸡蛋 1 个、米饭 1 碗、韩式辣酱 1 小勺',s:['肉末中火炒散，加 1 小勺酱油，炒到完全没有粉色。','菠菜烫 30 秒挤干，蘑菇切片炒软，生菜切丝。','鸡蛋煎到全熟。','米饭上铺好肉末、菜和鸡蛋，放 1 小勺辣酱拌匀。辣酱很咸，一点就够。']}
+ ]},
+ {g:'晚餐',items:[
+  {id:'d1',n:'番茄炒蛋 + 清炒小白菜 + 豆腐汤',d:'周一',t:'25 分钟',i:'鸡蛋 4 个、番茄 2 个、小白菜一把、豆腐半盒、香菇几朵、蒜 2 瓣',s:['番茄炒蛋：3 个鸡蛋炒到凝固盛出；番茄炒 3 分钟出汁，加 1 小勺糖和一小撮盐，倒回鸡蛋。','清炒小白菜：油爆香蒜末，大火炒 2 分钟，少许盐。','豆腐汤：2 碗水烧开，放豆腐和香菇煮 3 分钟；剩下 1 个鸡蛋打散慢慢淋进去，煮 1 分钟，少许盐和香油。']},
+  {id:'d2',n:'烤三文鱼 + 西兰花',d:'周二',t:'25 分钟',i:'三文鱼 1 磅（周一晚解冻好）、西兰花一颗、油、盐、黑胡椒',s:['烤箱预热 400°F，烤盘垫锡纸。','三文鱼切 2 块，厨房纸擦干，刷油，撒少许盐和黑胡椒。','西兰花拌一点油，和鱼一起放烤盘。','烤 12 到 15 分钟，鱼一拨能分成片、中间不透明就好。','一块当晚饭，一块冷藏当周三午餐。']},
+  {id:'d3',n:'韩式烤肉',d:'周三',t:'20 分钟',i:'肥牛片半磅多（前一晚解冻）、蘑菇几朵、生菜、低钠酱油 2 大勺、糖 1 小勺、蒜末 1 小勺、香油 1 小勺',s:['酱油、糖、蒜末、香油调成酱汁。','锅烧热加油，大火炒肥牛和蘑菇 3 到 4 分钟，到肉全部变色。','倒入酱汁翻炒 1 分钟。','生菜包着吃配米饭，留一份连饭装盒当周四午餐。']},
+  {id:'d4',n:'麻婆豆腐 + 炒菠菜',d:'周四',t:'25 分钟',i:'豆腐 1 盒、猪肉末半磅、豆瓣酱 1 大勺、蒜末、玉米淀粉 1 小勺、菠菜一把',s:['豆腐切小块，开水煮 1 分钟捞出（不容易碎）。','中火炒肉末到完全没有粉色。','加豆瓣酱和蒜末炒出红油。豆瓣酱很咸，只放平常一半，不再加盐。','加半碗水和豆腐，小火煮 3 分钟。','淀粉加 2 大勺水搅匀倒进去，轻轻推匀，汁变稠关火。','菠菜炒 1 到 2 分钟。']},
+  {id:'d5',n:'家里火锅',d:'周五，全家一起',t:'准备 15 分钟',i:'剩下的肥牛、虾半磅、豆腐、白菜、金针菇或香菇',s:['清水加几片姜和香菇烧开当汤底。','先煮白菜、豆腐、菌菇。','肥牛涮到全部变色，虾煮到变红、弯成 C 字。','夹生肉用公用夹子，不用自己的筷子。','蘸料：一点酱油、醋、蒜末、香油，少蘸；汤底少喝。']},
+  {id:'d6',n:'香菇炖鸡 + 红薯 + 青菜',d:'周六',t:'40 分钟',i:'鸡腿肉 1 磅（周五晚冷藏室解冻）、香菇 5 到 6 朵、姜 3 片、低钠酱油 1 大勺、红薯 1 个',s:['鸡腿肉切块，香菇切片。','少放油，中火煎鸡块到表面金黄。','加姜片、酱油、香菇和刚好没过鸡肉的水，盖锅盖小火炖 25 分钟。','切开最大一块，中间没有粉色才熟。','红薯微波做（见加餐），青菜照周一的方法炒。']},
+  {id:'d7',n:'清蒸虾 + 炒西兰花',d:'周日',t:'20 分钟',i:'剩下的虾半磅（前一晚冷藏室解冻）、姜丝、低钠酱油 1 小勺、香油几滴、西兰花',s:['虾摆盘，上面放姜丝。','蒸锅水开后蒸 4 到 5 分钟，虾全红、肉不透明就好。','淋酱油和香油。','西兰花大火炒 3 分钟，加一点水盖盖闷 1 分钟。','吃完顺便做下周的周日备菜。']}
+ ]}
+];
+const RI={};REC.forEach(g=>g.items.forEach(x=>RI[x.id]=x));
+document.getElementById('recipeGroups').innerHTML=REC.map(g=>`<h3>${g.g}</h3>${g.items.map(x=>`<details id="r-${x.id}"><summary>${esc(x.n)}<span>${esc(x.d)} · ${esc(x.t)}</span></summary><div class="in"><p class="ing">${esc(x.i)}</p><ol>${x.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></details>`).join('')}`).join('');
 
-        // --- 4. DRAWING (完整功能版) ---
-        function initDrawing() {
-            appContent.innerHTML = `
-                <div class="draw-bar">
-                    <input type="color" id="d-col" value="#ffffff">
-                    <button onclick="currentMode='pen'">PEN</button>
-                    <button onclick="currentMode='eraser'">ERASER</button>
-                    <input type="range" id="d-sz" min="1" max="60" value="3">
-                    <div style="flex:1"></div>
-                    <button onclick="undo()">UNDO</button>
-                    <button onclick="clearCanvas('d-can')">CLEAR</button>
-                    <button onclick="saveD()" style="background:#fff; color:#000;">SAVE PNG</button>
-                </div>
-                <canvas id="d-can" width="1050" height="520"></canvas>`;
-            initSketch('d-can', true);
-        }
+/* shopping */
+const SHOP=[
+ ['蛋奶豆','鸡蛋 30 个、牛奶 1 加仑、希腊酸奶大盒、无糖豆浆 2 盒、豆腐 2 盒、奶酪棒 1 包','$33'],
+ ['肉鱼虾','去骨鸡腿 2 磅、肥牛片 1 磅、三文鱼 1 磅、冷冻虾 1 磅、猪肉末 1 磅','$45'],
+ ['冷冻区','饺子 1 袋、肉包 1 袋、毛豆 1 袋、冷冻莓果 1 袋','$24'],
+ ['主食','全麦吐司、燕麦、红薯 2 磅、面条、全麦饼干、紫菜包饭用的紫菜','$25'],
+ ['蔬菜','西兰花 2 颗、小白菜、菠菜、半颗大白菜、生菜、番茄和小番茄、蘑菇和香菇','$25'],
+ ['水果','香蕉 1 把、苹果、橘子、橙子','$10'],
+ ['其他','花生酱、无盐坚果','$11']
+];
+const PREP=['水煮蛋 6 到 8 个，带壳冷藏，一周内吃完','煮一锅米饭，摊开放凉，1 小时内分装冷藏，3 到 4 天吃完','做照烧鸡腿，一部分当晚饭，剩下装进周一饭盒','西兰花洗好切好，装袋冷藏','做 1 到 2 杯酸奶燕麦杯，留到周五早上'];
+let saved={};try{saved=JSON.parse(localStorage.getItem('meowShop')||'{}')}catch(e){}
+const store=()=>{try{localStorage.setItem('meowShop',JSON.stringify(saved))}catch(e){}};
+const chk=(k,label,price)=>`<label class="check"><input type="checkbox" data-k="${k}"${saved[k]?' checked':''}><span><b>${esc(label[0])}</b>${label[1]?'：'+esc(label[1]):''}</span>${price?`<span class="p">${price}</span>`:''}</label>`;
+document.getElementById('shopList').innerHTML=SHOP.map((r,i)=>chk('s'+i,[r[0],r[1]],r[2])).join('');
+document.getElementById('prepList').innerHTML=PREP.map((r,i)=>chk('p'+i,[r,''],'')).join('');
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){saved[k]=e.target.checked;store()}});
+document.getElementById('clearShop').addEventListener('click',()=>{saved={};store();document.querySelectorAll('input[data-k]').forEach(i=>i.checked=false)});
+const STORE=[
+ ['鸡腿肉 2 磅','分两袋：一袋冷藏，一袋冷冻','冷藏那袋周日做照烧鸡；冷冻那袋周五晚放冷藏室，周六炖鸡'],
+ ['三文鱼 1 磅','冷冻','周一晚放冷藏室，周二烤'],
+ ['猪肉末 1 磅','分两份冷冻','周三晚拿一份（周四麻婆豆腐），周六晚拿一份（周日拌饭）'],
+ ['肥牛、虾、饺子、肉包、毛豆、莓果','直接放冷冻室','肥牛和虾用的前一晚放冷藏室；饺子、包子、毛豆不用解冻'],
+ ['蛋、奶、酸奶、豆浆、豆腐、奶酪棒','冷藏','随时用'],
+ ['西兰花、白菜、小白菜、菠菜、生菜、蘑菇','保鲜袋冷藏，菠菜和生菜垫张厨房纸','先吃菠菜和生菜'],
+ ['番茄、香蕉、红薯、苹果、橘子','常温','番茄软了先用']
+];
+document.getElementById('storeRows').innerHTML=STORE.map(r=>`<tr><td data-l="东西"><b>${r[0]}</b></td><td data-l="怎么放">${r[1]}</td><td data-l="什么时候">${r[2]}</td></tr>`).join('');
 
-        // --- 5. TIMING (双功能布局) ---
-        function initTiming() {
-            appContent.style.justifyContent = "center";
-            appContent.innerHTML = `
-                <div style="display:flex; gap:40px; width:100%;">
-                    <div class="time-box">
-                        <h3>STOPWATCH</h3>
-                        <div id="sw" class="big-clock">00:00:00</div>
-                        <button onclick="swFunc('start')">START</button>
-                        <button onclick="swFunc('stop')">STOP</button>
-                        <button onclick="swFunc('reset')">RESET</button>
-                    </div>
-                    <div class="time-box">
-                        <h3>TIMER</h3>
-                        <div id="tr" class="big-clock">00:00:00</div>
-                        <input type="number" id="tr-in" placeholder="Mins" style="width:100px; text-align:center; margin-bottom:15px;"><br>
-                        <button onclick="trFunc('start')">START</button>
-                    </div>
-                </div>`;
-            attachKeySound(document.getElementById('tr-in'));
-        }
-        window.swFunc=(a)=>{const d=document.getElementById('sw');if(a==='start'){if(swInt)return;swInt=setInterval(()=>{swMs+=1000;d.innerText=new Date(swMs).toISOString().substr(11,8)},1000)}else if(a==='stop'){clearInterval(swInt);swInt=null}else{clearInterval(swInt);swInt=null;swMs=0;d.innerText="00:00:00"}};
-        window.trFunc=()=>{const d=document.getElementById('tr');clearInterval(trInt);trSec=(parseInt(document.getElementById('tr-in').value)||0)*60;trInt=setInterval(()=>{if(trSec<=0){clearInterval(trInt);alert("Time's up!");return}trSec--;let m=Math.floor(trSec/60),s=trSec%60;d.innerText=`00:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`},1000)};
+/* today view */
+const today=new Date();today.setHours(0,0,0,0);
+let cur=new Date(today);
+const WD=['周日','周一','周二','周三','周四','周五','周六'];
+function renderDay(){
+ const p=plan(cur),wd=cur.getDay(),weekend=wd===0||wd===6;
+ const isStr=p.type==='A'||p.type==='B';
+ const isToday=key(cur)===key(today);
+ let h=`<p class="small">${isToday?'今天':esc(WD[wd])}${p.tag?' · '+esc(p.tag):''}</p><p class="date">${cur.getMonth()+1}月${cur.getDate()}日 ${WD[wd]}</p>`;
+ h+=`<span class="kind${isStr?'':' rest'}">${isStr?'力量 '+p.type:{walk:'散步',rest:'休息',light:'轻松活动',stretch:'拉伸',test:'测力气'}[p.type]}</span><p>${esc(p.text)}${isStr?`，${weekend?'上午练':'4:45 开始'}`:''}</p>`;
+ if(isStr){
+  const ids=p.type==='A'?['bridge','push','row','curl','donkey','rev']:['thrust','press','dip','ohx','lift','plank','side'];
+  h+=`<ol class="steps">
+   <li><b>热身 5 分钟</b>${['march','circle','catcow','bridge','inch'].map(id=>mvRow(id,id==='bridge'?'10 次':'')).join('')}</li>
+   <li><b>体态练习 10 分钟</b>${['breath','deadbug','side','prow','carry','angel','chin','door'].map(id=>mvRow(id)).join('')}</li>
+   <li><b>力量 ${p.type} × ${p.rounds} 轮</b><div class="small">每个动作一组，歇 45 到 60 秒</div>${ids.map(id=>mvRow(id)).join('')}</li>
+   <li><b>拉伸 5 分钟</b>${mvRow('cool')}</li></ol><p><a class="big" style="display:inline-block;text-decoration:none" href="#go">开始跟练</a></p>`;
+ }else if(p.type==='light'){
+  h+=`<p class="small">想多练一点，可以只做 10 分钟体态练习（<a href="#go">跟练</a>）：</p>${['breath','deadbug','side','prow','carry','angel','chin','door'].map(id=>mvRow(id)).join('')}`;
+ }else if(p.type==='stretch'){
+  h+=mvRow('cool','睡前 10 分钟');
+ }else if(p.type==='test'){
+  h+=`<ul class="tight"><li>俯卧撑能做几个</li><li>臀桥顶在最高点撑多少秒</li><li>平板支撑撑多少秒</li></ul>`;
+ }
+ document.getElementById('todayTrain').innerHTML=h;
+ const m=MEALS[dowIdx(cur)];
+ const names=['早餐','午餐','加餐','晚餐'];
+ let f=`<h2 style="font-size:24px">${m[0]}吃什么</h2>`+[1,2,3,4].map(i=>`<div class="meal"><div class="t">${names[i-1]}</div><div>${esc(m[i][0])} ${m[i][1]?R(m[i][1]):''}</div></div>`).join('');
+ f+=`<div class="tonight"><b>今晚准备</b><br>${esc(TONIGHT[dowIdx(cur)])}</div>`;
+ if(wd===6||wd===0)f+=`<p class="small" style="margin-top:12px">周末去 H Mart：<a href="#shop">看买菜清单</a></p>`;
+ f+=`<p class="small" style="margin-top:12px">早点睡，睡 8 到 10 小时。</p>`;
+ document.getElementById('todayFood').innerHTML=f;
+ document.getElementById('home').hidden=isToday;
+ mealTable();
+}
+const shift=n=>{cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+n);renderDay()};
+document.getElementById('prev').addEventListener('click',()=>shift(-1));
+document.getElementById('next').addEventListener('click',()=>shift(1));
+document.getElementById('home').addEventListener('click',()=>{cur=new Date(today);renderDay()});
 
-        // --- 6. WEATHER (动态视图) ---
-        function initWeather() {
-            appContent.style.justifyContent = "center";
-            appContent.innerHTML = `<div style="text-align:center; animation:fadeInSlide 0.5s ease;"><h2 style="opacity:0.3; letter-spacing:5px;">LOS ANGELES</h2><div style="font-size:8rem; font-weight:100; margin:30px 0; color:#fff;">22°C</div><p style="letter-spacing:2px; opacity:0.6;">CLEAR SKIES</p></div>`;
-        }
+/* follow-along */
+const W=(id,o)=>Object.assign({id,n:M[id].n,reps:'',sec:0},o);
+function buildSeq(k,rounds){
+ const q=[];const add=(part,o,rest)=>q.push(Object.assign({part,rest},o));
+ if(k!=='P'){
+  add('热身',W('march',{sec:60}),8);
+  add('热身',W('circle',{reps:'前后各 10 次'}),8);
+  add('热身',W('catcow',{reps:'10 次'}),8);
+  add('热身',W('bridge',{reps:'10 次'}),8);
+  add('热身',W('inch',{reps:'5 次'}),10);
+ }
+ [W('breath',{reps:'5 次呼吸'}),W('deadbug',{reps:'每边 6 次'}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20}),W('prow',{reps:'每边 10 次'}),W('carry',{reps:'左右各约 20 步'}),W('angel',{reps:'8 到 10 次'}),W('chin',{reps:'10 次，每次停 5 秒'}),W('door',{n:'门框拉伸 左边',sec:30}),W('door',{n:'门框拉伸 右边',sec:30})].forEach(o=>add('体态',o,10));
+ if(k!=='P'){
+  const L=k==='A'?[W('bridge',{reps:'12 到 15 次'}),W('push',{reps:'6 到 12 次'}),W('row',{reps:'每边 10 到 15 次'}),W('curl',{reps:'12 到 15 次'}),W('donkey',{reps:'每边 12 到 15 次'}),W('rev',{reps:'10 到 12 次'})]
+   :[W('thrust',{reps:'每边 10 到 12 次'}),W('press',{reps:'10 到 15 次'}),W('dip',{reps:'8 到 12 次'}),W('ohx',{reps:'12 到 15 次'}),W('lift',{reps:'每边 15 次'}),W('plank',{sec:30}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20})];
+  for(let r=1;r<=rounds;r++)L.forEach((o,j)=>add(`力量 ${k} 第 ${r}/${rounds} 轮`,Object.assign({},o),k==='B'&&(o.id==='plank'||(o.id==='side'&&o.n.includes('左')))?10:(j===L.length-1&&r===rounds?10:50)));
+  ['大腿前侧','大腿后侧','臀部','胸口','肩膀'].forEach(x=>add('拉伸',W('cool',{n:'拉伸'+x,sec:30,reps:'左右各 15 秒'}),5));
+ }
+ q[q.length-1].rest=0;return q;
+}
+let goK='A',goR=2,goVoice=true,Q=[],qi=0,phase='work',endAt=0,left=0,paused=false,tick=null,actx=null,lock=null;
+const $=id=>document.getElementById(id);
+function goDefaults(){const p=plan(cur);goK=p.type==='A'||p.type==='B'?p.type:'P';goR=typeof p.rounds==='number'?p.rounds:p.rounds?2:2;paintPick()}
+function paintPick(){document.querySelectorAll('#goPick .pick').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===goK));document.querySelectorAll('#goRounds button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===goR));$('roundRow').hidden=goK==='P'}
+$('goPick').addEventListener('click',e=>{const b=e.target.closest('.pick');if(b){goK=b.dataset.k;paintPick()}});
+$('goRounds').addEventListener('click',e=>{const b=e.target.closest('button');if(b){goR=+b.dataset.r;paintPick()}});
+function say(){}
+function ding(f,at){try{if(!actx||!goVoice)return;const t=actx.currentTime+(at||0),o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+1)}catch(e){}}
+const dings=n=>{for(let k=0;k<n;k++)ding(587,k*.22)};
+const fmt=s=>s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:String(s);
+function startTimer(sec){left=sec;endAt=Date.now()+sec*1000;paused=false;$('plPause').textContent='暂停'}
+function show(){
+ const s=Q[qi],nx=Q[qi+1],m=M[s.id];
+ $('plPart').textContent=s.part+(phase==='rest'?' · 休息':'');
+ $('plBar').style.width=Math.round(qi/Q.length*100)+'%';
+ $('pl').classList.toggle('resting',phase==='rest');
+ if(phase==='rest'){
+  $('plLabel').textContent='下一个';
+  $('plName').textContent=nx.n;$('plReps').textContent=nx.sec?nx.sec+' 秒':nx.reps;$('plCue').textContent=M[nx.id].c;
+  stopVids();$('plVid').innerHTML=vbox(nx.id);$('plPics').innerHTML=pics(nx.id);$('plMain').textContent='跳过休息';
+ }else{
+  $('plLabel').textContent=`第 ${qi+1} / ${Q.length} 个`;
+  $('plName').textContent=s.n;$('plReps').textContent=s.sec?(s.reps||''):s.reps;$('plCue').textContent=m.c;
+  stopVids();$('plVid').innerHTML=vbox(s.id);$('plPics').innerHTML=pics(s.id);$('plMain').textContent=s.sec?'提前完成':'做完了';
+ }
+ $('plClock').hidden=!(phase==='rest'||s.sec);
+ $('plClock').textContent=fmt(Math.max(0,Math.ceil(left)));
+ $('plNext').textContent=phase==='work'&&nx?'接下来：'+nx.n:'';
+}
+function enter(i,ph){
+ qi=i;phase=ph;const s=Q[qi];
+ if(ph==='work'){if(s.sec)startTimer(s.sec);else{left=0;endAt=0};say(s.n+'，'+(s.sec?s.sec+'秒':s.reps.replace(/到/g,'到')))}
+ else{const nx=Q[qi+1];startTimer(s.rest);say('休息'+s.rest+'秒，下一个，'+nx.n)}
+ show();if(ph==='work')ding(587);
+}
+function finishWork(){const s=Q[qi];if(qi>=Q.length-1){done();return}if(s.rest)enter(qi,'rest');else enter(qi+1,'work')}
+function done(){clearInterval(tick);tick=null;$('plPart').textContent='全部完成';$('plBar').style.width='100%';$('plLabel').textContent='';$('plName').textContent='今天练完了';$('plClock').hidden=true;$('plReps').textContent='喝点水，记得吃晚饭';$('plCue').textContent='';stopVids();$('plVid').innerHTML='';$('plPics').innerHTML='';$('plNext').textContent='';$('plMain').textContent='回到开始';$('plMain').onclick=stopGo;dings(3)}
+function onTick(){
+ if(paused||!endAt)return;
+ const l=(endAt-Date.now())/1000;const before=Math.ceil(left);left=l;const now=Math.ceil(l);
+ if(now!==before&&now<=3&&now>0)ding(523);
+ if(l<=0){dings(3);if(phase==='rest')enter(qi+1,'work');else finishWork();return}
+ $('plClock').textContent=fmt(Math.max(0,now));
+}
+function stopGo(){clearInterval(tick);tick=null;try{lock&&lock.release()}catch(e){}lock=null;$('goPlayer').hidden=true;$('goSetup').hidden=false;$('plMain').onclick=null}
+$('goStart').addEventListener('click',()=>{
+ goVoice=$('goVoice').checked;Q=buildSeq(goK,goR);
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{})}catch(e){}
+ $('goSetup').hidden=true;$('goPlayer').hidden=false;$('plMain').onclick=null;
+ enter(0,'work');clearInterval(tick);tick=setInterval(onTick,250);window.scrollTo(0,0);
+});
+$('plMain').addEventListener('click',()=>{if(!tick)return;if(phase==='rest')enter(qi+1,'work');else finishWork()});
+$('plSkip').addEventListener('click',()=>{if(!tick)return;if(qi<Q.length-1)enter(qi+1,'work');else done()});
+$('plPrev').addEventListener('click',()=>{if(!tick)return;enter(phase==='rest'?qi:Math.max(0,qi-1),'work')});
+$('plPause').addEventListener('click',()=>{if(!tick||!endAt)return;if(paused){endAt=Date.now()+left*1000;paused=false;$('plPause').textContent='暂停'}else{left=(endAt-Date.now())/1000;paused=true;$('plPause').textContent='继续'}});
+$('plStop').addEventListener('click',stopGo);
+goDefaults();
 
-        // --- 核心绘图系统 (恢复 Undo/Clear/Eraser) ---
-        function initSketch(id, isFull=false) {
-            const c=document.getElementById(id),ctx=c.getContext('2d');
-            let d=false; if(isFull){drawHistory=[c.toDataURL()];drawStep=0}
-            c.onmousedown=(e)=>{d=true;ctx.beginPath();const r=c.getBoundingClientRect();ctx.moveTo(e.clientX-r.left,e.clientY-r.top)};
-            c.onmouseup=()=>{if(d&&isFull){drawStep++;drawHistory.push(c.toDataURL())};d=false};
-            c.onmousemove=(e)=>{
-                if(!d)return;
-                const r=c.getBoundingClientRect();
-                ctx.lineWidth=isFull?document.getElementById('d-sz').value:2;
-                ctx.lineCap='round'; ctx.lineJoin='round';
-                ctx.strokeStyle=isFull?(currentMode==='eraser'?'#0d0d0d':document.getElementById('d-col').value):'#444';
-                ctx.lineTo(e.clientX-r.left,e.clientY-r.top);ctx.stroke()
-            };
-            window.undo=()=>{if(drawStep>0){drawStep--;let i=new Image();i.src=drawHistory[drawStep];i.onload=()=>ctx.drawImage(i,0,0)}};
-            window.clearCanvas=(cid)=>{const tc=document.getElementById(cid);tc.getContext('2d').clearRect(0,0,tc.width,tc.height);if(isFull){drawHistory=[tc.toDataURL()];drawStep=0}};
-            window.saveD=()=>{const l=document.createElement('a');l.download='sketch.png';l.href=c.toDataURL();l.click()};
-        }
-
-        // 洛杉矶时间
-        setInterval(() => {
-            const now = new Date().toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour12: false });
-            document.getElementById('la-timer').innerText = `LA TIME ${now}`;
-        }, 1000);
-    </script>
+/* routing */
+const VIEWS=['today','go','train','moves','meals','recipes','shop','notes'];
+function route(){
+ const h=(location.hash||'#today').slice(1);
+ let v=VIEWS.includes(h)?h:'today',target=null;
+ if(v==='go'&&!tick)goDefaults();
+ if(h.startsWith('m-')){v='moves';target=document.getElementById(h)}
+ if(h.startsWith('r-')){v='recipes';target=document.getElementById(h);if(target)target.open=true}
+ stopVids();VIEWS.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
+ document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const tab=document.querySelector('#tabs a[aria-current]');if(tab)tab.scrollIntoView({block:'nearest',inline:'nearest'});
+ if(target){target.scrollIntoView({block:'start'});target.classList.add('flash');setTimeout(()=>target.classList.remove('flash'),1500)}
+ else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+renderDay();route();
+}
+</script>
 </body>
 </html>
