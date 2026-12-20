@@ -142,14 +142,14 @@ ul.tight li{margin:4px 0}
     <h2>跟练</h2>
     <p>点一次开始就不用再碰手机：每个动作都有倒计时，视频静音循环放示范那一段，时间到自动休息，再自动进下一个，一直到练完。</p>
     <div class="go-pick" id="goPick">
-      <button class="pick" type="button" data-k="A"><b>体态 + 力量 A</b><span>热身、体态、俯卧撑划船弯举臂屈伸臀桥驴踢卷腹、拉伸</span></button>
-      <button class="pick" type="button" data-k="B"><b>体态 + 力量 B</b><span>热身、体态、推举颈后臂屈伸弯举臀推抬腿平板、拉伸</span></button>
+      <button class="pick" type="button" data-k="A"><b>体态 + 力量 A</b><span>热身、体态、俯卧撑划船弯举臂屈伸臀桥驴踢反向卷腹、卷腹内侧腿提踵、拉伸</span></button>
+      <button class="pick" type="button" data-k="B"><b>体态 + 力量 B</b><span>热身、体态、推举颈后臂屈伸弯举臀推侧抬腿平板、抬腿卷腹内侧腿提踵、拉伸</span></button>
       <button class="pick" type="button" data-k="P"><b>只做体态</b><span>轻松日或想多练一点时，约 10 分钟</span></button>
     </div>
-    <div class="row" id="roundRow"><span>力量做几轮（2 轮约 37 分钟，3 轮约 43 分钟）</span><span class="seg" id="goRounds"><button type="button" data-r="1">1</button> <button type="button" data-r="2">2</button> <button type="button" data-r="3">3</button></span></div>
-    <label class="check" style="border:0"><input type="checkbox" id="goVoice" checked><span>叮声提示：换动作前叮 3 下，休息低叮一声，开始高叮两声</span></label>
+    <div class="row" id="roundRow"><span>力量做几轮（2 轮约 40 分钟，3 轮约 46 分钟）</span><span class="seg" id="goRounds"><button type="button" data-r="1">1</button> <button type="button" data-r="2">2</button> <button type="button" data-r="3">3</button></span></div>
+    <label class="check" style="border:0"><input type="checkbox" id="goVoice" checked><span>叮声提示：开始高叮两声；按次数的动作每做一个轻叮一下；左右换边叮三声；休息和计时动作最后 3 秒各叮一下</span></label>
     <p><button class="big" id="goStart" type="button">开始</button></p>
-    <p class="small">次数按正常速度估好了时间；做得快可以点“提前完成”，跟不上就做到哪算哪。手机放稳，屏幕会保持亮着。</p>
+    <p class="small">按次数的动作，屏幕上会数“第几个”，听到一声轻叮就做下一个；跟不上就做到哪算哪，做得快可以点“提前完成”。手机放稳，屏幕会保持亮着。</p>
   </div>
   <div id="goPlayer" hidden>
     <div class="player" id="pl">
@@ -176,11 +176,12 @@ ul.tight li{margin:4px 0}
 </section>
 
 <section id="v-train" hidden>
-  <h2>每周 3 次力量，2 次有氧，每天最多 40 分钟</h2>
+  <h2>每周 3 次力量，2 次有氧，每次 40 分钟左右</h2>
   <ol class="steps">
     <li><b>热身 5 分钟</b><br><span class="small">踏步、画圈、猫牛式、臀桥、尺蠖爬</span></li>
     <li><b>体态练习 10 分钟</b><br><span class="small">练肋骨、圆肩和骨盆前倾，看医生之前也能做，哪里疼就停</span></li>
     <li><b>力量 A 或 B，2 到 3 轮</b><br><span class="small">一个动作做一组，歇 45 秒做下一个（3 轮时歇 30 秒），全做完算一轮；每组停在还能再做 2 个</span></li>
+    <li><b>腹肌和腿 3 分钟</b><br><span class="small">力量做完后做一遍：A 是卷腹、大腿内侧抬腿、提踵；B 再加屈膝抬腿。都是徒手、次数多、不加重</span></li>
     <li><b>拉伸 5 分钟</b><br><span class="small">大腿前后、臀、上背、肩膀各 20 到 30 秒</span></li>
   </ol>
   <h3>平常一周</h3>
@@ -205,10 +206,10 @@ ul.tight li{margin:4px 0}
   <ul class="tight">
     <li><b>腰：</b>腰上的肉没法专门练细，宽度也跟骨架有关。练深层核心加上体态变好，腰看起来会更收。不要拿哑铃做大重量侧弯，那样可能让腰显得更宽。</li>
     <li><b>手臂：</b>放心练粗。一个月主要是变结实，看得出变粗一般要几个月。</li>
-    <li><b>腹肌：</b>每次练都有卷腹或平板。腹肌本来就在，看不看得出主要看肚子上的脂肪，靠有氧、睡够和正常吃慢慢来，不靠饿肚子，也不用每天狂做卷腹。</li>
+    <li><b>腹肌：</b>每次力量后都有专门的腹肌：A 做反向卷腹和卷腹，B 做平板、侧平板、屈膝抬腿和卷腹。腹肌本来就在，看不看得出主要看肚子上的脂肪，靠有氧、睡够和正常吃慢慢来，不靠饿肚子，也不用每天狂做卷腹。</li>
     <li><b>臀：</b>A 做臀桥和驴踢，B 做单腿臀推和侧卧抬腿，都靠髋发力，主要练臀，不太练大腿前侧。想臀长大要加重量：哑铃压在胯上做臀推和臀桥，换重哑铃后每组 8 到 12 次。</li>
     <li><b>耻骨往前凸：</b>骨头本身的形状练不掉。如果是骨盆前倾（站着腰往前弓、屁股往后翘），体态练习里的骨盆后倾和髋屈肌拉伸，加上臀桥、死虫练臀和核心，站姿摆正后小腹看起来会平一些。</li>
-    <li><b>腿：</b>想要大腿细，就不做深蹲、弓步；有氧里的走路、投篮、跳绳不会把腿练粗。</li>
+    <li><b>腿：</b>只练紧不练粗：大腿内侧抬腿、侧卧抬腿、提踵都是徒手、次数多，不加重，练的是线条和力气，不会把腿练出大块肌肉。不做深蹲、弓步；有氧里的走路、投篮、跳绳也不会把腿练粗。</li>
   </ul>
   <div class="note w"><b>先去看一下医生。</b> 一边腰线更平、一侧肋骨更突出，可能是脊柱侧弯的信号（<a href="https://www.srs.org/Patients/Diagnosis-And-Treatment/Diagnosing-Scoliosis">SRS</a>）。在家先让爸妈看：双脚并拢慢慢向前弯腰，手自然垂下，爸妈从背后看两边背是不是一样高。一边明显鼓起来就去看医生。</div>
   <div class="note">关节痛、刺痛就停，换简单版或跳过。肌肉酸是正常的，一两天就好。前几次对着镜子或让家人帮忙看动作（<a href="https://www.healthychildren.org/English/news/Pages/Guidance-on-Resistance-Training-for-Children.aspx">AAP</a>）。</div>
@@ -293,6 +294,10 @@ const M={
  dip:{n:'椅子臂屈伸',r:'8 到 12 次',c:'手撑椅子边，身体贴近椅子往下，手肘朝后不往外张。',e:'膝盖弯着',h:'腿伸直',w:'手臂后侧',up:'放下数 3 秒；腿伸直，再难一点把脚垫在另一把椅子上。',hv:'每组 8 到 12 次，做 3 组；3 组都做满 12 次再换更难的。',hl:'换难的版本后',v:'0326dy_-CzM',vt:'How to Do Triceps Bench Dips',ch:'LIVESTRONG'},
  ohx:{n:'哑铃颈后臂屈伸',r:'12 到 15 次',c:'双手握 1 个哑铃举过头，只动小臂，手肘朝前。',e:'坐着做',h:'放下数 3 秒',w:'手臂后侧',up:'放下数 3 秒，次数加到 15 到 20。',hv:'10 磅双手握 1 个，每组 8 到 12 次，做 3 组；3 组都做满 12 次再加重。',hl:'换重哑铃后',v:'bVfZIlxBMqU',vt:'How to Do Overhead Tricep Extensions with Dumbbells Correctly',ch:'Chris McCarthy'},
  lift:{n:'侧卧抬腿',r:'每边 15 次',c:'侧躺，上面那条腿往上抬，放慢，身体不往后倒。',e:'徒手',h:'膝盖上方压 1 个哑铃',w:'臀侧面',up:'顶上停 2 秒、放慢；还轻就在膝盖上方压 1 个哑铃。',hv:'膝盖上方压 5 到 10 磅，每边 12 到 15 次，做 3 组。',hl:'加重以后',v:'6kGfIGy2YGg',vt:'Side Lying Leg Lifts Movement Demo (Side Leg Raise)',ch:'Your House Fitness'},
+ crunch:{n:'卷腹',r:'12 到 15 次',c:'躺下屈膝，手轻放耳边，呼气把肩胛骨卷离地面，下背贴地，眼睛看斜上方，不拿手拽脖子。',e:'手放胸前',h:'顶上停 2 秒',w:'腹',up:'顶上停 2 秒、放下数 3 秒，次数加到 20；还轻就双手抱 1 个哑铃在胸前。',hv:'胸前抱 5 磅，每组 12 到 15 次，做 3 组。',hl:'加重以后',v:'0t4t3IpiEao',vt:'How To Do Crunches | The Right Way',ch:'Well+Good'},
+ legraise:{n:'屈膝抬腿',r:'10 到 12 次',c:'躺下，手放身体两边，膝盖弯着把腿抬到大腿竖直，再慢慢放下，下背一直贴地。',e:'脚放下时碰地',h:'放下数 3 秒',w:'下腹',up:'放下数 3 秒、脚不碰地；还轻就把腿伸直一点。',hv:'每组 12 到 15 次，做 3 组；做满 15 次再把腿伸直一点。',hl:'换难的版本后',v:'UNBnX_Eply4',vt:'Bent Knee Leg Raise',ch:'Billy Beck III'},
+ inner:{n:'侧卧大腿内侧抬腿',r:'每边 12 到 15 次',c:'侧躺，上面那条腿弯着踩在前面，下面那条腿伸直往上抬一点再慢慢放下，练大腿内侧。',e:'抬低一点',h:'顶上停 2 秒',w:'大腿内侧',up:'顶上停 2 秒、放慢，次数加到 20；不用加重。',hv:'每边 15 到 20 次，做 2 到 3 组，不加重。',hl:'想多练时',v:'lhwT35sshrI',vt:'Side Lying Hip Adduction',ch:'Baptist Health'},
+ calf:{n:'提踵',r:'15 到 20 次',c:'扶着墙或椅子站直，脚跟慢慢抬到最高，停一下再慢慢放下。',e:'双脚',h:'单脚',w:'小腿',up:'顶上停 2 秒、放下数 3 秒；还轻就单脚做，不用加重。',hv:'单脚每边 12 到 15 次，做 2 到 3 组，不加重。',hl:'想多练时',v:'KziSdepGOkc',vt:'Standing Bodyweight Calf Raise',ch:'Girls Gone Strong'},
  plank:{n:'平板支撑',r:'20 到 40 秒',c:'肚子收紧，腰不塌，一直正常呼吸。做完接侧平板。',e:'跪姿',h:'延长时间',w:'腹、腰',up:'时间加到 45 到 60 秒；还轻就轮流抬起一只脚。',hv:'每次 30 到 45 秒，做 3 组。',hl:'换难的版本后',v:'ASdvN_XEl_c',vt:'Planks for Beginners | Bowflex',ch:'BowFlex'},
  cool:{n:'收尾拉伸',r:'5 分钟',c:'大腿前侧、后侧、臀、上背、肩膀各拉 20 到 30 秒。',v:'gReyjvj6izA',vt:'5-Minute Total Body Cool Down Stretch (Post-Workout)',ch:'Le Sweat'}
 };
@@ -301,11 +306,12 @@ const GROUPS=[
  {t:'体态练习 10 分钟',ids:['breath','ptilt','deadbug','side','prow','carry','angel','chin','hipflex','door']},
  {t:'力量 A',ids:['push','row','curl','dip','bridge','donkey','rev']},
  {t:'力量 B',ids:['press','ohx','curl','thrust','lift','plank','side']},
+ {t:'腹肌和腿（力量做完后做一遍）',ids:['crunch','legraise','inner','calf']},
  {t:'收尾拉伸',ids:['cool']}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const vbtn=id=>`<a class="vid" href="#m-${id}">${PLAY}视频</a>`;
-const DEF={oyEFuCjlVng:{s:0},P3dzI9opLGE:{s:7,e:37},'1Y0YjXS9sKI':{s:10,e:50},'9UPNa7mbhqA':{s:0,e:53},sJ4zHfxT7vA:{s:24,e:90},'bxn9FBrt4-A':{s:0},s8Hh8UI0l_Q:{s:34,e:110},S_kOe9mOLlg:{s:0},'7jfXW_R4mPY':{s:41,e:49},'1UU4VvklQ44':{s:10,e:56},TWzly9Xswt8:{s:63,e:96},Yh5HQiz8Bkw:{s:0,e:22},'OUgsJ8-Vi0E':{s:10,e:80},y8I66lWtNB8:{s:0},'nBzLCE-dcRQ':{s:8,e:37},H4pN32BNeHk:{s:13,e:75},XY8KzdDcMFg:{s:0},GoqoWSAiOsA:{s:0},'4ERVblKZzHc':{s:55,e:95},'0326dy_-CzM':{s:20,e:65},bVfZIlxBMqU:{s:15,e:38},'6kGfIGy2YGg':{s:0},ASdvN_XEl_c:{s:19,e:100},gReyjvj6izA:{s:0},zHfuVboAWVM:{s:2}};
+const DEF={oyEFuCjlVng:{s:0},P3dzI9opLGE:{s:12,e:37},'1Y0YjXS9sKI':{s:18,e:50},'9UPNa7mbhqA':{s:0,e:53},sJ4zHfxT7vA:{s:24,e:90},'bxn9FBrt4-A':{s:0},s8Hh8UI0l_Q:{s:34,e:110},S_kOe9mOLlg:{s:0},'7jfXW_R4mPY':{s:41,e:49},'1UU4VvklQ44':{s:10,e:56},TWzly9Xswt8:{s:63,e:96},Yh5HQiz8Bkw:{s:0,e:22},'OUgsJ8-Vi0E':{s:10,e:80},y8I66lWtNB8:{s:0},'nBzLCE-dcRQ':{s:8,e:37},H4pN32BNeHk:{s:13,e:75},XY8KzdDcMFg:{s:0},GoqoWSAiOsA:{s:0},'4ERVblKZzHc':{s:55,e:95},'0326dy_-CzM':{s:20,e:65},bVfZIlxBMqU:{s:15,e:38},'6kGfIGy2YGg':{s:0},ASdvN_XEl_c:{s:19,e:100},gReyjvj6izA:{s:0},zHfuVboAWVM:{s:2},'0t4t3IpiEao':{s:30},lhwT35sshrI:{s:10},UNBnX_Eply4:{s:0},KziSdepGOkc:{s:0}};
 let clips={};try{clips=JSON.parse(localStorage.getItem('meowClip')||'{}')}catch(e){}
 const saveClips=()=>{try{localStorage.setItem('meowClip',JSON.stringify(clips))}catch(e){}};
 const clipOf=id=>clips[M[id].v]||DEF[M[id].v]||{};
@@ -487,6 +493,7 @@ function renderDay(){
    <li><b>热身 5 分钟</b>${['march','circle','catcow','bridge','inch'].map(id=>mvRow(id,id==='bridge'?'10 次':'')).join('')}</li>
    <li><b>体态练习 10 分钟</b>${['breath','ptilt','deadbug','side','prow','carry','angel','chin','hipflex','door'].map(id=>mvRow(id)).join('')}</li>
    <li><b>力量 ${p.type} × ${p.rounds} 轮</b><div class="small">每个动作一组，中间歇 30 到 45 秒</div>${ids.map(id=>mvRow(id)).join('')}</li>
+   <li><b>腹肌和腿 3 分钟</b><div class="small">力量做完后做一遍，徒手、不加重</div>${(p.type==='A'?['crunch','inner','calf']:['legraise','crunch','inner','calf']).map(id=>mvRow(id)).join('')}</li>
    <li><b>拉伸 5 分钟</b>${mvRow('cool')}</li></ol><p><a class="big" style="display:inline-block;text-decoration:none" href="#go">开始跟练</a></p><p class="small">今天太忙：只做 10 分钟体态（跟练里选“只做体态”）。</p>`;
  }else if(p.type==='cardio'){
   h+=`<ul class="tight"><li><b>投篮：</b>去球场投篮、运球</li><li><b>快走：</b>放学走回家或去公园</li><li><b>跳绳：</b>跳 1 分钟歇 1 分钟，10 到 15 组</li></ul><p class="small">今天太忙：换成 10 分钟体态（<a href="#go">跟练</a>里选“只做体态”）。</p>`;
@@ -514,23 +521,34 @@ document.getElementById('next').addEventListener('click',()=>shift(1));
 document.getElementById('home').addEventListener('click',()=>{cur=new Date(today);renderDay()});
 
 /* follow-along */
-const AUTO={circle:30,catcow:40,bridge:40,inch:45,breath:50,ptilt:60,deadbug:45,prow:50,carry:45,angel:40,chin:50,push:40,row:55,curl:45,dip:40,donkey:55,rev:40,press:45,ohx:45,thrust:55,lift:55};
-const W=(id,o)=>{const w=Object.assign({id,n:M[id].n,reps:'',sec:0},o);if(!w.sec)w.sec=AUTO[id]||40;return w};
+const SW=4;
+const W=(id,o)=>{const w=Object.assign({id,n:M[id].n,reps:'',sec:0},o);timeline(w);return w};
+function timeline(w){
+ const sd=w.sides||[''],n=sd.length;let t=0;w.ev=[];
+ if(w.cnt){sd.forEach((x,i)=>{if(i){w.ev.push({t,k:'sw',side:i});t+=SW}for(let r=1;r<=w.cnt;r++){w.ev.push({t,k:'rep',rep:r,side:i});t+=w.pace}});w.sec=t;w.reps=`${w.cnt} 个${n>1?'，'+sd.join('、')+'各一遍':''}，跟着叮声做`}
+ else if(w.hold){sd.forEach((x,i)=>{if(i){w.ev.push({t,k:'sw',side:i});t+=SW}w.ev.push({t,k:'hold',side:i,end:t+w.hold});t+=w.hold});w.sec=t;w.reps=n>1?`${sd.join('、')}各 ${w.hold} 秒`:`${w.hold} 秒`}
+ else if(!w.sec)w.sec=40;
+ return w;
+}
+const LR=['左边','右边'];
 function buildSeq(k,rounds){
  const q=[];const add=(part,o,rest)=>q.push(Object.assign({part,rest},o));
  if(k!=='P'){
-  add('热身',W('march',{sec:60}),8);
-  add('热身',W('circle',{reps:'前后各 10 次'}),8);
-  add('热身',W('catcow',{reps:'10 次'}),8);
-  add('热身',W('bridge',{reps:'10 次',sec:35}),8);
-  add('热身',W('inch',{reps:'5 次'}),10);
+  add('热身',W('march',{sec:60,reps:'60 秒'}),8);
+  add('热身',W('circle',{cnt:10,pace:1.5,sides:['向前','向后']}),8);
+  add('热身',W('catcow',{cnt:8,pace:4}),8);
+  add('热身',W('bridge',{cnt:10,pace:3}),8);
+  add('热身',W('inch',{cnt:5,pace:8}),10);
  }
- [W('breath',{reps:'5 次呼吸'}),W('ptilt',{reps:'10 次，每次停 3 到 5 秒'}),W('deadbug',{reps:'每边 6 次'}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20}),W('prow',{reps:'每边 10 次'}),W('carry',{reps:'左右各约 20 步'}),W('angel',{reps:'8 到 10 次'}),W('chin',{reps:'8 次，每次停 5 秒'}),W('hipflex',{n:'髋屈肌拉伸 左腿在后',sec:30}),W('hipflex',{n:'髋屈肌拉伸 右腿在后',sec:30}),W('door',{n:'门框拉伸 左边',sec:20}),W('door',{n:'门框拉伸 右边',sec:20})].forEach(o=>add('体态',o,10));
+ [W('breath',{cnt:5,pace:10}),W('ptilt',{cnt:10,pace:6}),W('deadbug',{cnt:12,pace:3.5,alt:'左右轮流'}),W('side',{hold:20,sides:LR}),W('prow',{cnt:10,pace:3,sides:LR}),W('carry',{cnt:20,pace:1,sides:LR,reps:''}),W('angel',{cnt:8,pace:4}),W('chin',{cnt:8,pace:7}),W('hipflex',{hold:30,sides:['左腿在后','右腿在后']}),W('door',{hold:20,sides:LR})].forEach(o=>{if(o.id==='carry')o.reps='一个叮声走一步，左右各 20 步';add('体态',o,10)});
  if(k!=='P'){
-  const L=k==='A'?[W('push',{reps:'6 到 12 次'}),W('row',{reps:'每边 10 到 15 次'}),W('curl',{reps:'12 到 15 次'}),W('dip',{reps:'8 到 12 次'}),W('bridge',{reps:'12 到 15 次'}),W('donkey',{reps:'每边 12 到 15 次'}),W('rev',{reps:'10 到 12 次'})]
-   :[W('press',{reps:'10 到 15 次'}),W('ohx',{reps:'12 到 15 次'}),W('curl',{reps:'12 到 15 次'}),W('thrust',{reps:'每边 10 到 12 次'}),W('lift',{reps:'每边 15 次'}),W('plank',{sec:30}),W('side',{n:'侧平板 左边',sec:20}),W('side',{n:'侧平板 右边',sec:20})];
-  for(let r=1;r<=rounds;r++)L.forEach((o,j)=>add(`力量 ${k} 第 ${r}/${rounds} 轮`,Object.assign({},o),k==='B'&&(o.id==='plank'||(o.id==='side'&&o.n.includes('左')))?10:(j===L.length-1&&r===rounds?10:(rounds>=3?30:45))));
-  [['大腿前侧',150,175],['大腿后侧',238,270],['臀部',274,294],['上背',77,115],['肩膀',34,70]].forEach(([x,a,b])=>add('拉伸',W('cool',{n:'拉伸'+x,sec:30,reps:'左右各 15 秒',clip:{s:a,e:b}}),5));
+  const L=k==='A'?[W('push',{cnt:10,pace:3}),W('row',{cnt:12,pace:3,sides:LR}),W('curl',{cnt:12,pace:3}),W('dip',{cnt:10,pace:3}),W('bridge',{cnt:12,pace:3}),W('donkey',{cnt:12,pace:2.5,sides:LR}),W('rev',{cnt:12,pace:3})]
+   :[W('press',{cnt:12,pace:3}),W('ohx',{cnt:12,pace:3}),W('curl',{cnt:12,pace:3}),W('thrust',{cnt:10,pace:3.5,sides:LR}),W('lift',{cnt:15,pace:2.5,sides:LR}),W('plank',{hold:30}),W('side',{hold:20,sides:LR})];
+  for(let r=1;r<=rounds;r++)L.forEach((o,j)=>add(`力量 ${k} 第 ${r}/${rounds} 轮`,Object.assign({},o),k==='B'&&o.id==='plank'?10:(j===L.length-1&&r===rounds?10:(rounds>=3?30:45))));
+  const AL=k==='A'?[W('crunch',{cnt:12,pace:3}),W('inner',{cnt:12,pace:2.5,sides:LR}),W('calf',{cnt:15,pace:2.5})]
+   :[W('legraise',{cnt:10,pace:3.5}),W('crunch',{cnt:12,pace:3}),W('inner',{cnt:12,pace:2.5,sides:LR}),W('calf',{cnt:15,pace:2.5})];
+  AL.forEach(o=>add('腹肌和腿',o,15));
+  [['大腿前侧',150,175],['大腿后侧',238,270],['臀部',274,294],['上背',77,115],['肩膀',34,70]].forEach(([x,a,b])=>add('拉伸',W('cool',{n:'拉伸'+x,hold:15,sides:LR,clip:{s:a,e:b}}),5));
  }
  q[q.length-1].rest=0;return q;
 }
@@ -543,6 +561,18 @@ $('goRounds').addEventListener('click',e=>{const b=e.target.closest('button');if
 function say(){}
 function ding(f,at){try{if(!actx||!goVoice)return;const t=actx.currentTime+(at||0),o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+1)}catch(e){}}
 const dings=n=>{for(let k=0;k<n;k++)ding(587,k*.22)};
+function tock(){try{if(!actx||!goVoice)return;const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=784;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.3)}catch(e){}}
+const swDing=()=>{ding(523);ding(784,.2);ding(523,.4)};
+let evi=0;
+function curEv(s){return s.ev[Math.max(0,evi-1)]}
+function paintStep(){
+ const s=Q[qi];if(phase!=='work'||!s.ev||!s.ev.length)return;
+ const e=curEv(s),sd=s.sides?s.sides[e.side]:'',el=s.sec-Math.max(0,left);
+ if(e.k==='sw'){$('plClock').textContent='换边';$('plReps').textContent='换'+sd}
+ else if(e.k==='rep'){$('plClock').textContent=`${e.rep} / ${s.cnt}`;$('plReps').textContent=s.id==='carry'?sd+' · 一个叮声走一步':(sd?sd+' · ':'')+(s.alt?s.alt+' · ':'')+'听到轻叮做下一个'}
+ else{$('plClock').textContent=fmt(Math.max(0,Math.ceil(e.end-el)));$('plReps').textContent=sd||s.reps}
+}
+function fire(e){if(e.t<=0)return;if(e.k==='sw')swDing();else if(e.k==='rep')tock();else{ding(659);ding(880,.18)}}
 const fmt=s=>s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:String(s);
 function ytCmd(f,func,args){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:args||[]}),'*')}catch(e){}}
 function hookPlayer(){const f=document.querySelector('#plVid iframe');if(!f)return;f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'pl',channel:'widget'}),'*')}catch(e){}ytCmd(f,'mute');ytCmd(f,'addEventListener',['onStateChange'])})}
@@ -563,20 +593,21 @@ function show(){
  $('pl').classList.toggle('resting',phase==='rest');
  if(phase==='rest'){
   $('plLabel').textContent='下一个';
-  $('plName').textContent=nx.n;$('plReps').textContent=nx.sec?nx.sec+' 秒':nx.reps;$('plCue').textContent=M[nx.id].c;$('plTip').innerHTML='';
+  $('plName').textContent=nx.n;$('plReps').textContent=nx.reps||(nx.sec+' 秒');$('plCue').textContent=M[nx.id].c;$('plTip').innerHTML='';
   $('plVid').innerHTML=vbox(nx.id,false,true,nx.clip);hookPlayer();$('plPics').innerHTML='';$('plMain').textContent='跳过休息';
  }else{
   $('plLabel').textContent=`第 ${qi+1} / ${Q.length} 个`;
-  $('plName').textContent=s.n;$('plReps').textContent=s.sec?(s.reps||''):s.reps;$('plCue').textContent=m.c;$('plTip').innerHTML=String(s.part).startsWith('力量')?tipBox(m):'';
+  $('plName').textContent=s.n;$('plReps').textContent=s.sec?(s.reps||''):s.reps;$('plCue').textContent=m.c;$('plTip').innerHTML=(String(s.part).startsWith('力量')||s.part==='腹肌和腿')?tipBox(m):'';
   $('plVid').innerHTML=vbox(s.id,false,true,s.clip);hookPlayer();$('plPics').innerHTML='';$('plMain').textContent='提前完成';
  }
  $('plClock').hidden=!(phase==='rest'||s.sec);
  $('plClock').textContent=fmt(Math.max(0,Math.ceil(left)));
  $('plNext').textContent=phase==='work'&&nx?'接下来：'+nx.n:'';
+ paintStep();
 }
 function enter(i,ph){
  qi=i;phase=ph;const s=Q[qi];
- if(ph==='work'){if(s.sec)startTimer(s.sec);else{left=0;endAt=0}}
+ evi=0;if(ph==='work'){if(s.sec)startTimer(s.sec);else{left=0;endAt=0}if(s.ev)while(evi<s.ev.length&&s.ev[evi].t<=0)evi++}
  else{startTimer(s.rest)}
  show();if(ph==='work'){ding(659);ding(880,.18)}else ding(440);
 }
@@ -584,7 +615,15 @@ function finishWork(){const s=Q[qi];if(qi>=Q.length-1){done();return}if(s.rest)e
 function done(){clearInterval(tick);tick=null;if(Q.length)dings(3);$('plPart').textContent='全部完成';$('plBar').style.width='100%';$('plLabel').textContent='';$('plName').textContent='今天练完了';$('plClock').hidden=true;$('plReps').textContent='喝点水，记得吃晚饭';$('plCue').textContent='';$('plTip').innerHTML='';stopVids();$('plVid').innerHTML='';$('plPics').innerHTML='';$('plNext').textContent='';$('plMain').textContent='回到开始';$('plMain').onclick=stopGo;dings(3)}
 function onTick(){
  if(paused||!endAt)return;
- const l=(endAt-Date.now())/1000;const before=Math.ceil(left);left=l;const now=Math.ceil(l);
+ const s=Q[qi],l=(endAt-Date.now())/1000,prev=left,before=Math.ceil(left);left=l;const now=Math.ceil(l);
+ if(phase==='work'&&s.ev&&s.ev.length){
+  const el=s.sec-l;
+  while(evi<s.ev.length&&s.ev[evi].t<=el+.05){fire(s.ev[evi]);evi++}
+  const e=curEv(s);
+  if(e.k==='hold'){const rb=Math.ceil(e.end-(s.sec-prev)),rn=Math.ceil(e.end-el);if(rb!==rn&&rn<=3&&rn>0)ding(523)}
+  if(l<=0){finishWork();return}
+  paintStep();return;
+ }
  if(now!==before&&now<=3&&now>0)ding(523);
  if(l<=0){if(phase==='rest')enter(qi+1,'work');else finishWork();return}
  $('plClock').textContent=fmt(Math.max(0,now));
@@ -595,7 +634,7 @@ $('goStart').addEventListener('click',()=>{
  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{})}catch(e){}
  $('goSetup').hidden=true;$('goPlayer').hidden=false;$('plMain').onclick=null;
- enter(0,'work');clearInterval(tick);tick=setInterval(onTick,250);window.scrollTo(0,0);
+ enter(0,'work');clearInterval(tick);tick=setInterval(onTick,100);window.scrollTo(0,0);
 });
 $('plMain').addEventListener('click',()=>{if(!tick)return;if(phase==='rest')enter(qi+1,'work');else finishWork()});
 $('plSkip').addEventListener('click',()=>{if(!tick)return;if(qi<Q.length-1)enter(qi+1,'work');else done()});
