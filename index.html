@@ -235,7 +235,7 @@ ul.tight li{margin:4px 0}
   <h3>小办法</h3>
   <ul class="tight">
     <li><b>练完饿了：</b>晚饭前先喝杯牛奶或吃根香蕉；睡前饿也可以吃酸奶、牛奶、水果。</li>
-    <li><b>少一点咸：</b>泡面调料放一半，火锅烤肉蘸料少蘸，泡菜一小碟，带水瓶喝白水。</li>
+    <li><b>少一点咸：</b>泡面调料放一半，火锅蘸料少蘸，带水瓶喝白水。</li>
     <li><b>蛋白质大概多少：</b>3 盎司鸡肉约 24 克、三文鱼约 21 克、1 杯希腊酸奶 18 到 22 克、1 杯牛奶 8 克、1 个鸡蛋 6 克、半杯硬豆腐 8 到 11 克（<a href="https://www.eatright.org/health/essential-nutrients/protein/how-teen-athletes-can-build-muscles-with-protein">营养与饮食学会</a>）。每顿有两样就差不多。</li>
   </ul>
 </section>
@@ -249,7 +249,7 @@ ul.tight li{margin:4px 0}
 
 <section id="v-shop" hidden>
   <h2>周末 H Mart 买菜</h2>
-  <p>第一周大约 <b>$170</b>，以后每周大约 $110 到 $140。价格是估的，没对过店里实时价；米、酱油、油、调料默认家里有。勾选会记在这台手机上。</p>
+  <p>第一周大约 <b>$190</b>，以后每周大约 $130 到 $160。价格是估的，没对过店里实时价；米、酱油、油、调料默认家里有。勾选会记在这台手机上。</p>
   <div class="panel" id="shopList"></div>
   <p><button class="btn" id="clearShop" type="button">清空勾选</button></p>
   <h3>买回来 2 小时内放冰箱</h3>
@@ -377,25 +377,25 @@ document.getElementById('monthRows').innerHTML=MONTH.map(r=>`<tr><td data-l="哪
 /* meals */
 const R=id=>`<a href="#r-${id}">做法</a>`;
 const MEALS=[
- ['周一',['2 个煎蛋 + 全麦吐司 + 牛奶 + 香蕉','egg'],['照烧鸡腿饭 + 西兰花','teri'],['希腊酸奶 + 一把蓝莓',''],['番茄炒蛋 + 清炒小白菜 + 豆腐汤 + 米饭','d1']],
- ['周二',['燕麦泡牛奶 + 2 个水煮蛋 + 苹果','oat'],['紫菜包饭（鸡蛋 + 周一剩的鸡腿肉）','kimbap'],['香蕉 + 1 勺花生酱',''],['烤三文鱼 + 西兰花 + 米饭','d2']],
- ['周三',['2 个肉包 + 无糖豆浆','bun'],['周二剩的三文鱼拌饭，或鸡蛋炒饭','salrice'],['毛豆一碗 + 橘子','edamame'],['韩式烤肉（肥牛片）+ 生菜 + 米饭 + 蘑菇','d3']],
- ['周四',['鸡蛋芝士三明治 + 牛奶','sand'],['周三剩的烤肉饭','bbqrice'],['奶酪棒 + 全麦饼干',''],['麻婆豆腐（少放豆瓣酱）+ 炒菠菜 + 米饭','d4']],
- ['周五',['希腊酸奶 + 燕麦 + 冷冻莓果 + 坚果','yog'],['饺子 8 到 10 个（保温饭盒）+ 小番茄','dump'],['牛奶 + 香蕉',''],['家里火锅：肥牛、虾、豆腐、白菜、菌菇','d5']],
- ['周六',['鸡蛋饼 + 豆浆 + 橙子','omel'],['番茄鸡蛋豆腐面','noodle'],['饭团或红薯 + 1 个鸡蛋','onigiri'],['香菇炖鸡 + 红薯 + 青菜','d6']],
- ['周日',['燕麦牛奶 + 2 个水煮蛋 + 香蕉','oat'],['韩式拌饭（鸡蛋 + 肉末 + 各种菜）','bibim'],['希腊酸奶 + 坚果',''],['清蒸虾 + 炒西兰花 + 米饭','d7']]
+ ['周一',['2 个煎蛋 + 全麦吐司 + 牛奶 + 香蕉','egg'],['照烧鸡腿杂粮饭 + 西兰花','teri'],['希腊酸奶 + 一把蓝莓',''],['番茄炒蛋 + 清炒小白菜 + 豆腐汤 + 米饭','d1']],
+ ['周二',['燕麦泡牛奶 + 2 个水煮蛋 + 苹果','oat'],['鸡肉生菜卷饼（周一剩的鸡腿肉 + 玉米 + 生菜）+ 小番茄','wrap'],['香蕉 + 1 勺花生酱',''],['烤三文鱼 + 西兰花 + 杂粮饭','d2']],
+ ['周三',['2 个肉包 + 无糖豆浆','bun'],['周二剩的三文鱼饭 + 生菜，或鸡蛋青菜炒饭','salrice'],['毛豆一碗 + 橘子','edamame'],['香煎鸡胸 + 蒸南瓜 + 玉米 + 生菜沙拉','d3']],
+ ['周四',['鸡蛋芝士三明治 + 牛奶','sand'],['鸡胸玉米饭盒（周三多煎的鸡胸）+ 生菜','cbowl'],['奶酪棒 + 全麦饼干 + 苹果',''],['麻婆豆腐（少放豆瓣酱）+ 炒菠菜 + 米饭','d4']],
+ ['周五',['希腊酸奶 + 燕麦 + 冷冻莓果 + 坚果','yog'],['饺子 8 到 10 个（保温饭盒）+ 小番茄 + 黄瓜条','dump'],['牛奶 + 香蕉',''],['家里火锅：肥牛、虾、豆腐、白菜、玉米、菌菇','d5']],
+ ['周六',['鸡蛋饼 + 豆浆 + 橙子','omel'],['番茄鸡蛋豆腐面 + 青菜','noodle'],['玉米或红薯 + 1 个鸡蛋 + 葡萄','corn'],['香菇炖鸡 + 红薯 + 青菜','d6']],
+ ['周日',['燕麦牛奶 + 2 个水煮蛋 + 香蕉','oat'],['南瓜鸡肉焖饭 + 生菜沙拉','pumprice'],['希腊酸奶 + 坚果',''],['清蒸虾 + 炒西兰花 + 杂粮饭','d7']]
 ];
 const cell=(x)=>`${esc(x[0])}${x[1]?' '+R(x[1]):''}`;
 const dowIdx=d=>(d.getDay()+6)%7;
 function mealTable(){const t=dowIdx(cur);document.getElementById('mealRows').innerHTML=MEALS.map((r,i)=>`<tr class="${i===t?'now':''}"><td data-l="星期"><b>${r[0]}</b></td><td data-l="早餐">${cell(r[1])}</td><td data-l="午餐">${cell(r[2])}</td><td data-l="加餐">${cell(r[3])}</td><td data-l="晚餐">${cell(r[4])}</td></tr>`).join('')}
 const TONIGHT=[
- '三文鱼放冷藏室解冻（周二烤）；做明天的紫菜包饭',
- '肥牛片放冷藏室解冻（周三烤肉）；三文鱼多烤一块留给明天午餐',
- '一份猪肉末放冷藏室解冻（周四麻婆豆腐）；烤肉多留一份当明天午餐',
- '剩下的肥牛和一半虾放冷藏室解冻（周五火锅）；做明早的酸奶燕麦杯',
- '冷冻的那袋鸡腿肉放冷藏室解冻（周六炖鸡）',
- '另一份猪肉末和剩下的虾放冷藏室解冻（周日拌饭和蒸虾）',
- '周日备菜 40 分钟：水煮蛋、米饭、照烧鸡腿、西兰花、酸奶燕麦杯'
+ '三文鱼放冷藏室解冻（周二烤）；卷好明天的鸡肉生菜卷饼',
+ '鸡胸肉放冷藏室解冻（周三煎）；三文鱼多烤一块留给明天午餐',
+ '猪肉末放冷藏室解冻（周四麻婆豆腐）；鸡胸多煎的一块连玉米和饭装盒，当明天午餐',
+ '肥牛和一半虾放冷藏室解冻（周五火锅）；做明早的酸奶燕麦杯',
+ '1 磅那袋鸡腿肉放冷藏室解冻（周六炖鸡）',
+ '半磅那袋鸡腿肉和剩下的虾放冷藏室解冻（周日南瓜焖饭和蒸虾）',
+ '周日备菜 40 分钟：水煮蛋、杂粮饭、照烧鸡腿、西兰花、酸奶燕麦杯'
 ];
 
 /* recipes */
@@ -411,29 +411,29 @@ const REC=[
  ]},
  {g:'放学加餐',items:[
   {id:'edamame',n:'毛豆',d:'周三',t:'5 分钟',i:'冷冻毛豆一碗',s:['加 2 大勺水，盖上微波 3 到 4 分钟；或开水煮 4 到 5 分钟。','撒一点点盐。']},
-  {id:'onigiri',n:'饭团',d:'周六',t:'5 分钟',i:'热米饭一碗、盐、芝麻、紫菜、剩的鸡肉或碎鸡蛋',s:['米饭拌一点盐和芝麻。','中间包鸡肉或碎鸡蛋，用保鲜膜捏成三角形。','外面包一片紫菜。']},
+  {id:'corn',n:'微波玉米',d:'周六',t:'5 分钟',i:'带皮玉米 1 根',s:['不用剥皮，直接放进微波炉，高火 4 分钟。','拿出来很烫，用毛巾垫着。从根部切掉一截，捏住叶子那头往外挤，玉米就滑出来，须也跟着掉了。','配 1 个水煮蛋和一串葡萄。']},
   {id:'yam',n:'微波红薯',d:'周六',t:'8 分钟',i:'红薯 1 个',s:['洗干净，用叉子扎几个洞。','包一张湿厨房纸，微波高火 5 到 8 分钟，筷子能插透就好。']}
  ]},
  {g:'午餐（带饭）',items:[
-  {id:'teri',n:'照烧鸡腿饭',d:'周一（周日晚做）',t:'35 分钟',i:'去骨鸡腿肉 1 磅、低钠酱油 1 大勺、糖 1 小勺、姜末 1 小勺、西兰花一把、米饭 1 碗',s:['鸡腿肉切大块，加酱油、糖、姜末拌匀，腌 15 分钟。','平底锅中火加一点油，鸡皮朝下煎 5 到 6 分钟，翻面再煎 5 分钟。','倒进剩下的腌汁和 2 大勺水，小火煮到汁变稠。切开最大一块，中间没有粉色才熟。','西兰花开水煮 2 分钟捞出。','一半当周日晚饭，一半装饭盒冷藏；留几条给周二紫菜包饭。']},
-  {id:'kimbap',n:'紫菜包饭',d:'周二（前一晚做）',t:'20 分钟',i:'米饭 1 碗、紫菜 1 到 2 张、鸡蛋 2 个、剩的照烧鸡肉几条、菠菜一小把、香油和芝麻少许',s:['米饭拌一点香油、芝麻和一小撮盐。','鸡蛋打散，小火摊成薄蛋皮，熟透切长条。','菠菜开水烫 30 秒，捞出挤干。','紫菜粗糙面朝上，米饭铺满下面三分之二。','横着摆蛋条、鸡肉、菠菜，从靠自己这边卷紧。','刀上抹一点油再切，装盒冷藏，带冰袋。']},
-  {id:'salrice',n:'三文鱼拌饭 / 鸡蛋炒饭',d:'周三',t:'10 分钟',i:'三文鱼拌饭：周二多烤的一块鱼、西兰花、米饭。鸡蛋炒饭：隔夜饭 1 碗、鸡蛋 2 个、一把青菜、酱油 1 小勺',s:['三文鱼拌饭：鱼和西兰花铺在米饭上，带冰袋，吃前微波热透。','鸡蛋炒饭：锅里加油，鸡蛋炒熟盛出。','再炒米饭和切碎的青菜，倒回鸡蛋，加酱油翻匀。']},
-  {id:'bbqrice',n:'烤肉饭',d:'周四',t:'0 分钟',i:'周三晚多做的一份韩式烤肉和米饭',s:['周三晚连饭装盒冷藏。','吃前用微波热到冒热气。']},
+  {id:'teri',n:'照烧鸡腿饭',d:'周一（周日晚做）',t:'35 分钟',i:'去骨鸡腿肉 1 磅、低钠酱油 1 大勺、糖 1 小勺、姜末 1 小勺、西兰花一把、杂粮饭 1 碗',s:['鸡腿肉切大块，加酱油、糖、姜末拌匀，腌 15 分钟。','平底锅中火加一点油，鸡皮朝下煎 5 到 6 分钟，翻面再煎 5 分钟。','倒进剩下的腌汁和 2 大勺水，小火煮到汁变稠。切开最大一块，中间没有粉色才熟。','西兰花开水煮 2 分钟捞出。','一半当周日晚饭，一半连杂粮饭装饭盒冷藏；留几条给周二卷饼。']},
+  {id:'salrice',n:'三文鱼饭 / 鸡蛋青菜炒饭',d:'周三',t:'10 分钟',i:'三文鱼饭：周二多烤的一块鱼、西兰花、杂粮饭、几片生菜。鸡蛋炒饭：隔夜饭 1 碗、鸡蛋 2 个、一把青菜、酱油 1 小勺',s:['三文鱼饭：鱼和西兰花铺在饭上，生菜另装，带冰袋，吃前微波热透再放生菜。','鸡蛋炒饭：锅里加油，鸡蛋炒熟盛出。','再炒米饭和切碎的青菜，倒回鸡蛋，加酱油翻匀。']},
+  {id:'wrap',n:'鸡肉生菜卷饼',d:'周二（前一晚做）',t:'10 分钟',i:'全麦卷饼 1 到 2 张、周一剩的照烧鸡腿肉一份、生菜 2 到 3 片、冷冻玉米粒 2 大勺、番茄几片、奶酪片 1 片（可不放）',s:['鸡肉切条，和玉米粒一起微波 1 分钟热透，放凉。','卷饼平铺，依次铺生菜、鸡肉、玉米、番茄和奶酪。','两边往里折，从下往上卷紧，用锡纸包住冷藏，带冰袋。','想吃热的：去掉锡纸微波 30 到 40 秒；小番茄另装。']},
+  {id:'cbowl',n:'鸡胸玉米饭盒',d:'周四',t:'5 分钟',i:'周三多煎的一块鸡胸、一根玉米、杂粮饭 1 碗、生菜几片',s:['周三晚把鸡胸切片，玉米切下粒，和杂粮饭一起装盒冷藏；生菜另装一小袋。','吃前把饭盒微波热到冒热气，再放生菜。做法看周三晚餐。']},
   {id:'dump',n:'饺子（保温饭盒）',d:'周五早上',t:'15 分钟',i:'冷冻饺子 8 到 10 个、小番茄一把',s:['保温饭盒先倒开水烫一下。','水烧开下冷冻饺子，轻轻推一下防粘。','水再开时加半碗冷水，重复 2 次，共煮 8 到 10 分钟，浮起鼓起就熟了。','倒掉饭盒里的水，装饺子盖紧，小番茄另装。']},
-  {id:'noodle',n:'番茄鸡蛋豆腐面',d:'周六在家',t:'20 分钟',i:'番茄 2 个、鸡蛋 2 个、豆腐半盒、面条 1 把',s:['番茄切块，豆腐切小块，鸡蛋打散。','锅里加油，鸡蛋炒熟盛出。','番茄炒 3 分钟出汁，加 2 碗水烧开。','下面条按包装时间煮，快好时加豆腐和鸡蛋，少放盐。']},
-  {id:'bibim',n:'韩式拌饭',d:'周日在家',t:'25 分钟',i:'猪肉末半磅、菠菜一把、蘑菇几朵、生菜几片、鸡蛋 1 个、米饭 1 碗、韩式辣酱 1 小勺',s:['肉末中火炒散，加 1 小勺酱油，炒到完全没有粉色。','菠菜烫 30 秒挤干，蘑菇切片炒软，生菜切丝。','鸡蛋煎到全熟。','米饭上铺好肉末、菜和鸡蛋，放 1 小勺辣酱拌匀。辣酱很咸，一点就够。']}
+  {id:'noodle',n:'番茄鸡蛋豆腐面',d:'周六在家',t:'20 分钟',i:'番茄 2 个、鸡蛋 2 个、豆腐半盒、面条 1 把、青菜一把',s:['番茄切块，豆腐切小块，鸡蛋打散。','锅里加油，鸡蛋炒熟盛出。','番茄炒 3 分钟出汁，加 2 碗水烧开。','下面条按包装时间煮，快好时加豆腐、鸡蛋和一把青菜，少放盐。']},
+  {id:'pumprice',n:'南瓜鸡肉焖饭',d:'周日在家',t:'40 分钟（多半在等电饭锅）',i:'鸡腿肉半磅（前一晚冷藏室解冻）、南瓜一块（切块约 2 杯）、米 1 杯、香菇 3 到 4 朵、低钠酱油 1 大勺、葱花、生菜和小番茄',s:['鸡腿肉切小块，拌 1 小勺酱油腌 10 分钟；南瓜去皮切小块，香菇切片。','锅里少放油，中火炒鸡块到变色，加南瓜和香菇炒 2 分钟，倒剩下的酱油。','米洗好放电饭锅，加平常的水量，把炒好的料铺在米上，不用搅。','按煮饭键，跳好后再焖 10 分钟，拌匀撒葱花。切开最大一块鸡肉，中间没有粉色才熟。','配一盘生菜小番茄；吃不完装盒冷藏，3 到 4 天内吃完。']},
  ]},
  {g:'晚餐',items:[
   {id:'d1',n:'番茄炒蛋 + 清炒小白菜 + 豆腐汤',d:'周一',t:'25 分钟',i:'鸡蛋 4 个、番茄 2 个、小白菜一把、豆腐半盒、香菇几朵、蒜 2 瓣',s:['番茄炒蛋：3 个鸡蛋炒到凝固盛出；番茄炒 3 分钟出汁，加 1 小勺糖和一小撮盐，倒回鸡蛋。','清炒小白菜：油爆香蒜末，大火炒 2 分钟，少许盐。','豆腐汤：2 碗水烧开，放豆腐和香菇煮 3 分钟；剩下 1 个鸡蛋打散慢慢淋进去，煮 1 分钟，少许盐和香油。']},
   {id:'d2',n:'烤三文鱼 + 西兰花',d:'周二',t:'25 分钟',i:'三文鱼 1 磅（周一晚解冻好）、西兰花一颗、油、盐、黑胡椒',s:['烤箱预热 400°F，烤盘垫锡纸。','三文鱼切 2 块，厨房纸擦干，刷油，撒少许盐和黑胡椒。','西兰花拌一点油，和鱼一起放烤盘。','烤 12 到 15 分钟，鱼一拨能分成片、中间不透明就好。','一块当晚饭，一块冷藏当周三午餐。']},
-  {id:'d3',n:'韩式烤肉',d:'周三',t:'20 分钟',i:'肥牛片半磅多（前一晚解冻）、蘑菇几朵、生菜、低钠酱油 2 大勺、糖 1 小勺、蒜末 1 小勺、香油 1 小勺',s:['酱油、糖、蒜末、香油调成酱汁。','锅烧热加油，大火炒肥牛和蘑菇 3 到 4 分钟，到肉全部变色。','倒入酱汁翻炒 1 分钟。','生菜包着吃配米饭，留一份连饭装盒当周四午餐。']},
+  {id:'d3',n:'香煎鸡胸 + 蒸南瓜 + 玉米 + 生菜沙拉',d:'周三',t:'25 分钟',i:'鸡胸肉 1 磅（2 块，前一晚冷藏室解冻）、南瓜一块、玉米 2 根、生菜一把、小番茄几个、油、盐、黑胡椒、蒜粉',s:['鸡胸太厚就从中间横着片开，厚薄差不多才熟得匀。厨房纸擦干，两面撒少许盐、黑胡椒和蒜粉。','平底锅中火加油，放鸡胸别动，煎 5 到 6 分钟到金黄，翻面再煎 5 到 6 分钟。切开最厚的地方，中间没有粉色才熟（165°F），出锅歇 5 分钟再切。','南瓜切块放盘里，加 2 大勺水，盖上微波 5 到 6 分钟，筷子插得进就好。玉米照周六加餐的方法微波。','生菜撕小块加小番茄，淋一点橄榄油和醋。','一块鸡胸当晚饭，另一块和一根玉米留给周四午餐。']},
   {id:'d4',n:'麻婆豆腐 + 炒菠菜',d:'周四',t:'25 分钟',i:'豆腐 1 盒、猪肉末半磅、豆瓣酱 1 大勺、蒜末、玉米淀粉 1 小勺、菠菜一把',s:['豆腐切小块，开水煮 1 分钟捞出（不容易碎）。','中火炒肉末到完全没有粉色。','加豆瓣酱和蒜末炒出红油。豆瓣酱很咸，只放平常一半，不再加盐。','加半碗水和豆腐，小火煮 3 分钟。','淀粉加 2 大勺水搅匀倒进去，轻轻推匀，汁变稠关火。','菠菜炒 1 到 2 分钟。']},
-  {id:'d5',n:'家里火锅',d:'周五，全家一起',t:'准备 15 分钟',i:'剩下的肥牛、虾半磅、豆腐、白菜、金针菇或香菇',s:['清水加几片姜和香菇烧开当汤底。','先煮白菜、豆腐、菌菇。','肥牛涮到全部变色，虾煮到变红、弯成 C 字。','夹生肉用公用夹子，不用自己的筷子。','蘸料：一点酱油、醋、蒜末、香油，少蘸；汤底少喝。']},
+  {id:'d5',n:'家里火锅',d:'周五，全家一起',t:'准备 15 分钟',i:'肥牛半磅、虾半磅、豆腐、白菜、玉米 1 根、金针菇或香菇',s:['清水加几片姜和香菇烧开当汤底。','先煮白菜、豆腐、菌菇和切段的玉米。','肥牛涮到全部变色，虾煮到变红、弯成 C 字。','夹生肉用公用夹子，不用自己的筷子。','蘸料：一点酱油、醋、蒜末、香油，少蘸；汤底少喝。']},
   {id:'d6',n:'香菇炖鸡 + 红薯 + 青菜',d:'周六',t:'40 分钟',i:'鸡腿肉 1 磅（周五晚冷藏室解冻）、香菇 5 到 6 朵、姜 3 片、低钠酱油 1 大勺、红薯 1 个',s:['鸡腿肉切块，香菇切片。','少放油，中火煎鸡块到表面金黄。','加姜片、酱油、香菇和刚好没过鸡肉的水，盖锅盖小火炖 25 分钟。','切开最大一块，中间没有粉色才熟。','红薯微波做（见加餐），青菜照周一的方法炒。']},
   {id:'d7',n:'清蒸虾 + 炒西兰花',d:'周日',t:'20 分钟',i:'剩下的虾半磅（前一晚冷藏室解冻）、姜丝、低钠酱油 1 小勺、香油几滴、西兰花',s:['虾摆盘，上面放姜丝。','蒸锅水开后蒸 4 到 5 分钟，虾全红、肉不透明就好。','淋酱油和香油。','西兰花大火炒 3 分钟，加一点水盖盖闷 1 分钟。','吃完顺便做下周的周日备菜。']}
  ]}
 ];
-const RV={"egg": {"v": "zgpK5eeZ4Jg", "s": 0, "e": 0, "vt": "Sunny Side Up Eggs 2 Ways", "ch": "Dished"}, "oat": {"v": "EkWYjNsEN-Y", "s": 0, "e": 0, "vt": "How to make Oatmeal in the Microwave", "ch": "Mr.Wrath"}, "boil": {"v": "FTha4zARGN4", "s": 0, "e": 62, "vt": "How To Cook Perfect Hard-Boiled Eggs", "ch": "Tasty"}, "bun": {"v": "wAt72ScvzoY", "s": 0, "e": 0, "vt": "How to Cook Frozen Chinese BBQ Pork Bao", "ch": "United Dumplings"}, "sand": {"v": "JahzcbpofCA", "s": 16, "e": 125, "vt": "Fried Egg and Cheese Sandwich", "ch": "Simply Mamá Cooks"}, "yog": {"v": "7rxV4zxCvL8", "s": 0, "e": 0, "vt": "How to Make Overnight Oatmeal in a Snap!", "ch": "CafeMom Studios"}, "omel": {"v": "T2R9aGza8Fc", "s": 0, "e": 0, "vt": "Omelette Spinach Rolls", "ch": "Forid Channel"}, "edamame": {"v": "4GpMF0OBwJk", "s": 0, "e": 0, "vt": "How to cook frozen Edamame", "ch": "Hitomi's Kitchen"}, "onigiri": {"v": "q52aUFjFqbI", "s": 20, "e": 215, "vt": "How to make Tuna Mayo Onigiri rice ball", "ch": "TOKYO KITCHEN"}, "yam": {"v": "GYbvOz29VdM", "s": 0, "e": 50, "vt": "Microwave Baked Sweet Potato", "ch": "Casual Cooking"}, "teri": {"v": "Cvcasdl36V0", "s": 20, "e": 160, "vt": "Quick & Easy Teriyaki Chicken", "ch": "Cooking Con Claudia"}, "kimbap": {"v": "XMEuSVa1ZJ4", "s": 0, "e": 0, "vt": "How to roll your own kimbap", "ch": "Amy Lim"}, "salrice": {"v": "a7NtNxzROpI", "s": 25, "e": 280, "vt": "Easy Egg Fried Rice", "ch": "Nick's Kitchen"}, "bbqrice": {"v": "Gd46oK8GOlY", "s": 0, "e": 0, "vt": "Easy Korean Bulgogi Beef Bowls", "ch": "RecipeTin Eats"}, "dump": {"v": "YQkXA1xglU8", "s": 0, "e": 0, "vt": "How to Cook Frozen Dumplings (Boil)", "ch": "Yongle Kitchen"}, "noodle": {"v": "8DjS65u_unY", "s": 145, "e": 490, "vt": "Tomato Egg Noodle Soup 番茄鸡蛋面", "ch": "Ahlee Cooking & Food"}, "bibim": {"v": "lqUtV6lT1n4", "s": 0, "e": 0, "vt": "Bibimbap!", "ch": "RecipeTin Eats"}, "d1": {"v": "QHeaCmfyRx8", "s": 0, "e": 0, "vt": "Tomato & Egg Stir-fry 番茄炒蛋", "ch": "Wei's Red House Kitchen"}, "d2": {"v": "0Pfadx3gWlU", "s": 0, "e": 0, "vt": "Roasted Salmon with Broccoli and Tomatoes", "ch": "Better Homes and Gardens"}, "d3": {"v": "djM3z5VHSAY", "s": 0, "e": 50, "vt": "Korean BBQ-Style Beef (Bulgogi)", "ch": "Tasty"}, "d4": {"v": "jCyzcDODL0I", "s": 100, "e": 360, "vt": "How To Make Mapo Tofu", "ch": "Marion Grasby"}, "d5": {"v": "N3-7X1iP-WE", "s": 0, "e": 0, "vt": "Homemade Hot Pot (Shabu Shabu)", "ch": "Hungry Mom Cooking"}, "d6": {"v": "K9mDjmimAZA", "s": 0, "e": 0, "vt": "Braised Chicken and Shiitake Mushrooms", "ch": "Make Food. Eat Food."}, "d7": {"v": "A41huYOtUCI", "s": 10, "e": 148, "vt": "Steamed prawn with ginger", "ch": "JENNPEIRCE IN TEXAS"}};
+const RV={"egg": {"v": "zgpK5eeZ4Jg", "s": 0, "e": 0, "vt": "Sunny Side Up Eggs 2 Ways", "ch": "Dished"}, "oat": {"v": "EkWYjNsEN-Y", "s": 0, "e": 0, "vt": "How to make Oatmeal in the Microwave", "ch": "Mr.Wrath"}, "boil": {"v": "FTha4zARGN4", "s": 0, "e": 62, "vt": "How To Cook Perfect Hard-Boiled Eggs", "ch": "Tasty"}, "bun": {"v": "wAt72ScvzoY", "s": 0, "e": 0, "vt": "How to Cook Frozen Chinese BBQ Pork Bao", "ch": "United Dumplings"}, "sand": {"v": "JahzcbpofCA", "s": 16, "e": 125, "vt": "Fried Egg and Cheese Sandwich", "ch": "Simply Mamá Cooks"}, "yog": {"v": "7rxV4zxCvL8", "s": 0, "e": 0, "vt": "How to Make Overnight Oatmeal in a Snap!", "ch": "CafeMom Studios"}, "omel": {"v": "T2R9aGza8Fc", "s": 0, "e": 0, "vt": "Omelette Spinach Rolls", "ch": "Forid Channel"}, "edamame": {"v": "4GpMF0OBwJk", "s": 0, "e": 0, "vt": "How to cook frozen Edamame", "ch": "Hitomi's Kitchen"}, "yam": {"v": "GYbvOz29VdM", "s": 0, "e": 50, "vt": "Microwave Baked Sweet Potato", "ch": "Casual Cooking"}, "teri": {"v": "Cvcasdl36V0", "s": 20, "e": 160, "vt": "Quick & Easy Teriyaki Chicken", "ch": "Cooking Con Claudia"}, "salrice": {"v": "a7NtNxzROpI", "s": 25, "e": 280, "vt": "Easy Egg Fried Rice", "ch": "Nick's Kitchen"}, "dump": {"v": "YQkXA1xglU8", "s": 0, "e": 0, "vt": "How to Cook Frozen Dumplings (Boil)", "ch": "Yongle Kitchen"}, "noodle": {"v": "8DjS65u_unY", "s": 145, "e": 490, "vt": "Tomato Egg Noodle Soup 番茄鸡蛋面", "ch": "Ahlee Cooking & Food"}, "d1": {"v": "QHeaCmfyRx8", "s": 0, "e": 0, "vt": "Tomato & Egg Stir-fry 番茄炒蛋", "ch": "Wei's Red House Kitchen"}, "d2": {"v": "0Pfadx3gWlU", "s": 0, "e": 0, "vt": "Roasted Salmon with Broccoli and Tomatoes", "ch": "Better Homes and Gardens"}, "d3": {"v": "h45dX_uKpL8", "s": 0, "e": 0, "vt": "How To: Pan-Fry Chicken Breasts", "ch": "Blue Apron"}, "d4": {"v": "jCyzcDODL0I", "s": 100, "e": 360, "vt": "How To Make Mapo Tofu", "ch": "Marion Grasby"}, "d5": {"v": "N3-7X1iP-WE", "s": 0, "e": 0, "vt": "Homemade Hot Pot (Shabu Shabu)", "ch": "Hungry Mom Cooking"}, "d6": {"v": "K9mDjmimAZA", "s": 0, "e": 0, "vt": "Braised Chicken and Shiitake Mushrooms", "ch": "Make Food. Eat Food."}, "d7": {"v": "A41huYOtUCI", "s": 10, "e": 148, "vt": "Steamed prawn with ginger", "ch": "JENNPEIRCE IN TEXAS"}, "wrap": {"v": "gHTDeL6PEiA", "s": 0, "e": 0, "vt": "Chicken wrap", "ch": "Iramsfoodstory"}, "pumprice": {"v": "3HjCVmlamts", "s": 0, "e": 0, "vt": "鸡肉南瓜饭 Steam Rice with Chicken/Pumpkin", "ch": "晓晨美食 Catherine’s kitchen"}, "corn": {"v": "XXAnPQSSobY", "s": 0, "e": 0, "vt": "How To Microwave Corn on the Cob with Husk", "ch": "Casual Cooking"}};
 const rvid=x=>{const r=RV[x.id];if(!r)return '';let q='rel=0&playsinline=1&modestbranding=1&enablejsapi=1';if(r.s)q+='&start='+r.s;if(r.e)q+='&end='+r.e;return `<div class="rvid"><div class="vframe"><iframe data-src="https://www.youtube-nocookie.com/embed/${r.v}?${q}" title="${esc(x.n)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="rvt">现在播 ${clipFmt(r.s)||0} 到 ${r.e?clipFmt(r.e):'结尾'} · ${esc(r.vt)} · ${esc(r.ch)}</p></div>`};
 const RI={};REC.forEach(g=>g.items.forEach(x=>RI[x.id]=x));
 document.getElementById('recipeGroups').innerHTML=REC.map(g=>`<h3>${g.g}</h3>${g.items.map(x=>`<details id="r-${x.id}"><summary>${esc(x.n)}<span>${esc(x.d)} · ${esc(x.t)}</span></summary><div class="in">${rvid(x)}<p class="ing">${esc(x.i)}</p><ol>${x.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div></details>`).join('')}`).join('');
@@ -442,15 +442,15 @@ document.getElementById('recipeGroups').addEventListener('toggle',e=>{const d=e.
 
 /* shopping */
 const SHOP=[
- ['蛋奶豆','鸡蛋 30 个、牛奶 1 加仑、希腊酸奶大盒、无糖豆浆 2 盒、豆腐 2 盒、奶酪棒 1 包','$33'],
- ['肉鱼虾','去骨鸡腿 2 磅、肥牛片 1 磅、三文鱼 1 磅、冷冻虾 1 磅、猪肉末 1 磅','$45'],
- ['冷冻区','饺子 1 袋、肉包 1 袋、毛豆 1 袋、冷冻莓果 1 袋','$24'],
- ['主食','全麦吐司、燕麦、红薯 2 磅、面条、全麦饼干、紫菜包饭用的紫菜','$25'],
- ['蔬菜','西兰花 2 颗、小白菜、菠菜、半颗大白菜、生菜、番茄和小番茄、蘑菇和香菇','$25'],
- ['水果','香蕉 1 把、苹果、橘子、橙子','$10'],
+ ['蛋奶豆','鸡蛋 30 个、牛奶 1 加仑、希腊酸奶大盒、无糖豆浆 2 盒、豆腐 2 盒、奶酪棒 1 包、奶酪片 1 包','$36'],
+ ['肉鱼虾','去骨鸡腿 2.5 磅、鸡胸肉 1 磅、肥牛片半磅、三文鱼 1 磅、冷冻虾 1 磅、猪肉末半磅','$42'],
+ ['冷冻区','饺子 1 袋、肉包 1 袋、毛豆 1 袋、冷冻莓果 1 袋、冷冻玉米粒 1 袋','$27'],
+ ['主食','全麦吐司、燕麦、全麦卷饼 1 包、糙米 1 小袋、红薯 2 磅、面条、全麦饼干','$27'],
+ ['蔬菜','玉米 4 根、小南瓜 1 个（贝贝南瓜或日本南瓜）、西兰花 2 颗、生菜 2 颗、小白菜、菠菜、半颗大白菜、番茄和小番茄、黄瓜、蘑菇和香菇','$32'],
+ ['水果','香蕉 1 把、苹果、橘子、橙子、葡萄、蓝莓','$15'],
  ['其他','花生酱、无盐坚果','$11']
 ];
-const PREP=['水煮蛋 6 到 8 个，带壳冷藏，一周内吃完','煮一锅米饭，摊开放凉，1 小时内分装冷藏，3 到 4 天吃完','做照烧鸡腿，一部分当晚饭，剩下装进周一饭盒','西兰花洗好切好，装袋冷藏','做 1 到 2 杯酸奶燕麦杯，留到周五早上'];
+const PREP=['水煮蛋 6 到 8 个，带壳冷藏，一周内吃完','煮一锅杂粮饭（白米和糙米各一半，糙米先泡 30 分钟），摊开放凉，1 小时内分装冷藏，3 到 4 天吃完','做照烧鸡腿，一部分当晚饭，剩下装进周一饭盒，留几条给周二卷饼','西兰花洗好切好，装袋冷藏','做 1 到 2 杯酸奶燕麦杯，留到周五早上'];
 let saved={};try{saved=JSON.parse(localStorage.getItem('meowShop')||'{}')}catch(e){}
 const store=()=>{try{localStorage.setItem('meowShop',JSON.stringify(saved))}catch(e){}};
 const chk=(k,label,price)=>`<label class="check"><input type="checkbox" data-k="${k}"${saved[k]?' checked':''}><span><b>${esc(label[0])}</b>${label[1]?'：'+esc(label[1]):''}</span>${price?`<span class="p">${price}</span>`:''}</label>`;
@@ -459,13 +459,15 @@ document.getElementById('prepList').innerHTML=PREP.map((r,i)=>chk('p'+i,[r,''],'
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){saved[k]=e.target.checked;store()}});
 document.getElementById('clearShop').addEventListener('click',()=>{saved={};store();document.querySelectorAll('input[data-k]').forEach(i=>i.checked=false)});
 const STORE=[
- ['鸡腿肉 2 磅','分两袋：一袋冷藏，一袋冷冻','冷藏那袋周日做照烧鸡；冷冻那袋周五晚放冷藏室，周六炖鸡'],
+ ['鸡腿肉 2.5 磅','分三袋：1 磅冷藏，1 磅和半磅冷冻','冷藏那袋周日做照烧鸡；1 磅那袋周五晚放冷藏室（周六炖鸡）；半磅那袋周六晚放冷藏室（周日南瓜焖饭）'],
+ ['鸡胸肉 1 磅','冷冻','周二晚放冷藏室，周三煎'],
  ['三文鱼 1 磅','冷冻','周一晚放冷藏室，周二烤'],
- ['猪肉末 1 磅','分两份冷冻','周三晚拿一份（周四麻婆豆腐），周六晚拿一份（周日拌饭）'],
- ['肥牛、虾、饺子、肉包、毛豆、莓果','直接放冷冻室','肥牛和虾用的前一晚放冷藏室；饺子、包子、毛豆不用解冻'],
- ['蛋、奶、酸奶、豆浆、豆腐、奶酪棒','冷藏','随时用'],
- ['西兰花、白菜、小白菜、菠菜、生菜、蘑菇','保鲜袋冷藏，菠菜和生菜垫张厨房纸','先吃菠菜和生菜'],
- ['番茄、香蕉、红薯、苹果、橘子','常温','番茄软了先用']
+ ['猪肉末半磅','冷冻','周三晚放冷藏室，周四麻婆豆腐'],
+ ['肥牛、虾、饺子、肉包、毛豆、莓果、玉米粒','直接放冷冻室','肥牛和虾用的前一晚放冷藏室；饺子、包子、毛豆、玉米粒不用解冻'],
+ ['蛋、奶、酸奶、豆浆、豆腐、奶酪','冷藏','随时用'],
+ ['玉米','带皮冷藏','两三天内吃最甜，先用在周三'],
+ ['西兰花、白菜、小白菜、菠菜、生菜、黄瓜、蘑菇','保鲜袋冷藏，菠菜和生菜垫张厨房纸','先吃菠菜'],
+ ['南瓜、番茄、香蕉、红薯、苹果、橘子','常温；南瓜切开后包好冷藏','番茄软了先用']
 ];
 document.getElementById('storeRows').innerHTML=STORE.map(r=>`<tr><td data-l="东西"><b>${r[0]}</b></td><td data-l="怎么放">${r[1]}</td><td data-l="什么时候">${r[2]}</td></tr>`).join('');
 
