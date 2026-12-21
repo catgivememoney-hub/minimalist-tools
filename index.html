@@ -118,6 +118,7 @@ ul.tight li{margin:4px 0}
 .ctl button{font:inherit;font-weight:700;min-height:48px;border:1px solid #e4e5e8;background:var(--field);color:var(--ink);border-radius:999px;cursor:pointer}
 .ctl .main{grid-column:1/-1;background:var(--ink);color:#fff;border:0;font-size:18px;min-height:56px}
 .player .vid{margin-top:6px}
+.reps .tp{font-size:1.6em;font-weight:700;margin-left:4px}
 </style>
 </head>
 <body>
@@ -146,10 +147,10 @@ ul.tight li{margin:4px 0}
       <button class="pick" type="button" data-k="B"><b>体态 + 力量 B</b><span>热身、体态、推举颈后臂屈伸弯举臀推侧抬腿平板、抬腿卷腹内侧腿提踵、拉伸</span></button>
       <button class="pick" type="button" data-k="P"><b>只做体态</b><span>轻松日或想多练一点时，约 10 分钟</span></button>
     </div>
-    <div class="row" id="roundRow"><span>力量做几轮（2 轮约 40 分钟，3 轮约 46 分钟）</span><span class="seg" id="goRounds"><button type="button" data-r="1">1</button> <button type="button" data-r="2">2</button> <button type="button" data-r="3">3</button></span></div>
+    <div class="row" id="roundRow"><span>力量做几轮（2 轮约 47 分钟，3 轮约 56 分钟）</span><span class="seg" id="goRounds"><button type="button" data-r="1">1</button> <button type="button" data-r="2">2</button> <button type="button" data-r="3">3</button></span></div>
     <label class="check" style="border:0"><input type="checkbox" id="goVoice" checked><span>叮声提示：开始高叮两声；按次数的动作每做一个轻叮一下；左右换边叮三声；休息和计时动作最后 3 秒各叮一下</span></label>
     <p><button class="big" id="goStart" type="button">开始</button></p>
-    <p class="small">按次数的动作，屏幕上会数“第几个”，听到一声轻叮就做下一个；跟不上就做到哪算哪，做得快可以点“提前完成”。手机放稳，屏幕会保持亮着。</p>
+    <p class="small">每个都按屏幕上的节奏做：比如“上 1 · 停 2 · 放下 3”，换步骤时有很轻的一声，开始下一个时轻叮一声。最后几个应该很吃力（只剩 1 到 3 个的力气）；数完还很轻松，就点暂停多做几个，做到快做不动再点继续，下次把次数加上去。跟不上就做到哪算哪，做得快可以点“提前完成”。手机放稳，屏幕会保持亮着。</p>
   </div>
   <div id="goPlayer" hidden>
     <div class="player" id="pl">
@@ -176,11 +177,11 @@ ul.tight li{margin:4px 0}
 </section>
 
 <section id="v-train" hidden>
-  <h2>每周 3 次力量，2 次有氧，每次 40 分钟左右</h2>
+  <h2>每周 3 次力量，2 次有氧，力量日 45 分钟左右</h2>
   <ol class="steps">
     <li><b>热身 5 分钟</b><br><span class="small">踏步、画圈、猫牛式、臀桥、尺蠖爬</span></li>
     <li><b>体态练习 10 分钟</b><br><span class="small">练肋骨、圆肩和骨盆前倾，看医生之前也能做，哪里疼就停</span></li>
-    <li><b>力量 A 或 B，2 到 3 轮</b><br><span class="small">一个动作做一组，歇 45 秒做下一个（3 轮时歇 30 秒），全做完算一轮；每组停在还能再做 2 个</span></li>
+    <li><b>力量 A 或 B，2 到 3 轮</b><br><span class="small">一个动作做一组，歇 40 秒做下一个（3 轮时歇 30 秒），全做完算一轮；每组停在还能再做 2 个</span></li>
     <li><b>腹肌和腿 3 分钟</b><br><span class="small">力量做完后做一遍：A 是卷腹、大腿内侧抬腿、提踵；B 再加屈膝抬腿。都是徒手、次数多、不加重</span></li>
     <li><b>拉伸 5 分钟</b><br><span class="small">大腿前后、臀、上背、肩膀各 20 到 30 秒</span></li>
   </ol>
@@ -492,7 +493,7 @@ function renderDay(){
   h+=`<ol class="steps">
    <li><b>热身 5 分钟</b>${['march','circle','catcow','bridge','inch'].map(id=>mvRow(id,id==='bridge'?'10 次':'')).join('')}</li>
    <li><b>体态练习 10 分钟</b>${['breath','ptilt','deadbug','side','prow','carry','angel','chin','hipflex','door'].map(id=>mvRow(id)).join('')}</li>
-   <li><b>力量 ${p.type} × ${p.rounds} 轮</b><div class="small">每个动作一组，中间歇 30 到 45 秒</div>${ids.map(id=>mvRow(id)).join('')}</li>
+   <li><b>力量 ${p.type} × ${p.rounds} 轮</b><div class="small">每个动作一组，中间歇 30 到 40 秒</div>${ids.map(id=>mvRow(id)).join('')}</li>
    <li><b>腹肌和腿 3 分钟</b><div class="small">力量做完后做一遍，徒手、不加重</div>${(p.type==='A'?['crunch','inner','calf']:['legraise','crunch','inner','calf']).map(id=>mvRow(id)).join('')}</li>
    <li><b>拉伸 5 分钟</b>${mvRow('cool')}</li></ol><p><a class="big" style="display:inline-block;text-decoration:none" href="#go">开始跟练</a></p><p class="small">今天太忙：只做 10 分钟体态（跟练里选“只做体态”）。</p>`;
  }else if(p.type==='cardio'){
@@ -525,7 +526,7 @@ const SW=4;
 const W=(id,o)=>{const w=Object.assign({id,n:M[id].n,reps:'',sec:0},o);timeline(w);return w};
 function timeline(w){
  const sd=w.sides||[''],n=sd.length;let t=0;w.ev=[];
- if(w.cnt){sd.forEach((x,i)=>{if(i){w.ev.push({t,k:'sw',side:i});t+=SW}for(let r=1;r<=w.cnt;r++){w.ev.push({t,k:'rep',rep:r,side:i});t+=w.pace}});w.sec=t;w.reps=`${w.cnt} 个${n>1?'，'+sd.join('、')+'各一遍':''}，跟着叮声做`}
+ if(w.cnt){if(w.tempo)w.pace=w.tempo.reduce((a,x)=>a+x[1],0);sd.forEach((x,i)=>{if(i){w.ev.push({t,k:'sw',side:i});t+=SW}for(let r=1;r<=w.cnt;r++){w.ev.push({t,k:'rep',rep:r,side:i,pi:0});if(w.tempo){let u=t;w.tempo.forEach((ph,j)=>{if(j)w.ev.push({t:u,k:'ph',rep:r,side:i,pi:j});u+=ph[1]})}t+=w.pace}});w.sec=t;w.reps=`${w.cnt} 个${n>1?'，'+sd.join('、')+'各一遍':''}${w.tempo?'，每个 '+w.tempo.map(x=>x[0]+' '+x[1]).join(' · ')+' 秒':'，跟着叮声做'}`}
  else if(w.hold){sd.forEach((x,i)=>{if(i){w.ev.push({t,k:'sw',side:i});t+=SW}w.ev.push({t,k:'hold',side:i,end:t+w.hold});t+=w.hold});w.sec=t;w.reps=n>1?`${sd.join('、')}各 ${w.hold} 秒`:`${w.hold} 秒`}
  else if(!w.sec)w.sec=40;
  return w;
@@ -536,17 +537,17 @@ function buildSeq(k,rounds){
  if(k!=='P'){
   add('热身',W('march',{sec:60,reps:'60 秒'}),8);
   add('热身',W('circle',{cnt:10,pace:1.5,sides:['向前','向后']}),8);
-  add('热身',W('catcow',{cnt:8,pace:4}),8);
-  add('热身',W('bridge',{cnt:10,pace:3}),8);
+  add('热身',W('catcow',{cnt:8,tempo:[['吸气塌背',2],['呼气拱背',2]]}),8);
+  add('热身',W('bridge',{cnt:10,tempo:[['上',1],['停',1],['放下',2]]}),8);
   add('热身',W('inch',{cnt:5,pace:8}),10);
  }
- [W('breath',{cnt:5,pace:10}),W('ptilt',{cnt:10,pace:6}),W('deadbug',{cnt:12,pace:3.5,alt:'左右轮流'}),W('side',{hold:20,sides:LR}),W('prow',{cnt:10,pace:3,sides:LR}),W('carry',{cnt:20,pace:1,sides:LR,reps:''}),W('angel',{cnt:8,pace:4}),W('chin',{cnt:8,pace:7}),W('hipflex',{hold:30,sides:['左腿在后','右腿在后']}),W('door',{hold:20,sides:LR})].forEach(o=>{if(o.id==='carry')o.reps='一个叮声走一步，左右各 20 步';add('体态',o,10)});
+ [W('breath',{cnt:5,tempo:[['鼻吸',3],['慢呼',6],['停',1]]}),W('ptilt',{cnt:10,tempo:[['卷',1],['停',4],['放松',2]]}),W('deadbug',{cnt:12,tempo:[['伸出',2],['收回',2]],alt:'左右轮流'}),W('side',{hold:20,sides:LR}),W('prow',{cnt:10,tempo:[['拉',1],['停',1],['放下',2]],sides:LR}),W('carry',{cnt:20,pace:1,sides:LR,reps:''}),W('angel',{cnt:8,tempo:[['往上滑',2],['往下滑',2]]}),W('chin',{cnt:8,tempo:[['收',1],['停',5],['放松',1]]}),W('hipflex',{hold:30,sides:['左腿在后','右腿在后']}),W('door',{hold:20,sides:LR})].forEach(o=>{if(o.id==='carry')o.reps='一个叮声走一步，左右各 20 步';add('体态',o,10)});
  if(k!=='P'){
-  const L=k==='A'?[W('push',{cnt:10,pace:3}),W('row',{cnt:12,pace:3,sides:LR}),W('curl',{cnt:12,pace:3}),W('dip',{cnt:10,pace:3}),W('bridge',{cnt:12,pace:3}),W('donkey',{cnt:12,pace:2.5,sides:LR}),W('rev',{cnt:12,pace:3})]
-   :[W('press',{cnt:12,pace:3}),W('ohx',{cnt:12,pace:3}),W('curl',{cnt:12,pace:3}),W('thrust',{cnt:10,pace:3.5,sides:LR}),W('lift',{cnt:15,pace:2.5,sides:LR}),W('plank',{hold:30}),W('side',{hold:20,sides:LR})];
-  for(let r=1;r<=rounds;r++)L.forEach((o,j)=>add(`力量 ${k} 第 ${r}/${rounds} 轮`,Object.assign({},o),k==='B'&&o.id==='plank'?10:(j===L.length-1&&r===rounds?10:(rounds>=3?30:45))));
-  const AL=k==='A'?[W('crunch',{cnt:12,pace:3}),W('inner',{cnt:12,pace:2.5,sides:LR}),W('calf',{cnt:15,pace:2.5})]
-   :[W('legraise',{cnt:10,pace:3.5}),W('crunch',{cnt:12,pace:3}),W('inner',{cnt:12,pace:2.5,sides:LR}),W('calf',{cnt:15,pace:2.5})];
+  const L=k==='A'?[W('push',{cnt:10,tempo:[['放下',3],['推上',1]]}),W('row',{cnt:10,tempo:[['上',1],['停',2],['放下',3]],sides:LR}),W('curl',{cnt:12,tempo:[['上',1],['停',1],['放下',3]]}),W('dip',{cnt:10,tempo:[['放下',3],['撑上',1]]}),W('bridge',{cnt:12,tempo:[['上',1],['停',2],['放下',3]]}),W('donkey',{cnt:10,tempo:[['踢',1],['停',2],['放下',2]],sides:LR}),W('rev',{cnt:12,tempo:[['卷',1],['放下',3]]})]
+   :[W('press',{cnt:12,tempo:[['推',1],['放下',3]]}),W('ohx',{cnt:12,tempo:[['放下',3],['伸直',1]]}),W('curl',{cnt:12,tempo:[['上',1],['停',1],['放下',3]]}),W('thrust',{cnt:8,tempo:[['上',1],['停',2],['放下',3]],sides:LR}),W('lift',{cnt:12,tempo:[['抬',1],['停',2],['放下',2]],sides:LR}),W('plank',{hold:30}),W('side',{hold:20,sides:LR})];
+  for(let r=1;r<=rounds;r++)L.forEach((o,j)=>add(`力量 ${k} 第 ${r}/${rounds} 轮`,Object.assign({},o),k==='B'&&o.id==='plank'?10:(j===L.length-1&&r===rounds?10:(rounds>=3?30:40))));
+  const AL=k==='A'?[W('crunch',{cnt:12,tempo:[['卷起',1],['停',1],['放下',2]]}),W('inner',{cnt:12,tempo:[['抬',1],['停',1],['放下',2]],sides:LR}),W('calf',{cnt:15,tempo:[['踮起',1],['停',1],['放下',2]]})]
+   :[W('legraise',{cnt:10,tempo:[['抬',1],['放下',3]]}),W('crunch',{cnt:12,tempo:[['卷起',1],['停',1],['放下',2]]}),W('inner',{cnt:12,tempo:[['抬',1],['停',1],['放下',2]],sides:LR}),W('calf',{cnt:15,tempo:[['踮起',1],['停',1],['放下',2]]})];
   AL.forEach(o=>add('腹肌和腿',o,15));
   [['大腿前侧',150,175],['大腿后侧',238,270],['臀部',274,294],['上背',77,115],['肩膀',34,70]].forEach(([x,a,b])=>add('拉伸',W('cool',{n:'拉伸'+x,hold:15,sides:LR,clip:{s:a,e:b}}),5));
  }
@@ -569,10 +570,13 @@ function paintStep(){
  const s=Q[qi];if(phase!=='work'||!s.ev||!s.ev.length)return;
  const e=curEv(s),sd=s.sides?s.sides[e.side]:'',el=s.sec-Math.max(0,left);
  if(e.k==='sw'){$('plClock').textContent='换边';$('plReps').textContent='换'+sd}
- else if(e.k==='rep'){$('plClock').textContent=`${e.rep} / ${s.cnt}`;$('plReps').textContent=s.id==='carry'?sd+' · 一个叮声走一步':(sd?sd+' · ':'')+(s.alt?s.alt+' · ':'')+'听到轻叮做下一个'}
+ else if(e.k==='rep'||e.k==='ph'){$('plClock').textContent=`${e.rep} / ${s.cnt}`;
+  if(s.tempo){let u=s.ev.find(x=>x.k==='rep'&&x.rep===e.rep&&x.side===e.side).t;for(let j=0;j<e.pi;j++)u+=s.tempo[j][1];const ph=s.tempo[e.pi],r=Math.max(1,Math.ceil(u+ph[1]-el));$('plReps').innerHTML=(sd?esc(sd)+' · ':'')+(s.alt?esc(s.alt)+' · ':'')+'<b class="tp">'+esc(ph[0])+(ph[1]>1?' '+r:'')+'</b>'}
+  else $('plReps').textContent=s.id==='carry'?sd+' · 一个叮声走一步':(sd?sd+' · ':'')+(s.alt?s.alt+' · ':'')+'听到轻叮做下一个'}
  else{$('plClock').textContent=fmt(Math.max(0,Math.ceil(e.end-el)));$('plReps').textContent=sd||s.reps}
 }
-function fire(e){if(e.t<=0)return;if(e.k==='sw')swDing();else if(e.k==='rep')tock();else{ding(659);ding(880,.18)}}
+function fire(e){if(e.t<=0)return;if(e.k==='sw')swDing();else if(e.k==='rep')tock();else if(e.k==='ph')tick2();else{ding(659);ding(880,.18)}}
+function tick2(){try{if(!actx||!goVoice)return;const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=587;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.2)}catch(e){}}
 const fmt=s=>s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:String(s);
 function ytCmd(f,func,args){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args:args||[]}),'*')}catch(e){}}
 function hookPlayer(){const f=document.querySelector('#plVid iframe');if(!f)return;f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'pl',channel:'widget'}),'*')}catch(e){}ytCmd(f,'mute');ytCmd(f,'addEventListener',['onStateChange'])})}
