@@ -119,6 +119,8 @@ ul.tight li{margin:4px 0}
 .ctl .main{grid-column:1/-1;background:var(--ink);color:#fff;border:0;font-size:18px;min-height:56px}
 .player .vid{margin-top:6px}
 .reps .tp{font-size:1.6em;font-weight:700;margin-left:4px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.72em;line-height:1.05;text-align:center;margin:0 1px}.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 1px}
+.mine .card h5{margin:12px 0 4px;font-size:15px;color:var(--ink)}.mine .card ul,.mine .card ol{margin:4px 0;padding-left:1.3em}.mine .card li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -126,7 +128,7 @@ ul.tight li{margin:4px 0}
   <h1>一个月训练和饮食</h1>
   <p>12/7 到 1/3 · 每周 3 次练腰腹、手臂和臀部 · 每顿有蛋白质</p>
   <nav class="tabs" id="tabs">
-    <a href="#today">今天</a><a href="#go">跟练</a><a href="#train">训练</a><a href="#moves">动作</a><a href="#meals">餐单</a><a href="#recipes">菜谱</a><a href="#shop">买菜</a>
+    <a href="#today">今天</a><a href="#go">跟练</a><a href="#train">训练</a><a href="#moves">动作</a><a href="#meals">餐单</a><a href="#recipes">菜谱</a><a href="#shop">买菜</a><a href="#mine">我的做法</a>
   </nav>
 </header>
 <main>
@@ -262,6 +264,51 @@ ul.tight li{margin:4px 0}
   <div class="panel" id="prepList"></div>
 </section>
 
+
+<section id="v-mine" hidden>
+  <h2>我的做法</h2>
+  <p class="small">只记你让我记下来的做法，照你自己做的那次写。大勺 = 家里吃饭的勺子，小勺 = 小勺子。</p>
+  <div class="cards mine">
+
+  <!-- 新的做法：复制下面一整个 article，改内容 -->
+  <article class="card" id="my-garlic-ribs">
+    <h4>空气炸锅蒜香排骨</h4>
+    <div class="meta">2 磅 · 12/24 做的 · 很满意</div>
+    <p class="small">改自 Omnivore's Cookbook 的 Air Fryer Garlic Ribs，下面是这次实际的做法。</p>
+    <h5>肉</h5>
+    <p>2 磅冷冻带骨猪排骨块，微波炉解冻档解冻（解冻完要马上做），切成 3 到 4 厘米的块。</p>
+    <h5>腌料</h5>
+    <ul>
+      <li>蚝油 2<span class="fr"><span>2</span><span>3</span></span> 大勺（大勺 2 + 小勺 2）</li>
+      <li>生抽 1<span class="fr"><span>1</span><span>3</span></span> 大勺（大勺 1 + 小勺 1）</li>
+      <li>料酒 1<span class="fr"><span>1</span><span>3</span></span> 大勺（大勺 1 + 小勺 1）</li>
+      <li>姜末 1<span class="fr"><span>1</span><span>3</span></span> 大勺（大约 3 到 4 厘米一段姜）</li>
+      <li>黑胡椒粉 2<span class="fr"><span>2</span><span>3</span></span> 小勺</li>
+      <li>糖 2<span class="fr"><span>2</span><span>3</span></span> 小勺（大勺装平，比 1 勺稍少一点）</li>
+      <li>盐 <span class="fr"><span>1</span><span>3</span></span> 小勺</li>
+      <li>新鲜蒜末 3 到 4 瓣（代替蒜粉）</li>
+      <li>小苏打 <span class="fr"><span>2</span><span>3</span></span> 小勺（可选，这次放没放没确认）</li>
+    </ul>
+    <h5>步骤</h5>
+    <ol>
+      <li>腌料拌匀，倒在肉上，用手抓匀。</li>
+      <li>盖好放冰箱腌（这次放了大约 50 分钟，同时洗炸锅）。</li>
+      <li>捞出来，沥掉多余的腌汁。</li>
+      <li>土豆淀粉 4 大勺分几次加进去，翻匀（这次没放白胡椒粉）。</li>
+      <li>炸篮刷油，肉铺一层不叠，表面也刷油。</li>
+      <li>350°F 炸 10 分钟。</li>
+      <li>翻面，表面再刷油，再炸 10 分钟。</li>
+      <li>切开带骨头的一块：骨头旁边的肉不透明、汁是清的就熟了；没熟再炸 5 分钟。</li>
+      <li>想更焦：375°F 再炸 3 到 5 分钟，2 到 3 分钟时看一眼。</li>
+      <li>装盘，撒上蒜酥。</li>
+    </ol>
+    <h5>蒜酥（炸肉的时候做）</h5>
+    <p>剩下的 5 到 6 瓣蒜切碎。1 大勺油中火，蒜边上微黄就转小火，炒 3 到 5 分钟到金黄，马上倒出来。</p>
+    <div class="tip"><p><b>下次更脆：</b>这次腌汁偏湿，粉被泡湿了，所以不太脆。下次沥干一点，多刷点油。</p></div>
+  </article>
+
+  </div>
+</section>
 
 </main>
 
@@ -647,7 +694,7 @@ $('plStop').addEventListener('click',stopGo);
 goDefaults();
 
 /* routing */
-const VIEWS=['today','go','train','moves','meals','recipes','shop'];
+const VIEWS=['today','go','train','moves','meals','recipes','shop','mine'];
 function route(){
  const h=(location.hash||'#today').slice(1);
  let v=VIEWS.includes(h)?h:'today',target=null;
